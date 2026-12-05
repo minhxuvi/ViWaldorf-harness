@@ -3,6 +3,12 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { useApp } from "@/lib/store";
 import { FeedbackSection } from "@/components/FeedbackSection";
+import { StoryAudioPlayer } from "@/components/StoryAudioPlayer";
+import {
+  fetchStoryAudioManifest,
+  LoadedStoryAudioManifest,
+  resolveSceneAudioTrack,
+} from "@/lib/storyAudio";
 import {
   computePageScrollStep,
   computeScrollRatio,
@@ -394,6 +400,31 @@ export function StorytellingPracticePage({
   );
   const currentIllustration: StoryIllustration | undefined =
     visibleIllustrations[safeIllustrationIndex] || visibleIllustrations[0];
+
+  // Tải danh sách audio đã tạo sẵn (nếu có); không chặn UI và tự dự phòng sang đọc trên trình duyệt
+  const [audioManifest, setAudioManifest] = useState<LoadedStoryAudioManifest | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    if (!selectedStory?.id) {
+      setAudioManifest(null);
+      return;
+    }
+    fetchStoryAudioManifest(selectedStory.id, lang)
+      .then((loaded) => {
+        if (!cancelled) setAudioManifest(loaded);
+      })
+      .catch(() => {
+        if (!cancelled) setAudioManifest(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedStory?.id, lang]);
+
+  const currentSceneAudio = useMemo(
+    () => resolveSceneAudioTrack(audioManifest, currentScene?.id),
+    [audioManifest, currentScene?.id]
+  );
 
   // Lưu & khôi phục tiến độ đọc (chương truyện, cấp độ, quyển, cỡ chữ, vị trí cuộn trang)
   const hasHydratedProgressRef = useRef<boolean>(false);
@@ -1863,12 +1894,25 @@ export function StorytellingPracticePage({
                   {ancientBookError}
                 </p>
               ) : ancientBookContent ? (
-                <article
-                  onClick={handleReadingSurfaceClick}
-                  className="max-w-[68ch] mx-auto font-serif text-base sm:text-lg leading-[1.85] text-ink whitespace-pre-line cursor-pointer select-text"
-                >
-                  {formatMarkdownForReading(ancientBookContent)}
-                </article>
+                <div className="max-w-[68ch] mx-auto space-y-4">
+                  <StoryAudioPlayer
+                    storyId={selectedStory.id}
+                    storyTitle={selectedStory.title}
+                    sceneId={`ancient:${activeAncientBook.id}`}
+                    sceneTitle={activeAncientBook.title}
+                    text={formatMarkdownForReading(ancientBookContent)}
+                    lang={lang}
+                    track={null}
+                    isRecorderActive={isRecorderActive}
+                    labels={t.story.audio}
+                  />
+                  <article
+                    onClick={handleReadingSurfaceClick}
+                    className="font-serif text-base sm:text-lg leading-[1.85] text-ink whitespace-pre-line cursor-pointer select-text"
+                  >
+                    {formatMarkdownForReading(ancientBookContent)}
+                  </article>
+                </div>
               ) : null}
             </div>
           ) : (
@@ -2130,6 +2174,20 @@ export function StorytellingPracticePage({
                       {currentScene.voiceNote}
                     </p>
                   </div>
+
+                  <StoryAudioPlayer
+                    storyId={selectedStory.id}
+                    storyTitle={selectedStory.title}
+                    sceneId={currentScene.id}
+                    sceneTitle={currentScene.title}
+                    text={currentScene.passage}
+                    lang={lang}
+                    track={currentSceneAudio}
+                    isRecorderActive={isRecorderActive}
+                    hasNext={safeSceneIndex < totalScenes - 1}
+                    onAutoNext={handleNextScene}
+                    labels={t.story.audio}
+                  />
 
                   <p
                     className={`font-serif text-ink whitespace-pre-line ${

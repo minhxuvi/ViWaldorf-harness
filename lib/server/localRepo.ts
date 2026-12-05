@@ -9,6 +9,10 @@ const ALLOWED_EXTENSIONS: Record<string, string> = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".svg": "image/svg+xml; charset=utf-8",
+  ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
+  ".ogg": "audio/ogg",
+  ".opus": "audio/opus",
 };
 
 function resolveDefaultStoryRepoDir(primaryRel: string, fallbackRel: string): string {
@@ -82,7 +86,8 @@ export function resolveSafeLocalRepoFile(
     relPath === "languages.json" ||
     relPath === "README.md" ||
     relPath.startsWith("locales/") ||
-    relPath.startsWith("assets/images/");
+    relPath.startsWith("assets/images/") ||
+    relPath.startsWith("assets/audio/");
 
   if (!isAllowedPrefix) {
     return null;

@@ -17,8 +17,9 @@
 - **Human-Centered Community Feedback (Zero AI)**:
   - Public feedback space allowing visitors to read feedback and development progress, and signed-in members to post new feedback threads, reply, and close their own threads.
   - Strictly free of any AI references, AI badges, or AI wording—designed to feel welcoming and respectful to Waldorf parents and educators.
-- **Pure Voice Recording & Playback**:
+- **Pure Voice Recording & Hybrid Reference Audio Playback**:
   - Direct in-browser voice recording (`MediaRecorder`) with seamless Pause & Resume within a single take when interrupted mid-story, active duration tracking, and immediate playback (`<audio controls>`) so the storyteller can listen back to their own voice naturally.
+  - Hybrid reference audio player (`StoryAudioPlayer`) inside Level 1 and the Ancient Text Reader: plays optional static audio tracks from `audio-manifest.json` (with honest provenance labeling per `DAO.md` §3.1) and falls back locally to the browser's built-in `speechSynthesis`, automatically pausing whenever the user's microphone recorder starts.
 
 ## 2. Hard Constraints & Non-Goals
 - **Two-Epic Focused UI**: Top control bar pairs a compact story selector (*Đẻ Đất Đẻ Nước* default / *Từ Sáng Thế Đến Giáng Sinh*) with the Practice Level dropdown (Level 1–4), **Context & Ancient Texts**, and **Guide & Tools** expandable entry points. No arbitrary file upload library, age-group selector, or custom story creation form. Keep PDF, sync, source, Level 1 display mode, and Level 4 art-customization tools inside the expandable utility panel rather than the reading surface.
