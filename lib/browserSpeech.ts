@@ -13,6 +13,27 @@ export function getSpeechLangTag(lang: RepoLanguage): string {
   return "vi-VN";
 }
 
+function splitAfterDelimiter(text: string, delimiterRegex: RegExp): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  delimiterRegex.lastIndex = 0;
+
+  let match: RegExpExecArray | null;
+  while ((match = delimiterRegex.exec(text)) !== null) {
+    const keepLen = match[1] ? match[1].length : match[0].length;
+    const piece = text.slice(start, match.index + keepLen).trim();
+    if (piece) parts.push(piece);
+    start = match.index + match[0].length;
+    if (match[0].length === 0) {
+      delimiterRegex.lastIndex += 1;
+    }
+  }
+
+  const tail = text.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
 export function splitTextForSpeech(
   text: string,
   lang: RepoLanguage,
@@ -26,10 +47,10 @@ export function splitTextForSpeech(
     .map((p) => p.replace(/\s+/g, " ").trim())
     .filter(Boolean);
 
-  const sentenceSplitRegex =
-    lang === "zh" ? /(?<=[。！？；])/u : /(?<=[.!?…;:])\s+/u;
-  const clauseSplitRegex =
-    lang === "zh" ? /(?<=[，、：])/u : /(?<=,)\s+/u;
+  const sentenceDelimiterRegex =
+    lang === "zh" ? /([。！？；]+)/gu : /([.!?…;:])\s+/gu;
+  const clauseDelimiterRegex =
+    lang === "zh" ? /([，、：]+)/gu : /(,)\s+/gu;
 
   const chunks: string[] = [];
 
@@ -39,7 +60,7 @@ export function splitTextForSpeech(
       continue;
     }
 
-    const sentences = para.split(sentenceSplitRegex).map((s) => s.trim()).filter(Boolean);
+    const sentences = splitAfterDelimiter(para, sentenceDelimiterRegex);
     let buffer = "";
 
     const flushBuffer = () => {
@@ -52,7 +73,7 @@ export function splitTextForSpeech(
     for (const sentence of sentences) {
       if (sentence.length > maxChars) {
         flushBuffer();
-        const clauses = sentence.split(clauseSplitRegex).map((c) => c.trim()).filter(Boolean);
+        const clauses = splitAfterDelimiter(sentence, clauseDelimiterRegex);
         let clauseBuf = "";
         for (const clause of clauses) {
           const joined = clauseBuf ? (lang === "zh" ? `${clauseBuf}${clause}` : `${clauseBuf} ${clause}`) : clause;

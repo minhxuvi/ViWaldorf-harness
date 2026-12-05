@@ -124,6 +124,8 @@ export function StoryAudioPlayer({
     if (
       typeof window === "undefined" ||
       !("speechSynthesis" in window) ||
+      !window.speechSynthesis ||
+      typeof window.speechSynthesis.getVoices !== "function" ||
       typeof SpeechSynthesisUtterance === "undefined"
     ) {
       setSpeechSupported(false);
@@ -132,28 +134,45 @@ export function StoryAudioPlayer({
 
     setSpeechSupported(true);
     const updateVoices = () => {
-      const all = window.speechSynthesis.getVoices() || [];
-      setVoices(all);
-      const prefix = lang === "en" ? "en" : lang === "zh" ? "zh" : "vi";
-      const matching = all.filter((v) => (v.lang || "").toLowerCase().startsWith(prefix));
-      const best = pickPreferredSpeechVoice(all, lang);
-      setSelectedVoiceName((prev) => {
-        if (prev && matching.some((v) => v.name === prev)) return prev;
-        return best?.name || matching[0]?.name || "";
-      });
+      try {
+        const all = window.speechSynthesis.getVoices() || [];
+        setVoices(all);
+        const prefix = lang === "en" ? "en" : lang === "zh" ? "zh" : "vi";
+        const matching = all.filter((v) => (v.lang || "").toLowerCase().startsWith(prefix));
+        const best = pickPreferredSpeechVoice(all, lang);
+        setSelectedVoiceName((prev) => {
+          if (prev && matching.some((v) => v.name === prev)) return prev;
+          return best?.name || matching[0]?.name || "";
+        });
+      } catch {
+        setVoices([]);
+      }
     };
 
     updateVoices();
-    window.speechSynthesis.addEventListener?.("voiceschanged", updateVoices);
+    try {
+      window.speechSynthesis.addEventListener?.("voiceschanged", updateVoices);
+    } catch {
+      // Ignore older WebKit implementations without addEventListener on speechSynthesis.
+    }
     return () => {
-      window.speechSynthesis.removeEventListener?.("voiceschanged", updateVoices);
+      try {
+        window.speechSynthesis.removeEventListener?.("voiceschanged", updateVoices);
+      } catch {
+        // Ignore.
+      }
     };
   }, [lang]);
 
   const stopBrowserSpeech = useCallback(() => {
     speechTokenRef.current += 1;
     setSpeechState("idle");
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    if (
+      typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      window.speechSynthesis &&
+      typeof window.speechSynthesis.cancel === "function"
+    ) {
       try {
         window.speechSynthesis.cancel();
       } catch {
@@ -227,7 +246,11 @@ export function StoryAudioPlayer({
           setSpeechState("idle");
         };
 
-        window.speechSynthesis.speak(utter);
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch {
+          setSpeechState("idle");
+        }
       };
 
       runNext(Math.max(0, startIdx));
@@ -254,11 +277,13 @@ export function StoryAudioPlayer({
       return;
     }
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: sceneTitle,
-        artist: storyTitle,
-        album: "ViWaldorf",
-      });
+      if (typeof MediaMetadata !== "undefined") {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: sceneTitle,
+          artist: storyTitle,
+          album: "ViWaldorf",
+        });
+      }
       navigator.mediaSession.setActionHandler("play", () => {
         if (!isRecorderActive) void audioRef.current?.play();
       });
