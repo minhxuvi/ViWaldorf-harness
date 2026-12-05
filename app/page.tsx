@@ -1724,6 +1724,18 @@ export function StorytellingPracticePage({
                   <ExternalLink className="w-3 h-3 flex-shrink-0" />
                 </a>
               )}
+
+              <div className="pt-1 border-t border-line/60">
+                <a
+                  href="https://xuvi.vn"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-forestDark hover:underline"
+                >
+                  <span>xuvi.vn</span>
+                  <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                </a>
+              </div>
             </div>
           </div>
         </section>

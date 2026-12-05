@@ -1,6 +1,6 @@
 # ViWaldorf — Ứng dụng Luyện Kể Chuyện Sư Phạm (Zero-AI)
 
-> **Mục tiêu cốt lõi:** Ứng dụng web gọn nhẹ, không AI, luyện kể hai bộ sử thi đa ngôn ngữ (`vi` · `en` · `zh`): **Đẻ Đất Đẻ Nước** (mặc định: 6 Hồi · 28 Chương, nguồn `xuvivn/de-dat-de-nuoc`) và **Từ Sáng Thế Đến Giáng Sinh** (5 Quyển · 180 Chương · 28 Tranh, nguồn `xuvivn/from-genesis-to-nativity`). Ứng dụng hỗ trợ **4 cấp độ luyện kể (Level 1–4)**, mục đọc bối cảnh & cổ thư, xuất bản PDF toàn văn, ghi nhớ tiến độ, thu âm/nghe lại cục bộ và góp ý cộng đồng. Được dẫn đường bởi [DAO.md](DAO.md).
+> **Mục tiêu cốt lõi:** Ứng dụng web gọn nhẹ, không AI, phục vụ phương pháp giáo dục dựa trên chuỗi câu chuyện trong hệ sinh thái [`xuvi.vn`](https://xuvi.vn). Các bộ truyện bản địa Việt luôn giữ vai trò trọng tâm nhất (mở đầu bằng **Đẻ Đất Đẻ Nước**: 6 Hồi · 28 Chương, nguồn `xuvivn/de-dat-de-nuoc`, lộ trình mở rộng sang *Lĩnh Nam chích quái* và *Việt Huyền Sử Ký*), đồng thời vẫn trân trọng giữ các bộ truyện kinh điển gốc của giáo dục Waldorf cổ điển (**Từ Sáng Thế Đến Giáng Sinh**: 5 Quyển · 180 Chương · 28 Tranh, nguồn `xuvivn/from-genesis-to-nativity`). Ứng dụng hỗ trợ **4 cấp độ luyện kể (Level 1–4)**, mục đọc bối cảnh & cổ thư, xuất bản PDF toàn văn, ghi nhớ tiến độ, thu âm/nghe lại cục bộ và góp ý cộng đồng. Được dẫn đường bởi [DAO.md](DAO.md) và tinh thần chung tại [`../minhxuvi/Đạo.md`](../minhxuvi/%C4%90%E1%BA%A1o.md).
 
 ---
 
@@ -68,7 +68,7 @@ Các URL này mở cùng không gian đọc, đặt canonical metadata và đư�
 pnpm install
 cp .env.example .env
 
-# Chạy máy chủ phát triển (trên localhost, /api/local-repo?repo=earth|genesis tự đọc trực tiếp từ ../de-dat-de-nuoc và ../from-genesis-to-nativity)
+# Chạy máy chủ phát triển (trên localhost, /api/local-repo?repo=earth|genesis tự đọc trực tiếp từ ../Stories/de-dat-de-nuoc và ../Stories/from-genesis-to-nativity)
 pnpm dev
 # Mở http://localhost:3000
 

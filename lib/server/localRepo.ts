@@ -11,20 +11,43 @@ const ALLOWED_EXTENSIONS: Record<string, string> = {
   ".svg": "image/svg+xml; charset=utf-8",
 };
 
+function resolveDefaultStoryRepoDir(primaryRel: string, fallbackRel: string): string {
+  const primary = path.resolve(process.cwd(), primaryRel);
+  if (fs.existsSync(primary)) {
+    return primary;
+  }
+  const fallback = path.resolve(process.cwd(), fallbackRel);
+  if (fs.existsSync(fallback)) {
+    return fallback;
+  }
+  return primary;
+}
+
 /**
  * Resolves the root directory of the sibling `from-genesis-to-nativity` repository
  * for pre-push local verification.
  */
 export function getLocalGenesisRepoDir(customDir?: string): string {
-  const configured =
-    customDir || process.env.GENESIS_LOCAL_REPO_DIR || "../from-genesis-to-nativity";
-  return path.resolve(process.cwd(), configured);
+  if (customDir) {
+    return path.resolve(process.cwd(), customDir);
+  }
+  if (process.env.GENESIS_LOCAL_REPO_DIR) {
+    return path.resolve(process.cwd(), process.env.GENESIS_LOCAL_REPO_DIR);
+  }
+  return resolveDefaultStoryRepoDir(
+    "../Stories/from-genesis-to-nativity",
+    "../from-genesis-to-nativity"
+  );
 }
 
 export function getLocalEarthRepoDir(customDir?: string): string {
-  const configured =
-    customDir || process.env.EARTH_LOCAL_REPO_DIR || "../de-dat-de-nuoc";
-  return path.resolve(process.cwd(), configured);
+  if (customDir) {
+    return path.resolve(process.cwd(), customDir);
+  }
+  if (process.env.EARTH_LOCAL_REPO_DIR) {
+    return path.resolve(process.cwd(), process.env.EARTH_LOCAL_REPO_DIR);
+  }
+  return resolveDefaultStoryRepoDir("../Stories/de-dat-de-nuoc", "../de-dat-de-nuoc");
 }
 
 /**
