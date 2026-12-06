@@ -1,9 +1,5 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import {
-  isAudioPublishConfigured,
-  isAudioPublisherEmail,
-} from "./audioPublishToken";
 import { DbUserRow, queryOne, run } from "./db";
 
 export const SESSION_COOKIE_NAME = "viwaldorf_session";
@@ -385,13 +381,6 @@ export async function authenticateWithGoogleProfile(
     throw new Error("Could not load newly created Google user.");
   }
   return created;
-}
-
-export function canUserPublishAudio(
-  user: Pick<DbUserRow, "email" | "role"> | null | undefined
-): boolean {
-  if (!user || user.role === "editorial") return false;
-  return isAudioPublisherEmail(user.email) && isAudioPublishConfigured();
 }
 
 export function verifyFeedbackBearerToken(authorizationHeader: string | null): boolean {
