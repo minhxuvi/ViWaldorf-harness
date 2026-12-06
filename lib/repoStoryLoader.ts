@@ -397,13 +397,13 @@ export function parseLevel0BookMarkdown(
       ? {
           culturalSpirit: "Syncing cultural spirit and context from the story repository.",
           storytellingRhythm: "An unhurried, deeply resonant storytelling rhythm across each chapter.",
-          ageMetaphor: "Imaginative metaphors nurturing the inner life of ages 9–10.",
+          ageMetaphor: "Imaginative metaphors nurturing the inner life of the child.",
         }
       : lang === "zh"
       ? {
           culturalSpirit: "正在从故事资料库同步文化背景与核心精神。",
           storytellingRhythm: "舒缓从容、沉静饱满的讲述节奏。",
-          ageMetaphor: "滋养9–10岁儿童心灵与想象力的诗意隐喻。",
+          ageMetaphor: "滋养儿童心灵与想象力的诗意隐喻。",
         }
       : {
           culturalSpirit: "Đang đồng bộ tinh thần văn hóa từ kho sử thi.",
@@ -1049,7 +1049,9 @@ export async function fetchGenesisStoryFromRepo(
     title: indexData.title || registryEntry.fallbackMeta.title[lang],
     titleEn: lang === "en" ? indexData.title : registryEntry.fallbackMeta.titleEn,
     sourceInfo: localizedSourceInfo,
-    targetAge: indexData.target_age || registryEntry.fallbackMeta.targetAge[lang],
+    targetAge:
+      (requestedLang === lang ? indexData.target_age : undefined) ||
+      registryEntry.fallbackMeta.targetAge[requestedLang],
     styleReference: indexData.style_reference || registryEntry.fallbackMeta.styleReference[lang],
     goal: localizedGoal,
     defaultArtStyle: "chalkboard",

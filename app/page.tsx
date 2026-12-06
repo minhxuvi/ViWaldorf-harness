@@ -4,6 +4,12 @@ import React, { useState, useRef, useEffect, useMemo, useCallback } from "react"
 import { useApp } from "@/lib/store";
 import { FeedbackSection } from "@/components/FeedbackSection";
 import { StoryAudioPlayer } from "@/components/StoryAudioPlayer";
+import { StoryPickerPopover } from "@/components/StoryPickerPopover";
+import {
+  type AgeFilterId,
+  loadSavedAgeFilter,
+  saveAgeFilter,
+} from "@/lib/storyAgeFilter";
 import {
   fetchStoryAudioManifest,
   LoadedStoryAudioManifest,
@@ -232,6 +238,18 @@ export function StorytellingPracticePage({
   const pdfMenuRef = useRef<HTMLDivElement | null>(null);
   const [isLevelMenuOpen, setIsLevelMenuOpen] = useState<boolean>(false);
   const levelMenuRef = useRef<HTMLDivElement | null>(null);
+  const [isStoryMenuOpen, setIsStoryMenuOpen] = useState<boolean>(false);
+  const storyMenuRef = useRef<HTMLDivElement | null>(null);
+  const [selectedAgeFilter, setSelectedAgeFilter] = useState<AgeFilterId>("all");
+
+  useEffect(() => {
+    setSelectedAgeFilter(loadSavedAgeFilter());
+  }, []);
+
+  const handleAgeFilterChange = useCallback((next: AgeFilterId) => {
+    setSelectedAgeFilter(next);
+    saveAgeFilter(next);
+  }, []);
 
   // Level 4: theo dõi URL ảnh từ repo bị lỗi & chế độ SVG dự phòng
   const [failedRepoImages, setFailedRepoImages] = useState<Record<string, boolean>>({});
@@ -337,9 +355,9 @@ export function StorytellingPracticePage({
     };
   }, [stopTickInterval, releaseRecorderHandles]);
 
-  // Đóng menu dropdown (chọn mức luyện tập / tùy chọn PDF) khi bấm ra ngoài hoặc nhấn Escape
+  // Đóng menu dropdown (chọn truyện / chọn mức luyện tập / tùy chọn PDF) khi bấm ra ngoài hoặc nhấn Escape
   useEffect(() => {
-    if (!isPdfMenuOpen && !isLevelMenuOpen) return;
+    if (!isPdfMenuOpen && !isLevelMenuOpen && !isStoryMenuOpen) return;
     const handlePointerDown = (e: MouseEvent) => {
       const target = e.target as Node | null;
       if (isPdfMenuOpen && !pdfMenuRef.current?.contains(target)) {
@@ -347,6 +365,9 @@ export function StorytellingPracticePage({
       }
       if (isLevelMenuOpen && !levelMenuRef.current?.contains(target)) {
         setIsLevelMenuOpen(false);
+      }
+      if (isStoryMenuOpen && !storyMenuRef.current?.contains(target)) {
+        setIsStoryMenuOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -361,7 +382,7 @@ export function StorytellingPracticePage({
       document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isPdfMenuOpen, isLevelMenuOpen]);
+  }, [isPdfMenuOpen, isLevelMenuOpen, isStoryMenuOpen]);
 
   // Làm mới bộ nhớ đệm ảnh lỗi & văn bản cổ khi vừa đồng bộ xong hoặc đổi ngôn ngữ
   useEffect(() => {
@@ -1476,27 +1497,33 @@ export function StorytellingPracticePage({
       {selectedStory && (
         <section className="flex flex-wrap items-center gap-2">
           {data.stories.length > 1 && (
-            <label className="btn-ghost text-xs py-2 px-2 flex items-center gap-2">
-              <BookOpen className="w-3.5 h-3.5" />
-              <select
-                value={activeStoryId}
-                onChange={(event) => handleStorySelect(event.target.value)}
-                className="bg-transparent text-ink outline-none max-w-[13rem]"
-                aria-label={lang === "vi" ? "Chọn truyện" : "Choose story"}
-              >
-                {data.stories.map((story) => (
-                  <option key={story.id} value={story.id}>
-                    {lang === "en" && story.titleEn ? story.titleEn : story.title}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <StoryPickerPopover
+              stories={data.stories}
+              activeStoryId={activeStoryId}
+              activeAgeFilter={selectedAgeFilter}
+              onAgeFilterChange={handleAgeFilterChange}
+              onSelectStory={handleStorySelect}
+              isOpen={isStoryMenuOpen}
+              onToggle={() => {
+                setIsLevelMenuOpen(false);
+                setIsStoryMenuOpen((v) => !v);
+              }}
+              onClose={() => setIsStoryMenuOpen(false)}
+              lang={lang}
+              selectStoryLabel={t.story.storySelectLabel}
+              chaptersCountSuffix={t.story.chaptersCountSuffix}
+              copy={t.story.picker}
+              containerRef={storyMenuRef}
+            />
           )}
           <LevelSelectDropdown
             activeLevel={activeLevel}
             levels={t.story.levels}
             isOpen={isLevelMenuOpen}
-            onToggle={() => setIsLevelMenuOpen((v) => !v)}
+            onToggle={() => {
+              setIsStoryMenuOpen(false);
+              setIsLevelMenuOpen((v) => !v);
+            }}
             onSelect={(lvl) => {
               handleSelectLevel(lvl);
               setIsLevelMenuOpen(false);
@@ -1509,6 +1536,7 @@ export function StorytellingPracticePage({
             type="button"
             aria-expanded={showContextSection}
             onClick={() => {
+              setIsStoryMenuOpen(false);
               setIsLevelMenuOpen(false);
               setShowContextSection((prev) => {
                 const next = !prev;
@@ -1533,6 +1561,7 @@ export function StorytellingPracticePage({
             type="button"
             aria-expanded={showUtilitiesSection}
             onClick={() => {
+              setIsStoryMenuOpen(false);
               setIsLevelMenuOpen(false);
               setShowUtilitiesSection((prev) => {
                 const next = !prev;
@@ -1590,7 +1619,10 @@ export function StorytellingPracticePage({
                 {t.story.utilities.introTitle}
               </h3>
               <p className="text-xs font-semibold text-forest">{displayTitle}</p>
-              <p className="text-xs text-inkSoft">{t.story.utilities.epicSummary}</p>
+              <p className="text-xs text-inkSoft">
+                {t.story.utilities.epicSummary}
+                {selectedStory.targetAge ? ` · ${selectedStory.targetAge}` : ""}
+              </p>
               <p className="text-sm text-ink leading-relaxed">
                 {t.story.utilities.levelGuide}
               </p>
@@ -1948,7 +1980,10 @@ export function StorytellingPracticePage({
             <div className="garden-card space-y-2.5 bg-[#FFFDF8]">
               <div className="flex items-center gap-2 text-forestDark font-serif font-bold text-base">
                 <Heart className="w-4 h-4 text-terra flex-shrink-0" />
-                <h3>{t.story.contextSection.metaphorTitle}</h3>
+                <h3>
+                  {t.story.contextSection.metaphorTitle}
+                  {selectedStory.targetAge ? ` (${selectedStory.targetAge})` : ""}
+                </h3>
               </div>
               <p className="text-sm text-ink leading-relaxed whitespace-pre-line">
                 {activeSoul.ageMetaphor}

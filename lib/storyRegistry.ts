@@ -10,6 +10,11 @@ export const GNOMES_STORY_ID = "story-tinh-linh-re-cay";
 
 export const DEFAULT_ACTIVE_STORY_ID = EARTH_STORY_ID;
 
+export interface StoryAgeRange {
+  min: number;
+  max: number;
+}
+
 export interface StoryRegistryEntry {
   id: string;
   repoKey: StoryRepoKey;
@@ -25,6 +30,7 @@ export interface StoryRegistryEntry {
   allowProceduralFallback: boolean;
   defaultLanguage: RepoLanguage;
   supportedLanguages: readonly RepoLanguage[];
+  ageRange: StoryAgeRange;
   ageOrder: number;
   enabled: boolean;
   fallbackMeta: {
@@ -43,8 +49,8 @@ export interface StoryRegistryEntry {
  * Thứ tự hiển thị trên waldorf.xuvi.vn theo độ tuổi Waldorf tăng dần:
  * 1. Tinh Linh Rễ Cây (5–8 tuổi)
  * 2. Đời Sống Loài Ong (6–10 tuổi)
- * 3. Đẻ Đất Đẻ Nước (6–12 tuổi — giữ làm mặc định khi vào trang chủ)
- * 4. Từ Sáng Thế Đến Giáng Sinh (8–12 tuổi)
+ * 3. Đẻ Đất Đẻ Nước (9–10 tuổi — giữ làm mặc định khi vào trang chủ)
+ * 4. Từ Sáng Thế Đến Giáng Sinh (9–10 tuổi)
  * 5. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
  */
 export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
@@ -63,6 +69,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     allowProceduralFallback: false,
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
+    ageRange: { min: 5, max: 8 },
     ageOrder: 1,
     enabled: true,
     fallbackMeta: {
@@ -104,6 +111,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     allowProceduralFallback: false,
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
+    ageRange: { min: 6, max: 10 },
     ageOrder: 2,
     enabled: true,
     fallbackMeta: {
@@ -145,6 +153,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     allowProceduralFallback: false,
     defaultLanguage: "vi",
     supportedLanguages: ["vi", "en", "zh"],
+    ageRange: { min: 9, max: 10 },
     ageOrder: 3,
     enabled: true,
     fallbackMeta: {
@@ -186,6 +195,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     allowProceduralFallback: true,
     defaultLanguage: "vi",
     supportedLanguages: ["vi", "en", "zh"],
+    ageRange: { min: 9, max: 10 },
     ageOrder: 4,
     enabled: true,
     fallbackMeta: {
@@ -224,6 +234,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     allowProceduralFallback: false,
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
+    ageRange: { min: 8, max: 13 },
     ageOrder: 5,
     enabled: true,
     fallbackMeta: {

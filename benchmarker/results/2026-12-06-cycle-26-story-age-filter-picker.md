@@ -1,0 +1,24 @@
+# Cycle 26 — Age-Filtered Story Library Picker (`StoryPickerPopover`) & Dynamic Age Sync
+
+- **Date**: 2026-12-06
+- **Gates**:
+  - **G1 (DAO & Life Safety)**: `PASS` — `git diff DAO.md` is empty; keeps the reading surface serene by placing the exact child-age filter (`Tất cả · 5 · 6 · 7 · 8 · 9 · 10 · 11–13`) inside an on-demand Popover/Bottom Sheet (`StoryPickerPopover`) without interrupting active story reading, audio playback, or voice recording, and preserves Zero-AI copy across `vi`, `en`, and `zh`.
+  - **G2 (Truth in Evidence)**: `PASS` — Evidence levels:
+    - Unit & integration tests (`npm test` — 28 passed, 0 failed; 2 MariaDB tests cleanly skipped without `TEST_DATABASE_URL`): `automated`
+    - Strict TypeScript check (`npx tsc --noEmit`): `automated`
+    - Next.js production build (`npm run build`, 461 static pages): `automated`
+    - Live Chrome visual verification (`http://localhost:3099`): `unverified` (Chrome DevTools remote debugging socket not active on host; left for manual verification).
+  - **G3 (Privacy & Secrets)**: `PASS` — Filter preference is stored strictly locally in browser `localStorage` (`viwaldorf_story_age_filter_v1`) with zero network transmission; no `.env` or secret files touched.
+- **Changes**:
+  - Updated `plugins/waldorf/specs/00_master_prompt.md` and `plugins/waldorf/specs/04_ui_ux_design_system.md` for the multi-age story library and `StoryPickerPopover` UI pattern.
+  - Added structured `ageRange` metadata (`{ min, max }`) to `StoryRegistryEntry` in `lib/storyRegistry.ts`.
+  - Created pure age-filtering and title-splitting module `lib/storyAgeFilter.ts` (Safari 15 compatible, zero RegExp lookbehinds).
+  - Fixed localized `targetAge` resolution in `lib/seedData.ts` and `lib/repoStoryLoader.ts`, and removed hardcoded `9–10` age strings from `lib/i18n.ts` and `lib/repoStoryLoader.ts`.
+  - Added localized `story.picker` copy across `vi`, `en`, and `zh` in `lib/i18n.ts`.
+  - Created `components/StoryPickerPopover.tsx` (desktop viewport-aware Popover, mobile Bottom Sheet with backdrop, pinned age chips, `aria-live="polite"` status, active-story orientation footer, and `Escape` focus return) and integrated it into `app/page.tsx` alongside dynamic `selectedStory.targetAge` rendering.
+  - Added comprehensive unit & structural tests in `tests/story_age_filter.test.ts`.
+- **Verification**:
+  - `npm test` — 28 passed, 2 MariaDB tests skipped, 0 failed (`automated`)
+  - `npx tsc --noEmit` — pass with 0 errors (`automated`)
+  - `npm run build` — pass with 0 errors/warnings (`automated`)
+- **Verdict**: `KEEP`

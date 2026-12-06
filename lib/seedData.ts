@@ -855,7 +855,10 @@ export function buildStorySeedFromGeneratedJson(
         : lang === "zh"
         ? `语料来源：${entry.repoOwner}/${entry.repoName} · ${books.length}卷 · ${scenes.length}章 · ${illustrations.length}幅插画`
         : `Nguồn từ repo ${entry.repoOwner}/${entry.repoName} · ${books.length} Quyển · ${scenes.length} Chương · ${illustrations.length} Tranh`,
-    targetAge: compact.targetAge || entry.fallbackMeta.targetAge[lang],
+    targetAge:
+      lang === "vi" && compact.targetAge
+        ? compact.targetAge
+        : entry.fallbackMeta.targetAge[lang],
     styleReference: compact.styleReference || entry.fallbackMeta.styleReference[lang],
     goal: entry.fallbackMeta.goal[lang],
     defaultArtStyle: "chalkboard",
