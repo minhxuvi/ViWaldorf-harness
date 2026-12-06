@@ -11,13 +11,20 @@ import {
 } from "./types";
 import { Language } from "./i18n";
 import {
-  EARTH_JSDELIVR_BASE_URL,
-  EARTH_REPO_URL,
   EARTH_STORY_ID,
-  GENESIS_JSDELIVR_BASE_URL,
-  GENESIS_REPO_URL,
   GENESIS_STORY_ID,
-} from "./repoStoryLoader";
+  getEnabledStoriesRegistry,
+  getStoryRegistryByRepoKey,
+  getStoryRepoUrls,
+  type StoryRegistryEntry,
+} from "./storyRegistry";
+
+const earthUrls = getStoryRepoUrls(getStoryRegistryByRepoKey("earth")!);
+const genesisUrls = getStoryRepoUrls(getStoryRegistryByRepoKey("genesis")!);
+const EARTH_REPO_URL = earthUrls.repoUrl;
+const EARTH_JSDELIVR_BASE_URL = earthUrls.jsdelivrBaseUrl;
+const GENESIS_REPO_URL = genesisUrls.repoUrl;
+const GENESIS_JSDELIVR_BASE_URL = genesisUrls.jsdelivrBaseUrl;
 
 interface SeedBookConfig {
   id: string;
@@ -629,15 +636,224 @@ export function getSeedData(lang: Language = "vi"): WaldorfData {
 
   const earthStory = buildEarthSeedStory(lang);
 
+  const registryBuilders: Record<string, () => WaldorfStory> = {
+    earth: () => earthStory,
+    genesis: () => genesisStory,
+  };
+
+  const stories = getEnabledStoriesRegistry()
+    .map((entry) => registryBuilders[entry.repoKey]?.())
+    .filter((s): s is WaldorfStory => Boolean(s));
+
+  const storiesByStoryAndLang: Record<string, Partial<Record<Language, WaldorfStory>>> = {};
+  for (const st of stories) {
+    storiesByStoryAndLang[st.id] = { [lang]: st };
+  }
+
   return {
-    stories: [earthStory, genesisStory],
+    stories,
     storiesByLang: { [lang]: earthStory },
-    storiesByStoryAndLang: {
-      [EARTH_STORY_ID]: { [lang]: earthStory },
-      [GENESIS_STORY_ID]: { [lang]: genesisStory },
-    },
+    storiesByStoryAndLang,
     updatedAt: new Date().toISOString(),
-    version: "6.0-two-epics-multilang",
+    version: "7.0-waldorf-library",
+  };
+}
+
+export interface CompactGeneratedSeedJson {
+  slug: string;
+  title?: string;
+  targetAge?: string;
+  styleReference?: string;
+  level3File: string;
+  level4Gallery: string;
+  level4PromptSpec: string;
+  ancientBooks?: Array<{
+    id: string;
+    title: string;
+    category: string;
+    file: string;
+  }>;
+  bookSouls?: Record<string, StorySoulContext>;
+  books: Array<{
+    id: string;
+    number: number;
+    slug: string;
+    title: string;
+    subtitle: string;
+    isEpilogue?: boolean;
+    illustrationStyle?: string;
+    totalChapters: number;
+    level0File: string;
+    level1File: string;
+    level2File: string;
+  }>;
+  illustrations: Array<{
+    id: string;
+    number: number;
+    bookId: string;
+    chaptersRef: string;
+    title: string;
+    image: string;
+    imageGenerated?: boolean;
+  }>;
+  chapters: Array<{
+    id: string;
+    globalNumber: number;
+    bookId: string;
+    chapterNumber: number;
+    section: string;
+    title: string;
+    isEpilogue?: boolean;
+    illustrationId: string;
+    image: string;
+    summaryPoints?: string[];
+  }>;
+}
+
+function mapSeedStyle(raw?: string): WaldorfArtStyle {
+  if (!raw) return "wet-on-wet";
+  if (raw.includes("charcoal") || raw.includes("chalk")) return "chalkboard";
+  if (raw.includes("beeswax") || raw.includes("crayon")) return "crayon";
+  return "wet-on-wet";
+}
+
+export function buildStorySeedFromGeneratedJson(
+  entry: StoryRegistryEntry,
+  compact: CompactGeneratedSeedJson,
+  lang: Language
+): WaldorfStory {
+  const urls = getStoryRepoUrls(entry);
+  const contentLang = entry.supportedLanguages.includes(lang) ? lang : entry.defaultLanguage;
+
+  const books: StoryBookMeta[] = compact.books.map((bk) => ({
+    id: bk.id,
+    number: bk.number,
+    slug: bk.slug,
+    title: bk.title,
+    subtitle: bk.subtitle,
+    isEpilogue: Boolean(bk.isEpilogue),
+    illustrationStyle: bk.illustrationStyle || "watercolor",
+    totalChapters: bk.totalChapters,
+    level0File: `locales/${contentLang}/${bk.level0File}`,
+    level1File: `locales/${contentLang}/${bk.level1File}`,
+    level2File: `locales/${contentLang}/${bk.level2File}`,
+  }));
+  const bookMap = new Map(books.map((b) => [b.id, b]));
+
+  const illustrations: StoryIllustration[] = compact.illustrations.map((il) => {
+    const bk = bookMap.get(il.bookId);
+    return {
+      id: il.id,
+      ord: il.number,
+      bookId: il.bookId,
+      chaptersRef: il.chaptersRef,
+      title: il.title,
+      artStyle: mapSeedStyle(bk?.illustrationStyle),
+      repoImage: il.image,
+      imageGenerated: Boolean(il.imageGenerated),
+    };
+  });
+  const illMap = new Map(illustrations.map((il) => [il.id, il]));
+
+  const bookSouls: Record<string, StorySoulContext> = {};
+  for (const bk of books) {
+    const parsed = compact.bookSouls?.[bk.id];
+    bookSouls[bk.id] = {
+      culturalSpirit: parsed?.culturalSpirit || entry.fallbackMeta.culturalSpirit,
+      storytellingRhythm: parsed?.storytellingRhythm || entry.fallbackMeta.storytellingRhythm,
+      ageMetaphor: parsed?.ageMetaphor || entry.fallbackMeta.ageMetaphor,
+      pronunciations: parsed?.pronunciations || [],
+    };
+  }
+
+  const scenes: StoryScene[] = compact.chapters.map((ch) => {
+    const book = bookMap.get(ch.bookId);
+    const ill = illMap.get(ch.illustrationId);
+    const formattedTitle = `Chương ${ch.chapterNumber}: ${ch.title}`;
+    const summaryPoints =
+      ch.summaryPoints && ch.summaryPoints.length > 0
+        ? ch.summaryPoints
+        : [`${book?.title || ""} — ${ch.section}.`, `${formattedTitle}.`];
+
+    return {
+      id: ch.id,
+      ord: ch.globalNumber,
+      chapterNumber: ch.chapterNumber,
+      bookId: ch.bookId,
+      section: ch.section,
+      illustrationId: ch.illustrationId,
+      slug: ch.id,
+      isEpilogue: Boolean(ch.isEpilogue),
+      title: formattedTitle,
+      passage: `${ch.title} (${ch.section} · ${book?.title || ""}). Nội dung toàn văn đang được đồng bộ từ kho GitHub (${entry.repoOwner}/${entry.repoName})...`,
+      voiceNote:
+        lang === "en"
+          ? "Keep a warm, unhurried storytelling pace."
+          : lang === "zh"
+          ? "保持温暖从容的讲述节奏。"
+          : "Giữ nhịp kể ấm áp, khoan thai theo tinh thần câu chuyện.",
+      detailedOutline: {
+        characters: extractLikelyNames(ch.title),
+        localizedDetails: [],
+        emotionalRhythm:
+          bookSouls[ch.bookId]?.storytellingRhythm || entry.fallbackMeta.storytellingRhythm,
+        beats: summaryPoints,
+      },
+      summaryPoints,
+      artStyle: ill?.artStyle || "wet-on-wet",
+      repoImage: ill?.repoImage || ch.image,
+      imageGenerated: Boolean(ill?.imageGenerated),
+      levelPaths: {
+        level0Overview: `locales/${contentLang}/level-0-context/00-epic-soul-overview.md`,
+        level0Book: book?.level0File || "",
+        level1: book?.level1File || "",
+        level2: book?.level2File || "",
+        level3: `locales/${contentLang}/${compact.level3File}`,
+        level4Gallery: `locales/${contentLang}/${compact.level4Gallery}`,
+        level4Image: ill?.repoImage || ch.image,
+        level4PromptSpec: `locales/${contentLang}/${compact.level4PromptSpec}`,
+      },
+    };
+  });
+
+  const ancientBooks: AncientBookItem[] = (compact.ancientBooks || []).map((ab) => ({
+    id: ab.id,
+    title: ab.title,
+    category: ab.category,
+    file: `locales/${contentLang}/${ab.file}`,
+  }));
+
+  return {
+    id: entry.id,
+    language: lang,
+    title: contentLang === "vi" && compact.title ? compact.title : entry.fallbackMeta.title[lang],
+    titleEn: entry.fallbackMeta.titleEn,
+    sourceInfo:
+      lang === "en"
+        ? `Source: ${entry.repoOwner}/${entry.repoName} · ${books.length} Books · ${scenes.length} Chapters · ${illustrations.length} Illustrations`
+        : lang === "zh"
+        ? `语料来源：${entry.repoOwner}/${entry.repoName} · ${books.length}卷 · ${scenes.length}章 · ${illustrations.length}幅插画`
+        : `Nguồn từ repo ${entry.repoOwner}/${entry.repoName} · ${books.length} Quyển · ${scenes.length} Chương · ${illustrations.length} Tranh`,
+    targetAge: compact.targetAge || entry.fallbackMeta.targetAge[lang],
+    styleReference: compact.styleReference || entry.fallbackMeta.styleReference[lang],
+    goal: entry.fallbackMeta.goal[lang],
+    defaultArtStyle: "chalkboard",
+    repoUrl: urls.repoUrl,
+    rawBaseUrl: urls.jsdelivrBaseUrl,
+    books,
+    soul: {
+      ...(bookSouls["quyen-1"] || {
+        culturalSpirit: entry.fallbackMeta.culturalSpirit,
+        storytellingRhythm: entry.fallbackMeta.storytellingRhythm,
+        ageMetaphor: entry.fallbackMeta.ageMetaphor,
+        pronunciations: [],
+      }),
+      overviewPath: `locales/${contentLang}/level-0-context/00-epic-soul-overview.md`,
+      bookSouls,
+      ancientBooks,
+    },
+    illustrations,
+    scenes,
   };
 }
 

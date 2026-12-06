@@ -75,6 +75,22 @@ test("browserSpeech splits Vietnamese, English, and Chinese passages cleanly wit
 test("storyAudio resolves manifest candidates and tracks safely for both epics", () => {
   assert.equal(getStoryAudioSlug(EARTH_STORY_ID), "de-dat-de-nuoc");
   assert.equal(getStoryAudioSlug(GENESIS_STORY_ID), "from-genesis-to-nativity");
+  assert.equal(getStoryAudioSlug("story-thanh-tich-va-hiep-si"), "thanh-tich-va-hiep-si");
+  assert.equal(getStoryAudioSlug("story-doi-song-loai-ong"), "doi-song-loai-ong");
+  assert.equal(getStoryAudioSlug("story-tinh-linh-re-cay"), "tinh-linh-re-cay");
+
+  const saintsLocal = getAudioManifestCandidates("story-thanh-tich-va-hiep-si", "vi", {
+    isLocalhost: true,
+    envBaseUrl: "",
+  });
+  assert.equal(
+    saintsLocal[0].manifestUrl,
+    "/api/local-repo/assets/audio/vi/audio-manifest.json?repo=saints"
+  );
+  assert.equal(
+    saintsLocal[1].manifestUrl,
+    `${DEFAULT_PRODUCTION_AUDIO_BASE_URL}/thanh-tich-va-hiep-si/vi/audio-manifest.json`
+  );
 
   const localCandidates = getAudioManifestCandidates(EARTH_STORY_ID, "vi", {
     isLocalhost: true,

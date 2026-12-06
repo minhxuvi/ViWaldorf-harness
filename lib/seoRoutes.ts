@@ -1,5 +1,6 @@
 import { getSeedData } from "./seedData";
 import { SITE_NAME } from "./site";
+import { STORY_REGISTRY } from "./storyRegistry";
 import { StoryBookMeta, StoryScene, WaldorfStory } from "./types";
 
 export type StoryRouteGranularity = "story" | "book" | "chapter";
@@ -10,10 +11,9 @@ export interface StoryRouteTarget {
   sceneId?: string;
 }
 
-const STORY_SLUGS: Record<string, string> = {
-  "story-de-dat-de-nuoc": "de-dat-de-nuoc",
-  "story-from-genesis-to-nativity": "tu-sang-the-den-giang-sinh",
-};
+const STORY_SLUGS: Record<string, string> = Object.fromEntries(
+  STORY_REGISTRY.map((entry) => [entry.id, entry.seoSlug])
+);
 
 let cachedSeedStories: WaldorfStory[] | null = null;
 

@@ -1,10 +1,10 @@
 import { ProceduralIllustrator } from "./art/proceduralIllustrator";
 import {
   buildRepoFileUrl,
-  EARTH_STORY_ID,
   getCandidateRepoBaseUrls,
   getRepoKeyByStoryId,
 } from "./repoStoryLoader";
+import { getStoryRegistryById } from "./storyRegistry";
 import { StoryBookMeta, StoryIllustration, StoryScene, WaldorfStory } from "./types";
 
 export const PRINT_ROOT_ID = "viwaldorf-print-root";
@@ -493,18 +493,13 @@ function buildPrintableBodyContent(
         })
         .join("\n");
 
-      const isEarth = story.id === EARTH_STORY_ID;
-      const bookBadge = isEarth
-        ? isEn
-          ? `Act ${bk.number}`
-          : isZh
-          ? `第${bk.number}幕`
-          : `Hồi ${bk.number}`
-        : isEn
-        ? `Book ${bk.number}`
+      const entry = getStoryRegistryById(story.id);
+  const isEarth = entry?.repoKey === "earth";
+      const bookBadge = isEn
+        ? `${entry?.unitLabel.en || "Book"} ${bk.number}`
         : isZh
-        ? `第${bk.number}卷`
-        : `Quyển ${bk.number}`;
+        ? `第${bk.number}${entry?.unitLabel.zh || "卷"}`
+        : `${entry?.unitLabel.vi || "Quyển"} ${bk.number}`;
 
       return `<section class="pdf-book">
   <header class="pdf-book-header">
@@ -528,18 +523,15 @@ function buildPrintableBodyContent(
     ? `${story.title} — ${targetBooks[0].title}`
     : story.title;
 
-  const isEarth = story.id === EARTH_STORY_ID;
-  const booksLabel = isEarth
-    ? isEn
+  const entry = getStoryRegistryById(story.id);
+  const isEarth = entry?.repoKey === "earth";
+  const booksLabel = isEn
+    ? entry?.unitLabel.en === "Act"
       ? "Acts"
-      : isZh
-      ? "幕"
-      : "Hồi"
-    : isEn
-    ? "Books"
+      : "Books"
     : isZh
-    ? "卷"
-    : "Quyển";
+    ? entry?.unitLabel.zh || "卷"
+    : entry?.unitLabel.vi || "Quyển";
   const chaptersLabel = isEn ? "Chapters" : isZh ? "章" : "Chương";
   const editionMeta =
     includeImages && totalExportIllustrations > 0

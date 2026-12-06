@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getStoryRegistryByRepoKey, type StoryRepoKey } from "../storyRegistry";
 
 const ALLOWED_EXTENSIONS: Record<string, string> = {
   ".json": "application/json; charset=utf-8",
@@ -28,30 +29,34 @@ function resolveDefaultStoryRepoDir(primaryRel: string, fallbackRel: string): st
 }
 
 /**
+ * Resolves the root directory of a sibling story repository in `/Users/nucnic/Projects/Stories/`
+ * for pre-push local verification.
+ */
+export function getLocalStoryRepoDir(
+  repoKey: StoryRepoKey = "genesis",
+  customDir?: string
+): string {
+  if (customDir) {
+    return path.resolve(process.cwd(), customDir);
+  }
+  const entry = getStoryRegistryByRepoKey(repoKey) || getStoryRegistryByRepoKey("genesis")!;
+  const envDir = process.env[entry.envLocalDirVar];
+  if (envDir) {
+    return path.resolve(process.cwd(), envDir);
+  }
+  return resolveDefaultStoryRepoDir(entry.localDirRel, entry.localDirFallbackRel);
+}
+
+/**
  * Resolves the root directory of the sibling `from-genesis-to-nativity` repository
  * for pre-push local verification.
  */
 export function getLocalGenesisRepoDir(customDir?: string): string {
-  if (customDir) {
-    return path.resolve(process.cwd(), customDir);
-  }
-  if (process.env.GENESIS_LOCAL_REPO_DIR) {
-    return path.resolve(process.cwd(), process.env.GENESIS_LOCAL_REPO_DIR);
-  }
-  return resolveDefaultStoryRepoDir(
-    "../Stories/from-genesis-to-nativity",
-    "../from-genesis-to-nativity"
-  );
+  return getLocalStoryRepoDir("genesis", customDir);
 }
 
 export function getLocalEarthRepoDir(customDir?: string): string {
-  if (customDir) {
-    return path.resolve(process.cwd(), customDir);
-  }
-  if (process.env.EARTH_LOCAL_REPO_DIR) {
-    return path.resolve(process.cwd(), process.env.EARTH_LOCAL_REPO_DIR);
-  }
-  return resolveDefaultStoryRepoDir("../Stories/de-dat-de-nuoc", "../de-dat-de-nuoc");
+  return getLocalStoryRepoDir("earth", customDir);
 }
 
 /**

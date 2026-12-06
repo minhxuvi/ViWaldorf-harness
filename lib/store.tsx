@@ -13,12 +13,14 @@ import { AuthUser, ReadingProgress, WaldorfData, WaldorfStory } from "./types";
 import { getSeedData } from "./seedData";
 import { translations, Language } from "./i18n";
 import {
-  EARTH_JSDELIVR_BASE_URL,
+  DEFAULT_ACTIVE_STORY_ID,
   EARTH_STORY_ID,
-  fetchEarthStoryFromRepo,
-  fetchGenesisStoryFromRepo,
-  GENESIS_JSDELIVR_BASE_URL,
-  GENESIS_STORY_ID,
+  getEnabledStoriesRegistry,
+  getRepoKeyByStoryId,
+  getStoryRegistryById,
+} from "./storyRegistry";
+import {
+  fetchStoryFromRepo,
   REPO_MANUAL_COOLDOWN_MS,
   shouldAutoSyncRepo,
 } from "./repoStoryLoader";
@@ -70,8 +72,9 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const STORAGE_KEY = "viwaldorf_storytelling_v6_two_epics";
+const STORAGE_KEY = "viwaldorf_storytelling_v7_waldorf_library";
 const LEGACY_STORAGE_KEYS = [
+  "viwaldorf_storytelling_v6_two_epics",
   "viwaldorf_storytelling_v5_genesis_180",
   "viwaldorf_storytelling_v4_genesis_180",
   "viwaldorf_storytelling_v3_genesis",
@@ -79,14 +82,15 @@ const LEGACY_STORAGE_KEYS = [
   "viwaldorf_storytelling_v1",
 ];
 const LANG_STORAGE_KEY = "viwaldorf_lang_v2";
-const SUPPORTED_STORY_IDS = [EARTH_STORY_ID, GENESIS_STORY_ID] as const;
+const ENABLED_REGISTRY = getEnabledStoriesRegistry();
+const SUPPORTED_STORY_IDS = ENABLED_REGISTRY.map((entry) => entry.id);
 
 function isSupportedLang(value: unknown): value is Language {
   return value === "vi" || value === "en" || value === "zh";
 }
 
-function isSupportedStoryId(value: unknown): value is (typeof SUPPORTED_STORY_IDS)[number] {
-  return value === EARTH_STORY_ID || value === GENESIS_STORY_ID;
+function isSupportedStoryId(value: unknown): value is string {
+  return typeof value === "string" && SUPPORTED_STORY_IDS.includes(value);
 }
 
 function isValidStoryV5(story: unknown): story is WaldorfStory {
@@ -98,10 +102,8 @@ function isValidStoryV5(story: unknown): story is WaldorfStory {
     Boolean(s.soul) &&
     typeof s.soul?.culturalSpirit === "string" &&
     Array.isArray(s.illustrations) &&
-    s.illustrations.length === 28 &&
     Array.isArray(s.scenes) &&
-    ((s.id === GENESIS_STORY_ID && s.scenes.length === 180) ||
-      (s.id === EARTH_STORY_ID && s.scenes.length === 28)) &&
+    s.scenes.length > 0 &&
     s.scenes.every(
       (sc) =>
         Boolean(sc) &&
@@ -162,7 +164,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [data, setInternalData] = useState<WaldorfData>(() => getSeedData());
   const [lang, setLangState] = useState<Language>("vi");
   const [activeStoryId, setActiveStoryIdState] =
-    useState<string>(EARTH_STORY_ID);
+    useState<string>(DEFAULT_ACTIVE_STORY_ID);
   const [isSyncingRepo, setIsSyncingRepo] = useState<boolean>(false);
   const [syncError, setSyncError] = useState<string>("");
   const [syncNotice, setSyncNotice] = useState<string>("");
@@ -351,16 +353,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       const runPromise = (async (): Promise<WaldorfStory | null> => {
         try {
-          const syncedStory =
-            targetStoryId === EARTH_STORY_ID
-              ? await fetchEarthStoryFromRepo(EARTH_JSDELIVR_BASE_URL, {
-                  preferFresh: Boolean(options?.force),
-                  lang: targetLang,
-                })
-              : await fetchGenesisStoryFromRepo(GENESIS_JSDELIVR_BASE_URL, {
-                  preferFresh: Boolean(options?.force),
-                  lang: targetLang,
-                });
+          const repoKey = getRepoKeyByStoryId(targetStoryId);
+          const syncedStory = await fetchStoryFromRepo(repoKey, undefined, {
+            preferFresh: Boolean(options?.force),
+            lang: targetLang,
+          });
           lastSyncAttemptRef.current[syncKey] = Date.now();
           let resolvedStory: WaldorfStory = syncedStory;
           setInternalData((prev) => {
@@ -390,7 +387,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
               },
               storiesByStoryAndLang: nextByStoryAndLang,
               updatedAt: new Date().toISOString(),
-              version: "6.0-two-epics-multilang",
+              version: "7.0-waldorf-library",
             };
             persist(updated);
             return updated;
@@ -499,7 +496,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       storiesByStoryAndLang: byStoryAndLang,
       updatedAt: new Date().toISOString(),
-      version: "6.0-two-epics-multilang",
+      version: "7.0-waldorf-library",
     });
     setIsProgressLoaded(true);
 
@@ -639,19 +636,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const currentLang = langRef.current;
       const cached = dataRef.current.storiesByStoryAndLang?.[storyId]?.[currentLang];
       if (cached) {
-        setInternalData((prev) => ({
-          ...prev,
-          stories: [
-            cached,
-            ...prev.stories.filter((story) => story.id !== storyId),
-          ],
-          storiesByLang: {
-            ...(prev.storiesByLang || {}),
-            [currentLang]: storyId === EARTH_STORY_ID
-              ? cached
-              : prev.storiesByLang?.[currentLang] || cached,
-          },
-        }));
+        setInternalData((prev) => {
+          const orderedIds = SUPPORTED_STORY_IDS.includes(storyId)
+            ? SUPPORTED_STORY_IDS
+            : prev.stories.map((s) => s.id);
+          const byId = new Map(prev.stories.map((s) => [s.id, s]));
+          byId.set(storyId, cached);
+          const nextStories = orderedIds
+            .map((id) => byId.get(id))
+            .filter((s): s is WaldorfStory => Boolean(s));
+          return {
+            ...prev,
+            stories: nextStories.length > 0 ? nextStories : prev.stories,
+            storiesByLang: {
+              ...(prev.storiesByLang || {}),
+              [currentLang]:
+                storyId === EARTH_STORY_ID
+                  ? cached
+                  : prev.storiesByLang?.[currentLang] || cached,
+            },
+          };
+        });
       }
       if (!cached || !hasFullStoryPassages(cached) || shouldAutoSyncRepo(cached.lastSyncedAt)) {
         void syncFromRepo({ lang: currentLang, storyId });

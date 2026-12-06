@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import { NextRequest, NextResponse } from "next/server";
 import {
-  getLocalEarthRepoDir,
-  getLocalGenesisRepoDir,
+  getLocalStoryRepoDir,
   resolveSafeLocalRepoFile,
 } from "@/lib/server/localRepo";
+import { getStoryRegistryByRepoKey } from "@/lib/storyRegistry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,9 +43,9 @@ export async function GET(
   context: { params: Promise<{ path: string[] }> }
 ) {
   const { path: pathSegments } = await context.params;
-  const repo = request.nextUrl.searchParams.get("repo");
-  const customRoot =
-    repo === "earth" ? getLocalEarthRepoDir() : getLocalGenesisRepoDir();
+  const repoParam = request.nextUrl.searchParams.get("repo");
+  const entry = getStoryRegistryByRepoKey(repoParam);
+  const customRoot = getLocalStoryRepoDir(entry?.repoKey || "genesis");
   const resolved = resolveSafeLocalRepoFile(pathSegments, customRoot);
 
   if (!resolved) {

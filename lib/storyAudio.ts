@@ -1,4 +1,8 @@
-import { EARTH_STORY_ID, getRepoKeyByStoryId, RepoLanguage } from "./repoStoryLoader";
+import {
+  getRepoKeyByStoryId,
+  getStoryRegistryById,
+  type RepoLanguage,
+} from "./storyRegistry";
 
 export type StoryAudioSourceType = "human" | "cloned_voice" | "tts" | "browser_tts";
 
@@ -34,8 +38,8 @@ export interface ResolvedSceneAudio {
 
 export const DEFAULT_PRODUCTION_AUDIO_BASE_URL = "https://xuvi.vn/media/waldorf";
 
-export function getStoryAudioSlug(storyId?: string | null): "de-dat-de-nuoc" | "from-genesis-to-nativity" {
-  return storyId === EARTH_STORY_ID ? "de-dat-de-nuoc" : "from-genesis-to-nativity";
+export function getStoryAudioSlug(storyId?: string | null): string {
+  return getStoryRegistryById(storyId)?.audioSlug || "from-genesis-to-nativity";
 }
 
 export function getAudioBaseUrl(options?: { envBaseUrl?: string }): string {
@@ -67,7 +71,7 @@ export function getAudioManifestCandidates(
   const candidates: AudioManifestCandidate[] = [];
 
   if (isBrowserLocalhost) {
-    const query = repoKey === "earth" ? "?repo=earth" : "";
+    const query = repoKey === "genesis" ? "" : `?repo=${repoKey}`;
     candidates.push({
       manifestUrl: `/api/local-repo/assets/audio/${lang}/audio-manifest.json${query}`,
       resolveTrackUrl: (relPath: string) => {

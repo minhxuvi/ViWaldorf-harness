@@ -47,12 +47,14 @@ import {
   buildRepoFileUrl,
   cleanInlineMarkdown,
   fetchAncientBookMarkdown,
-  EARTH_STORY_ID,
-  EARTH_JSDELIVR_BASE_URL,
-  GENESIS_JSDELIVR_BASE_URL,
   GENESIS_REPO_URL,
   getCandidateRepoBaseUrls,
 } from "@/lib/repoStoryLoader";
+import {
+  getRepoKeyByStoryId,
+  getStoryRegistryById,
+  getStoryRepoUrls,
+} from "@/lib/storyRegistry";
 import {
   Mic,
   Pause,
@@ -1092,14 +1094,16 @@ export function StorytellingPracticePage({
     setAncientBookLoading(true);
     setAncientBookContent("");
     try {
+      const registryEntry = getStoryRegistryById(selectedStory?.id);
+      const repoKey = registryEntry?.repoKey || "genesis";
+      const fallbackBase = registryEntry
+        ? getStoryRepoUrls(registryEntry).jsdelivrBaseUrl
+        : undefined;
       const md = await fetchAncientBookMarkdown(
         book.file,
-        selectedStory?.rawBaseUrl ||
-          (selectedStory?.id === EARTH_STORY_ID
-            ? EARTH_JSDELIVR_BASE_URL
-            : GENESIS_JSDELIVR_BASE_URL),
+        selectedStory?.rawBaseUrl || fallbackBase,
         {
-          repo: selectedStory?.id === EARTH_STORY_ID ? "earth" : "genesis",
+          repo: repoKey,
         }
       );
       ancientCacheRef.current[cacheKey] = md;
@@ -1396,6 +1400,9 @@ export function StorytellingPracticePage({
   const activeSoul =
     selectedStory?.soul.bookSouls?.[activeBookIdForSoul] || selectedStory?.soul;
 
+  const activeStoryRegistry = getStoryRegistryById(selectedStory?.id);
+  const allowProceduralFallback = activeStoryRegistry?.allowProceduralFallback ?? false;
+
   // Đường dẫn ảnh Level 4 qua CDN (chỉ tải khi story-index xác nhận imageGenerated = true)
   const repoImageCandidates = useMemo(() => {
     if (
@@ -1406,11 +1413,11 @@ export function StorytellingPracticePage({
     ) {
       return [];
     }
-    const repo = selectedStory?.id === EARTH_STORY_ID ? "earth" : "genesis";
+    const repo = getRepoKeyByStoryId(selectedStory?.id);
     return getCandidateRepoBaseUrls(selectedStory?.rawBaseUrl, { repo }).map(
       (base) => buildRepoFileUrl(currentIllustration.repoImage, base)
     );
-  }, [currentIllustration, preferProceduralArt, selectedStory?.rawBaseUrl]);
+  }, [currentIllustration, preferProceduralArt, selectedStory?.id, selectedStory?.rawBaseUrl]);
 
   const repoImgUrl = repoImageCandidates.find((u) => !failedRepoImages[u]) || "";
   const shouldShowRepoImg = Boolean(!currentIllustration?.imagePath && repoImgUrl);
@@ -1420,7 +1427,7 @@ export function StorytellingPracticePage({
     Boolean(
       currentIllustration?.imageGenerated &&
       !preferProceduralArt &&
-      selectedStory?.id !== EARTH_STORY_ID
+      allowProceduralFallback
     );
   const level4ImgSrc =
     currentIllustration && hasVisibleLevel4Image
@@ -1643,7 +1650,7 @@ export function StorytellingPracticePage({
                   <p className="text-xs font-semibold text-forestDark">
                     {t.story.utilities.artTitle}
                   </p>
-                  {selectedStory?.id !== EARTH_STORY_ID || shouldShowRepoImg || currentIllustration?.imagePath ? (
+                  {allowProceduralFallback || shouldShowRepoImg || currentIllustration?.imagePath ? (
                     <span className="badge-sand text-[10px]">
                       {shouldShowRepoImg || currentIllustration?.imagePath
                         ? t.story.level4.artModeRepoBadge
@@ -2600,7 +2607,7 @@ export function StorytellingPracticePage({
                 <div className="flex flex-wrap items-center gap-2">
                   {!shouldShowRepoImg &&
                     !currentIllustration.imagePath &&
-                    selectedStory?.id !== EARTH_STORY_ID && (
+                    allowProceduralFallback && (
                     <span className="badge-sand text-[11px]">
                       {t.story.level4.artModeProceduralBadge}
                     </span>
@@ -3039,20 +3046,20 @@ function BookSelectDropdown({
 }) {
   if (books.length === 0) return null;
 
+  const registryEntry = getStoryRegistryById(storyId);
+
   const formatBookLabel = (bk: StoryBookMeta): string => {
-    if (storyId === EARTH_STORY_ID) {
-      if (lang === "en") return `Act ${bk.number} (${bk.totalChapters})`;
-      if (lang === "zh") return `第${bk.number}幕 (${bk.totalChapters})`;
-      return `Hồi ${bk.number} (${bk.totalChapters})`;
-    }
+    const unitEn = registryEntry?.unitLabel.en || "Book";
+    const unitZh = registryEntry?.unitLabel.zh || "卷";
+    const unitVi = registryEntry?.unitLabel.vi || "Quyển";
     if (bk.isEpilogue) {
       if (lang === "en") return `Book V · Epilogue (${bk.totalChapters})`;
       if (lang === "zh") return `第五卷 · 外传 (${bk.totalChapters})`;
       return `Quyển V · Ngoại truyện (${bk.totalChapters})`;
     }
-    if (lang === "en") return `Book ${bk.number} (${bk.totalChapters})`;
-    if (lang === "zh") return `第${bk.number}卷 (${bk.totalChapters})`;
-    return `Quyển ${bk.number} (${bk.totalChapters})`;
+    if (lang === "en") return `${unitEn} ${bk.number} (${bk.totalChapters})`;
+    if (lang === "zh") return `第${bk.number}${unitZh} (${bk.totalChapters})`;
+    return `${unitVi} ${bk.number} (${bk.totalChapters})`;
   };
 
   return (

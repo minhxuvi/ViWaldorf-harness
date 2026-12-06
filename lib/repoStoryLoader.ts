@@ -1,4 +1,18 @@
 import {
+  BEES_STORY_ID,
+  DEFAULT_ACTIVE_STORY_ID,
+  EARTH_STORY_ID,
+  GENESIS_STORY_ID,
+  GNOMES_STORY_ID,
+  SAINTS_STORY_ID,
+  getRepoKeyByStoryId as getRegistryRepoKeyByStoryId,
+  getStoryRegistryById,
+  getStoryRegistryByRepoKey,
+  getStoryRepoUrls,
+  type RepoLanguage,
+  type StoryRepoKey,
+} from "./storyRegistry";
+import {
   AncientBookItem,
   PronunciationGuideItem,
   SceneDetailedOutline,
@@ -11,25 +25,36 @@ import {
   WaldorfStory,
 } from "./types";
 
-export const GENESIS_REPO_OWNER = "xuvivn";
-export const GENESIS_REPO_NAME = "from-genesis-to-nativity";
-export const GENESIS_REPO_BRANCH = "main";
-export const GENESIS_REPO_URL = `https://github.com/${GENESIS_REPO_OWNER}/${GENESIS_REPO_NAME}`;
-export const GENESIS_RAW_BASE_URL = `https://raw.githubusercontent.com/${GENESIS_REPO_OWNER}/${GENESIS_REPO_NAME}/${GENESIS_REPO_BRANCH}`;
-export const GENESIS_JSDELIVR_BASE_URL = `https://cdn.jsdelivr.net/gh/${GENESIS_REPO_OWNER}/${GENESIS_REPO_NAME}@${GENESIS_REPO_BRANCH}`;
+const genesisEntry = getStoryRegistryByRepoKey("genesis")!;
+const earthEntry = getStoryRegistryByRepoKey("earth")!;
+const genesisUrls = getStoryRepoUrls(genesisEntry);
+const earthUrls = getStoryRepoUrls(earthEntry);
+
+export const GENESIS_REPO_OWNER = genesisEntry.repoOwner;
+export const GENESIS_REPO_NAME = genesisEntry.repoName;
+export const GENESIS_REPO_BRANCH = genesisEntry.branch;
+export const GENESIS_REPO_URL = genesisUrls.repoUrl;
+export const GENESIS_RAW_BASE_URL = genesisUrls.rawBaseUrl;
+export const GENESIS_JSDELIVR_BASE_URL = genesisUrls.jsdelivrBaseUrl;
 export const LOCAL_REPO_API_BASE_URL = "/api/local-repo";
-export const GENESIS_STORY_ID = "story-from-genesis-to-nativity";
 
-export const EARTH_REPO_OWNER = "xuvivn";
-export const EARTH_REPO_NAME = "de-dat-de-nuoc";
-export const EARTH_REPO_BRANCH = "main";
-export const EARTH_REPO_URL = `https://github.com/${EARTH_REPO_OWNER}/${EARTH_REPO_NAME}`;
-export const EARTH_RAW_BASE_URL = `https://raw.githubusercontent.com/${EARTH_REPO_OWNER}/${EARTH_REPO_NAME}/${EARTH_REPO_BRANCH}`;
-export const EARTH_JSDELIVR_BASE_URL = `https://cdn.jsdelivr.net/gh/${EARTH_REPO_OWNER}/${EARTH_REPO_NAME}@${EARTH_REPO_BRANCH}`;
-export const EARTH_LOCAL_REPO_API_BASE_URL = "/api/local-repo?repo=earth";
-export const EARTH_STORY_ID = "story-de-dat-de-nuoc";
+export const EARTH_REPO_OWNER = earthEntry.repoOwner;
+export const EARTH_REPO_NAME = earthEntry.repoName;
+export const EARTH_REPO_BRANCH = earthEntry.branch;
+export const EARTH_REPO_URL = earthUrls.repoUrl;
+export const EARTH_RAW_BASE_URL = earthUrls.rawBaseUrl;
+export const EARTH_JSDELIVR_BASE_URL = earthUrls.jsdelivrBaseUrl;
+export const EARTH_LOCAL_REPO_API_BASE_URL = earthUrls.localApiBaseUrl;
 
-export type RepoLanguage = "vi" | "en" | "zh";
+export {
+  EARTH_STORY_ID,
+  GENESIS_STORY_ID,
+  SAINTS_STORY_ID,
+  BEES_STORY_ID,
+  GNOMES_STORY_ID,
+  DEFAULT_ACTIVE_STORY_ID,
+};
+export type { RepoLanguage, StoryRepoKey };
 
 export const REPO_SYNC_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 export const REPO_MANUAL_COOLDOWN_MS = 15 * 1000; // 15 seconds
@@ -80,47 +105,50 @@ export async function mapWithConcurrency<T, R>(
   return results;
 }
 
-export function getRepoKeyByStoryId(storyId?: string | null): "earth" | "genesis" {
-  return storyId === EARTH_STORY_ID ? "earth" : "genesis";
+export function getRepoKeyByStoryId(storyId?: string | null): StoryRepoKey {
+  return getRegistryRepoKeyByStoryId(storyId);
+}
+
+function inferRepoKeyFromUrl(baseUrl?: string): StoryRepoKey | undefined {
+  if (!baseUrl) return undefined;
+  const repoParamMatch = baseUrl.match(/[?&]repo=([a-z0-9_-]+)/i);
+  if (repoParamMatch) {
+    const entry = getStoryRegistryByRepoKey(repoParamMatch[1]);
+    if (entry) return entry.repoKey;
+  }
+  if (baseUrl.includes("de-dat-de-nuoc")) return "earth";
+  if (baseUrl.includes("thanh-tich-va-hiep-si")) return "saints";
+  if (baseUrl.includes("doi-song-loai-ong")) return "bees";
+  if (baseUrl.includes("tinh-linh-re-cay")) return "gnomes";
+  if (baseUrl.includes("from-genesis-to-nativity")) return "genesis";
+  return undefined;
 }
 
 export function getCandidateRepoBaseUrls(
   preferredBaseUrl?: string,
-  options?: { includeLocalApi?: boolean; repo?: "genesis" | "earth" }
+  options?: { includeLocalApi?: boolean; repo?: StoryRepoKey }
 ): string[] {
-  const resolvedRepo: "genesis" | "earth" =
-    options?.repo ||
-    (preferredBaseUrl &&
-    (preferredBaseUrl.includes("de-dat-de-nuoc") || preferredBaseUrl.includes("repo=earth"))
-      ? "earth"
-      : "genesis");
-  const defaults =
-    resolvedRepo === "earth"
-      ? [EARTH_JSDELIVR_BASE_URL, EARTH_RAW_BASE_URL]
-      : [GENESIS_JSDELIVR_BASE_URL, GENESIS_RAW_BASE_URL];
+  const resolvedRepo: StoryRepoKey =
+    options?.repo || inferRepoKeyFromUrl(preferredBaseUrl) || "genesis";
+  const entry = getStoryRegistryByRepoKey(resolvedRepo) || genesisEntry;
+  const urls = getStoryRepoUrls(entry);
+  const defaults = [urls.jsdelivrBaseUrl, urls.rawBaseUrl];
   const isBrowserLocalhost =
     typeof window !== "undefined" &&
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
   const shouldUseLocalApi =
     options?.includeLocalApi === true ||
-    preferredBaseUrl === LOCAL_REPO_API_BASE_URL ||
-    preferredBaseUrl === EARTH_LOCAL_REPO_API_BASE_URL ||
+    Boolean(preferredBaseUrl && preferredBaseUrl.startsWith(LOCAL_REPO_API_BASE_URL)) ||
     (options?.includeLocalApi !== false && isBrowserLocalhost);
 
   const candidates: string[] = [];
   if (shouldUseLocalApi) {
-    candidates.push(
-      resolvedRepo === "earth"
-        ? EARTH_LOCAL_REPO_API_BASE_URL
-        : LOCAL_REPO_API_BASE_URL
-    );
+    candidates.push(urls.localApiBaseUrl);
   }
   if (
     preferredBaseUrl &&
-    preferredBaseUrl !== GENESIS_RAW_BASE_URL &&
-    preferredBaseUrl !== EARTH_RAW_BASE_URL &&
-    preferredBaseUrl !== LOCAL_REPO_API_BASE_URL &&
-    preferredBaseUrl !== EARTH_LOCAL_REPO_API_BASE_URL
+    preferredBaseUrl !== urls.rawBaseUrl &&
+    !preferredBaseUrl.startsWith(LOCAL_REPO_API_BASE_URL)
   ) {
     candidates.push(preferredBaseUrl);
   }
@@ -678,7 +706,7 @@ export function buildGitHubBlobUrl(
 export async function fetchAncientBookMarkdown(
   relativePath: string,
   rawBaseUrl = GENESIS_JSDELIVR_BASE_URL,
-  options?: { preferFresh?: boolean; repo?: "genesis" | "earth" }
+  options?: { preferFresh?: boolean; repo?: StoryRepoKey }
 ): Promise<string> {
   const cacheMode: RequestCache = options?.preferFresh ? "no-cache" : "default";
   const candidateBases = getCandidateRepoBaseUrls(rawBaseUrl, { repo: options?.repo });
@@ -715,59 +743,89 @@ function formatChapterTitle(
   return `Chương ${chapterNumber}: ${trimmed}`;
 }
 
-export async function fetchGenesisStoryFromRepo(
-  rawBaseUrl = GENESIS_JSDELIVR_BASE_URL,
+export async function fetchStoryFromRepo(
+  repo: StoryRepoKey,
+  rawBaseUrl?: string,
   options?: {
     preferFresh?: boolean;
     lang?: RepoLanguage;
-    repo?: "genesis" | "earth";
   }
 ): Promise<WaldorfStory> {
-  const lang: RepoLanguage = options?.lang || "vi";
-  const repo = options?.repo || "genesis";
+  return fetchGenesisStoryFromRepo(rawBaseUrl, {
+    preferFresh: options?.preferFresh,
+    lang: options?.lang,
+    repo,
+  });
+}
+
+export async function fetchGenesisStoryFromRepo(
+  rawBaseUrl?: string,
+  options?: {
+    preferFresh?: boolean;
+    lang?: RepoLanguage;
+    repo?: StoryRepoKey;
+  }
+): Promise<WaldorfStory> {
+  const requestedLang: RepoLanguage = options?.lang || "vi";
+  const repo: StoryRepoKey = options?.repo || "genesis";
+  const registryEntry = getStoryRegistryByRepoKey(repo) || genesisEntry;
+  const repoUrls = getStoryRepoUrls(registryEntry);
   const cacheMode: RequestCache = options?.preferFresh ? "no-cache" : "default";
-  const candidateBases = getCandidateRepoBaseUrls(rawBaseUrl, { repo });
+  const candidateBases = getCandidateRepoBaseUrls(rawBaseUrl || repoUrls.jsdelivrBaseUrl, { repo });
   let indexData: RepoStoryIndex | null = null;
   let activeBaseUrl = candidateBases[0];
+  let activeLang: RepoLanguage = requestedLang;
   let loadedFromLegacyRoot = false;
   let lastStatus = 0;
 
-  const indexCandidates =
-    lang === "vi" ? [`locales/${lang}/story-index.json`, "story-index.json"] : [`locales/${lang}/story-index.json`];
+  const langsToTry: RepoLanguage[] = Array.from(
+    new Set([requestedLang, registryEntry.defaultLanguage, "vi" as RepoLanguage])
+  );
 
-  for (const base of candidateBases) {
-    for (const indexRelPath of indexCandidates) {
-      try {
-        const indexRes = await fetch(buildRepoFileUrl(indexRelPath, base), {
-          cache: cacheMode,
-        });
-        if (indexRes.ok) {
-          const candidateJson = (await indexRes.json()) as Partial<RepoStoryIndex>;
-          if (
-            Array.isArray(candidateJson.chapters) &&
-            candidateJson.chapters.length > 0 &&
-            Array.isArray(candidateJson.illustrations) &&
-            candidateJson.illustrations.length > 0
-          ) {
-            indexData = candidateJson as RepoStoryIndex;
-            activeBaseUrl = base;
-            loadedFromLegacyRoot = indexRelPath === "story-index.json";
-            break;
+  for (const tryLang of langsToTry) {
+    const indexCandidates =
+      tryLang === "vi" && (repo === "genesis" || repo === "earth")
+        ? [`locales/${tryLang}/story-index.json`, "story-index.json"]
+        : [`locales/${tryLang}/story-index.json`];
+
+    for (const base of candidateBases) {
+      for (const indexRelPath of indexCandidates) {
+        try {
+          const indexRes = await fetch(buildRepoFileUrl(indexRelPath, base), {
+            cache: cacheMode,
+          });
+          if (indexRes.ok) {
+            const candidateJson = (await indexRes.json()) as Partial<RepoStoryIndex>;
+            if (
+              Array.isArray(candidateJson.chapters) &&
+              candidateJson.chapters.length > 0 &&
+              Array.isArray(candidateJson.illustrations) &&
+              candidateJson.illustrations.length > 0
+            ) {
+              indexData = candidateJson as RepoStoryIndex;
+              activeBaseUrl = base;
+              activeLang = tryLang;
+              loadedFromLegacyRoot = indexRelPath === "story-index.json";
+              break;
+            }
           }
+          lastStatus = indexRes.status;
+        } catch {
+          // Thử đường dẫn hoặc CDN dự phòng tiếp theo
         }
-        lastStatus = indexRes.status;
-      } catch {
-        // Thử đường dẫn hoặc CDN dự phòng tiếp theo
       }
+      if (indexData) break;
     }
     if (indexData) break;
   }
 
   if (!indexData) {
     throw new Error(
-      `Không thể đọc locales/${lang}/story-index.json từ CDN/Repo${lastStatus ? ` (${lastStatus})` : ""}`
+      `Không thể đọc locales/${requestedLang}/story-index.json từ CDN/Repo (${registryEntry.repoOwner}/${registryEntry.repoName})${lastStatus ? ` (${lastStatus})` : ""}`
     );
   }
+
+  const lang: RepoLanguage = activeLang;
 
   const resolvePath = (p: string) =>
     loadedFromLegacyRoot ? (p || "").trim().replace(/^\/+/, "") : resolveLocaleRepoPath(p, lang);
@@ -962,67 +1020,40 @@ export async function fetchGenesisStoryFromRepo(
   });
 
   const primarySoul = bookSouls["quyen-1"] || Object.values(bookSouls)[0] || {
-    culturalSpirit:
-      repo === "earth"
-        ? "Sử thi Mường Đẻ đất đẻ nước bám theo lời mo, tiếng Mường, nhịp điệu lễ tang và đời sống cộng đồng."
-        : "Đại sử thi 5 Quyển (180 Chương · 28 Tranh minh họa) kết nối từ Khởi Nguyên Sáng Thế đến Đêm Giáng Sinh.",
-    storytellingRhythm:
-      repo === "earth"
-        ? "Giọng kể trang trọng, khoan thai và giàu hình ảnh cho trẻ 9–10 tuổi."
-        : "Giọng kể tự nhiên, ấm áp và giàu hình ảnh trực quan cho trẻ 9–10 tuổi theo tinh thần Jakob Streit.",
-    ageMetaphor:
-      repo === "earth"
-        ? "Hành trình về nguồn cội đất, nước, nòi giống, mùa vụ và nếp sống cộng đồng Mường."
-        : "Hành trình tìm ánh sáng nội tâm, lòng kiên trung và tình thương trao đi không vụ lợi.",
+    culturalSpirit: registryEntry.fallbackMeta.culturalSpirit,
+    storytellingRhythm: registryEntry.fallbackMeta.storytellingRhythm,
+    ageMetaphor: registryEntry.fallbackMeta.ageMetaphor,
     pronunciations: [],
   };
 
+  const repoFullName = `${registryEntry.repoOwner}/${registryEntry.repoName}`;
   const localizedSourceInfo =
-    repo === "earth"
-      ? lang === "en"
-        ? `Source: xuvivn/de-dat-de-nuoc · ${indexData.total_books} Acts · ${indexData.total_chapters} Chapters · ${illustrations.length} Illustrations`
-        : lang === "zh"
-        ? `语料来源：xuvivn/de-dat-de-nuoc · ${indexData.total_books}幕 · ${indexData.total_chapters}章 · ${illustrations.length}幅画作`
-        : `Nguồn từ repo xuvivn/de-dat-de-nuoc · ${indexData.total_books} Hồi · ${indexData.total_chapters} Chương · ${illustrations.length} Tranh`
-      : lang === "en"
-      ? `Source: xuvivn/from-genesis-to-nativity · ${indexData.total_books} Books · ${indexData.total_chapters} Chapters · ${illustrations.length} Illustrations`
+    lang === "en"
+      ? `Source: ${repoFullName} · ${indexData.total_books} ${
+          registryEntry.unitLabel.en === "Act" ? "Acts" : "Books"
+        } · ${indexData.total_chapters} Chapters · ${illustrations.length} Illustrations`
       : lang === "zh"
-      ? `语料来源：xuvivn/from-genesis-to-nativity · ${indexData.total_books}卷 · ${indexData.total_chapters}章 · ${illustrations.length}幅插画`
-      : `Nguồn từ repo xuvivn/from-genesis-to-nativity · ${indexData.total_books} Quyển · ${indexData.total_chapters} Chương · ${illustrations.length} Tranh`;
+      ? `语料来源：${repoFullName} · ${indexData.total_books}${registryEntry.unitLabel.zh} · ${indexData.total_chapters}章 · ${illustrations.length}幅插画`
+      : `Nguồn từ repo ${repoFullName} · ${indexData.total_books} ${registryEntry.unitLabel.vi} · ${indexData.total_chapters} Chương · ${illustrations.length} Tranh`;
 
   const localizedGoal =
     repo === "earth"
-      ? lang === "en"
-        ? "Explore the Mường epic background and practice all 28 chapters across 4 levels—from full text to wordless visual recall."
-        : lang === "zh"
-        ? "理解芒族史诗背景与精神，并循序练习讲述全28章。"
-        : "Đọc hiểu bối cảnh sử thi Mường & luyện kể trọn vẹn 28 Chương theo 4 cấp độ từ toàn văn đến tranh gợi nhớ."
-      : lang === "en"
-      ? "Explore background context and practice telling all 180 chapters across 4 levels—from full text to 28 wordless illustrations."
-      : lang === "zh"
-      ? "理解故事背景与精神，并循序练习讲述全180章——从完整全文到28幅纯视觉记忆插画。"
-      : "Đọc hiểu bối cảnh & luyện kể trọn vẹn 180 Chương theo 4 cấp độ từ toàn văn đến 28 tranh thuần hình ảnh.";
+      ? registryEntry.fallbackMeta.goal[lang]
+      : repo === "genesis"
+      ? registryEntry.fallbackMeta.goal[lang]
+      : registryEntry.fallbackMeta.goal[lang];
 
   return {
-    id: repo === "earth" ? EARTH_STORY_ID : GENESIS_STORY_ID,
+    id: registryEntry.id,
     language: lang,
-    title:
-      indexData.title ||
-      (repo === "earth"
-        ? "Đẻ Đất Đẻ Nước — Bộ Sử Thi Luyện Kể Chuyện"
-        : "Từ Sáng Thế Đến Giáng Sinh — Bộ Sử Thi Luyện Kể Chuyện"),
-    titleEn:
-      lang === "en"
-        ? indexData.title
-        : repo === "earth"
-        ? "The Birth of Earth and Water — Epic Storytelling Practice"
-        : "From Genesis to Nativity — Epic Storytelling Practice",
+    title: indexData.title || registryEntry.fallbackMeta.title[lang],
+    titleEn: lang === "en" ? indexData.title : registryEntry.fallbackMeta.titleEn,
     sourceInfo: localizedSourceInfo,
-    targetAge: indexData.target_age || (lang === "en" ? "9–10 years" : lang === "zh" ? "9–10岁" : "9–10 tuổi"),
-    styleReference: indexData.style_reference || (repo === "earth" ? "Sử thi Mường — lời mo" : "Jakob Streit"),
+    targetAge: indexData.target_age || registryEntry.fallbackMeta.targetAge[lang],
+    styleReference: indexData.style_reference || registryEntry.fallbackMeta.styleReference[lang],
     goal: localizedGoal,
     defaultArtStyle: "chalkboard",
-    repoUrl: repo === "earth" ? EARTH_REPO_URL : GENESIS_REPO_URL,
+    repoUrl: repoUrls.repoUrl,
     rawBaseUrl: activeBaseUrl,
     lastSyncedAt: new Date().toISOString(),
     books: booksMeta,
