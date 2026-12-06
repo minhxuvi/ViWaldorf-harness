@@ -24,22 +24,22 @@ export async function POST(request: NextRequest) {
       readingProgress?: unknown;
     };
 
-    const user = loginUser({
+    const user = await loginUser({
       email: String(body.email || ""),
       password: String(body.password || ""),
     });
 
     const userId = Number(user.id);
-    const remoteProgress = getUserReadingProgress(userId);
+    const remoteProgress = await getUserReadingProgress(userId);
     const localProgress = sanitizeReadingProgress(body.readingProgress);
     const mergedProgress = mergeReadingProgress(localProgress, remoteProgress);
 
     let finalProgress = remoteProgress;
     if (mergedProgress) {
-      finalProgress = saveUserReadingProgress(userId, mergedProgress) || mergedProgress;
+      finalProgress = (await saveUserReadingProgress(userId, mergedProgress)) || mergedProgress;
     }
 
-    const { token, expiresAt } = createSession(userId);
+    const { token, expiresAt } = await createSession(userId);
     const response = NextResponse.json({
       user: toPublicAuthUser(user),
       readingProgress: finalProgress,
@@ -50,6 +50,7 @@ export async function POST(request: NextRequest) {
     if (err instanceof AuthError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
+    console.error("[api/auth/login]", err);
     return NextResponse.json({ error: "Không thể đăng nhập lúc này." }, { status: 500 });
   }
 }

@@ -43,8 +43,11 @@ import {
   getEditorialUser,
   getFeedbackThreadById,
   getUserReadingProgress,
+  isDbConfigured,
   listFeedbackThreads,
   resetDbForTests,
+  resolveDbConfig,
+  run,
   saveUserReadingProgress,
   updateFeedbackDevelopment,
 } from "../lib/server/db";
@@ -70,8 +73,8 @@ import {
 } from "../lib/repoStoryLoader";
 import {
   getLocalEarthRepoDir,
-  getLocalStoryRepoDir,
   getLocalGenesisRepoDir,
+  getLocalStoryRepoDir,
   resolveSafeLocalRepoFile,
 } from "../lib/server/localRepo";
 import { WaldorfArtStyle } from "../lib/types";
@@ -790,49 +793,208 @@ test("Reading Progress: validates, resolves chapter/illustration by ID, computes
   assert.equal(mergeReadingProgress(newer, older)?.sceneId, targetChapter.id);
 });
 
-test("Auth, Google SSO & Reading Progress Sync: registers, logs in, links Google accounts safely, and syncs progress", () => {
-  resetDbForTests(":memory:");
+test("MariaDB config resolution, OAuth URL builder, Bearer guard, and Zero-AI feedback copy", () => {
+  const envKeys = [
+    "DATABASE_URL",
+    "DB_HOST",
+    "DB_PORT",
+    "DB_DATABASE",
+    "DB_USERNAME",
+    "DB_USER",
+    "DB_PASSWORD",
+    "DB_SSL",
+    "DB_SSL_REJECT_UNAUTHORIZED",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GOOGLE_REDIRECT_URI",
+    "FEEDBACK_API_TOKEN",
+  ] as const;
+  const prev: Partial<Record<(typeof envKeys)[number], string | undefined>> = {};
+  for (const key of envKeys) {
+    prev[key] = process.env[key];
+    delete process.env[key];
+  }
+
+  try {
+    // Unconfigured MariaDB fails fast with explicit message
+    assert.equal(isDbConfigured(), false);
+    assert.throws(() => resolveDbConfig(), /MariaDB configuration is missing/);
+
+    // DATABASE_URL parsing with encoded credentials and SSL
+    process.env.DATABASE_URL =
+      "mysql://waldorf_u:p%40ss%231@vps.xuvi.vn:3307/waldorf_db?ssl=true";
+    assert.equal(isDbConfigured(), true);
+    const urlConfig = resolveDbConfig();
+    assert.equal(urlConfig.poolOptions.host, "vps.xuvi.vn");
+    assert.equal(urlConfig.poolOptions.port, 3307);
+    assert.equal(urlConfig.poolOptions.user, "waldorf_u");
+    assert.equal(urlConfig.poolOptions.password, "p@ss#1");
+    assert.equal(urlConfig.poolOptions.database, "waldorf_db");
+    assert.deepEqual(urlConfig.poolOptions.ssl, { rejectUnauthorized: true });
+
+    // Discrete DB_* vars with DB_SSL=no-verify
+    delete process.env.DATABASE_URL;
+    process.env.DB_HOST = "198.51.100.10";
+    process.env.DB_PORT = "3306";
+    process.env.DB_DATABASE = "xuvi_waldorf";
+    process.env.DB_USERNAME = "xuvi_user";
+    process.env.DB_PASSWORD = "secret";
+    process.env.DB_SSL = "no-verify";
+    assert.equal(isDbConfigured(), true);
+    const discreteConfig = resolveDbConfig();
+    assert.equal(discreteConfig.poolOptions.host, "198.51.100.10");
+    assert.equal(discreteConfig.poolOptions.port, 3306);
+    assert.equal(discreteConfig.poolOptions.user, "xuvi_user");
+    assert.equal(discreteConfig.poolOptions.password, "secret");
+    assert.equal(discreteConfig.poolOptions.database, "xuvi_waldorf");
+    assert.deepEqual(discreteConfig.poolOptions.ssl, { rejectUnauthorized: false });
+
+    // Google OAuth URL & bearer token guard
+    process.env.GOOGLE_CLIENT_ID = "test-google-client-id";
+    process.env.GOOGLE_CLIENT_SECRET = "test-google-client-secret";
+    process.env.GOOGLE_REDIRECT_URI = "http://localhost:3000/api/auth/google/callback";
+    assert.equal(isGoogleOAuthConfigured("http://localhost:3000"), true);
+    const authUrl = new URL(buildGoogleAuthorizationUrl("csrf-state-123", "http://localhost:3000"));
+    assert.equal(authUrl.origin, "https://accounts.google.com");
+    assert.equal(authUrl.searchParams.get("scope"), "openid profile email");
+    assert.equal(authUrl.searchParams.get("prompt"), "select_account");
+    assert.equal(authUrl.searchParams.get("state"), "csrf-state-123");
+
+    process.env.FEEDBACK_API_TOKEN = "editorial-secret-token";
+    assert.equal(verifyFeedbackBearerToken("Bearer wrong-token"), false);
+    assert.equal(verifyFeedbackBearerToken("Bearer editorial-secret-token"), true);
+
+    // Strict Zero-AI check across feedback i18n copy and UI component
+    const feedbackCopyVi = JSON.stringify(translations.vi.feedback);
+    const feedbackCopyEn = JSON.stringify(translations.en.feedback);
+    const feedbackCopyZh = JSON.stringify(translations.zh.feedback);
+    assert.ok(!/\bai\b|trợ lý ai/i.test(feedbackCopyVi), "Vietnamese feedback copy must not mention AI");
+    assert.ok(!/\bai\b|assistant/i.test(feedbackCopyEn), "English feedback copy must not mention AI");
+    assert.ok(!/\bai\b|人工智能|智能助手/i.test(feedbackCopyZh), "Chinese feedback copy must not mention AI");
+
+    const feedbackComponentSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "FeedbackSection.tsx"),
+      "utf8"
+    );
+    assert.ok(
+      !/Trợ lý AI|is_ai|\bAI\b/.test(feedbackComponentSrc),
+      "FeedbackSection.tsx must not mention AI"
+    );
+  } finally {
+    for (const key of envKeys) {
+      const val = prev[key];
+      if (val === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = val;
+      }
+    }
+  }
+});
+
+function configureTestMariaDbEnv(): { restore: () => Promise<void> } | null {
+  const testUrl = process.env.TEST_DATABASE_URL?.trim();
+  const testHost = process.env.TEST_DB_HOST?.trim();
+  if (!testUrl && !testHost) {
+    return null;
+  }
+
+  const keys = [
+    "DATABASE_URL",
+    "DB_HOST",
+    "DB_PORT",
+    "DB_DATABASE",
+    "DB_USERNAME",
+    "DB_PASSWORD",
+    "DB_SSL",
+  ] as const;
+  const prev: Partial<Record<(typeof keys)[number], string | undefined>> = {};
+  for (const key of keys) {
+    prev[key] = process.env[key];
+  }
+
+  if (testUrl) {
+    process.env.DATABASE_URL = testUrl;
+  } else if (testHost) {
+    delete process.env.DATABASE_URL;
+    process.env.DB_HOST = testHost;
+    if (process.env.TEST_DB_PORT) process.env.DB_PORT = process.env.TEST_DB_PORT;
+    if (process.env.TEST_DB_DATABASE) process.env.DB_DATABASE = process.env.TEST_DB_DATABASE;
+    if (process.env.TEST_DB_USERNAME) process.env.DB_USERNAME = process.env.TEST_DB_USERNAME;
+    if (process.env.TEST_DB_PASSWORD !== undefined) process.env.DB_PASSWORD = process.env.TEST_DB_PASSWORD;
+    if (process.env.TEST_DB_SSL) process.env.DB_SSL = process.env.TEST_DB_SSL;
+  }
+
+  return {
+    restore: async () => {
+      await resetDbForTests();
+      for (const key of keys) {
+        const val = prev[key];
+        if (val === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = val;
+        }
+      }
+    },
+  };
+}
+
+test("Auth, Google SSO & Reading Progress Sync: registers, logs in, links Google accounts safely, and syncs progress", async (t) => {
+  const dbScope = configureTestMariaDbEnv();
+  if (!dbScope) {
+    t.skip("Requires TEST_DATABASE_URL or TEST_DB_HOST (MariaDB test database)");
+    return;
+  }
+
+  await resetDbForTests();
   const prevEnv = {
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     GOOGLE_REDIRECT_URI: process.env.GOOGLE_REDIRECT_URI,
   };
+  const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const parentEmail = `me.an.${uniqueSuffix}@example.com`;
+  const gmailEmail = `thay.minh.${uniqueSuffix}@gmail.com`;
+  const linkedGmailEmail = `co.lan.${uniqueSuffix}@gmail.com`;
+  const createdUserIds: number[] = [];
 
   try {
     // 1. Register & login via Email + Password
-    const parent = registerUser({
+    const parent = await registerUser({
       name: "Mẹ An",
-      email: "me.an@example.com",
+      email: parentEmail,
       password: "waldorf-story-password",
     });
-    assert.equal(parent.email, "me.an@example.com");
+    createdUserIds.push(Number(parent.id));
+    assert.equal(parent.email, parentEmail);
     assert.equal(parent.role, "member");
 
-    const loggedIn = loginUser({
-      email: "ME.AN@example.com",
+    const loggedIn = await loginUser({
+      email: parentEmail.toUpperCase(),
       password: "waldorf-story-password",
     });
     assert.equal(loggedIn.id, parent.id);
 
-    assert.throws(
-      () => loginUser({ email: "me.an@example.com", password: "wrong-password" }),
+    await assert.rejects(
+      () => loginUser({ email: parentEmail, password: "wrong-password" }),
       AuthError
     );
 
     // Editorial account cannot log in interactively
-    const editorial = getEditorialUser();
+    const editorial = await getEditorialUser();
     assert.equal(editorial.role, "editorial");
-    assert.throws(
+    await assert.rejects(
       () => loginUser({ email: editorial.email, password: "any-password" }),
       AuthError
     );
 
     // Session cookie roundtrip
-    const session = createSession(Number(parent.id));
-    const resolvedUser = getUserBySessionToken(session.token);
+    const session = await createSession(Number(parent.id));
+    const resolvedUser = await getUserBySessionToken(session.token);
     assert.equal(resolvedUser?.id, parent.id);
-    destroySession(session.token);
-    assert.equal(getUserBySessionToken(session.token), null);
+    await destroySession(session.token);
+    assert.equal(await getUserBySessionToken(session.token), null);
 
     // 2. Save and retrieve reading progress per user (respecting latest timestamp)
     const olderProg = {
@@ -853,9 +1015,9 @@ test("Auth, Google SSO & Reading Progress Sync: registers, logs in, links Google
       scrollRatio: 0.61,
       updatedAt: "2026-11-18T08:15:00.000Z",
     };
-    saveUserReadingProgress(Number(parent.id), newerProg);
-    saveUserReadingProgress(Number(parent.id), olderProg);
-    const loadedProg = getUserReadingProgress(Number(parent.id));
+    await saveUserReadingProgress(Number(parent.id), newerProg);
+    await saveUserReadingProgress(Number(parent.id), olderProg);
+    const loadedProg = await getUserReadingProgress(Number(parent.id));
     assert.equal(loadedProg?.sceneId, "quyen-2-chuong-10");
     assert.equal(loadedProg?.scrollY, 880);
 
@@ -872,11 +1034,11 @@ test("Auth, Google SSO & Reading Progress Sync: registers, logs in, links Google
     assert.equal(authUrl.searchParams.get("state"), "csrf-state-123");
 
     // Unverified Google email must be rejected
-    assert.throws(
+    await assert.rejects(
       () =>
         authenticateWithGoogleProfile({
-          sub: "google-sub-unverified",
-          email: "unverified@gmail.com",
+          sub: `google-sub-unverified-${uniqueSuffix}`,
+          email: `unverified.${uniqueSuffix}@gmail.com`,
           email_verified: false,
           name: "Unverified",
         }),
@@ -884,21 +1046,22 @@ test("Auth, Google SSO & Reading Progress Sync: registers, logs in, links Google
     );
 
     // New Gmail user is created cleanly
-    const googleUser = authenticateWithGoogleProfile({
-      sub: "google-sub-1",
-      email: "thay.minh@gmail.com",
+    const googleUser = await authenticateWithGoogleProfile({
+      sub: `google-sub-1-${uniqueSuffix}`,
+      email: gmailEmail,
       email_verified: true,
       name: "Thầy Minh",
     });
-    assert.equal(googleUser.google_id, "google-sub-1");
+    createdUserIds.push(Number(googleUser.id));
+    assert.equal(googleUser.google_id, `google-sub-1-${uniqueSuffix}`);
     assert.equal(googleUser.password_hash, null);
 
     // Existing non-Gmail account is NOT auto-linked when non-authoritative third-party email collides
-    assert.throws(
+    await assert.rejects(
       () =>
         authenticateWithGoogleProfile({
-          sub: "google-sub-other",
-          email: "me.an@example.com",
+          sub: `google-sub-other-${uniqueSuffix}`,
+          email: parentEmail,
           email_verified: true,
           name: "Other",
         }),
@@ -906,47 +1069,66 @@ test("Auth, Google SSO & Reading Progress Sync: registers, logs in, links Google
     );
 
     // Existing @gmail.com password user IS safely linked once when google_id is null
-    const gmailPasswordUser = registerUser({
+    const gmailPasswordUser = await registerUser({
       name: "Cô Lan",
-      email: "co.lan@gmail.com",
+      email: linkedGmailEmail,
       password: "secure-password-123",
     });
-    const linked = authenticateWithGoogleProfile({
-      sub: "google-sub-lan",
-      email: "co.lan@gmail.com",
+    createdUserIds.push(Number(gmailPasswordUser.id));
+    const linked = await authenticateWithGoogleProfile({
+      sub: `google-sub-lan-${uniqueSuffix}`,
+      email: linkedGmailEmail,
       email_verified: true,
       name: "Cô Lan Google",
     });
     assert.equal(linked.id, gmailPasswordUser.id);
-    assert.equal(linked.google_id, "google-sub-lan");
+    assert.equal(linked.google_id, `google-sub-lan-${uniqueSuffix}`);
     assert.equal(linked.name, "Cô Lan", "Must preserve original profile name");
   } finally {
+    try {
+      if (createdUserIds.length > 0) {
+        const placeholders = createdUserIds.map(() => "?").join(", ");
+        await run(`DELETE FROM users WHERE id IN (${placeholders})`, createdUserIds);
+      }
+    } catch {
+      // Ignore cleanup error if DB connection failed
+    }
     process.env.GOOGLE_CLIENT_ID = prevEnv.GOOGLE_CLIENT_ID;
     process.env.GOOGLE_CLIENT_SECRET = prevEnv.GOOGLE_CLIENT_SECRET;
     process.env.GOOGLE_REDIRECT_URI = prevEnv.GOOGLE_REDIRECT_URI;
-    resetDbForTests();
+    await dbScope.restore();
   }
 });
 
-test("Community Feedback (Zero-AI): supports threads, replies, editorial responses, development progress, and zero AI references", () => {
-  resetDbForTests(":memory:");
+test("Community Feedback (Zero-AI): supports threads, replies, editorial responses, development progress, and zero AI references", async (t) => {
+  const dbScope = configureTestMariaDbEnv();
+  if (!dbScope) {
+    t.skip("Requires TEST_DATABASE_URL or TEST_DB_HOST (MariaDB test database)");
+    return;
+  }
+
+  await resetDbForTests();
   const prevToken = process.env.FEEDBACK_API_TOKEN;
+  const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const createdUserIds: number[] = [];
 
   try {
     process.env.FEEDBACK_API_TOKEN = "editorial-secret-token";
 
-    const author = registerUser({
+    const author = await registerUser({
       name: "Phụ huynh Hoa",
-      email: "hoa@example.com",
+      email: `hoa.${uniqueSuffix}@example.com`,
       password: "waldorf-parent-pass",
     });
-    const peer = registerUser({
+    createdUserIds.push(Number(author.id));
+    const peer = await registerUser({
       name: "Giáo viên Nam",
-      email: "nam@example.com",
+      email: `nam.${uniqueSuffix}@example.com`,
       password: "waldorf-teacher-pass",
     });
+    createdUserIds.push(Number(peer.id));
 
-    const thread = createFeedbackThread({
+    const thread = await createFeedbackThread({
       userId: Number(author.id),
       title: "Góp ý cỡ chữ khi đọc buổi tối",
       body: "Rất mong giữ cỡ chữ Lớn ổn định khi mở lại chương truyện.",
@@ -956,7 +1138,7 @@ test("Community Feedback (Zero-AI): supports threads, replies, editorial respons
     assert.equal(thread.development.status, "none");
 
     // Member reply keeps status open
-    const peerReply = createFeedbackReply({
+    const peerReply = await createFeedbackReply({
       threadId: thread.id,
       userId: Number(peer.id),
       body: "Mình cũng thấy rất hữu ích khi đọc cho con trước giờ ngủ.",
@@ -968,8 +1150,8 @@ test("Community Feedback (Zero-AI): supports threads, replies, editorial respons
     assert.equal(verifyFeedbackBearerToken("Bearer wrong-token"), false);
     assert.equal(verifyFeedbackBearerToken("Bearer editorial-secret-token"), true);
 
-    const editorial = getEditorialUser();
-    const editorialReply = createFeedbackReply({
+    const editorial = await getEditorialUser();
+    const editorialReply = await createFeedbackReply({
       threadId: thread.id,
       userId: Number(editorial.id),
       body: "Ban biên tập đã bổ sung lưu tự động cỡ chữ và vị trí đang đọc.",
@@ -980,7 +1162,7 @@ test("Community Feedback (Zero-AI): supports threads, replies, editorial respons
     assert.equal(editorialReply.thread.status, "answered");
 
     // Development metadata lifecycle
-    const updatedDev = updateFeedbackDevelopment(thread.id, {
+    const updatedDev = await updateFeedbackDevelopment(thread.id, {
       development_status: "implemented",
       openspec_change: "restore-reading-progress",
     });
@@ -988,20 +1170,19 @@ test("Community Feedback (Zero-AI): supports threads, replies, editorial respons
     assert.ok(updatedDev.development.implementedAt);
 
     // Filter threads by status
-    const answeredThreads = listFeedbackThreads({ status: "answered", includeMessages: true });
-    assert.equal(answeredThreads.length, 1);
-    assert.equal(answeredThreads[0].messages?.length, 2);
+    const answeredThreads = await listFeedbackThreads({ status: "answered", includeMessages: true });
+    assert.ok(answeredThreads.some((item) => item.id === thread.id && item.messages?.length === 2));
 
     // Non-author cannot close thread; author can close thread
-    assert.throws(
+    await assert.rejects(
       () => closeFeedbackThread({ threadId: thread.id, userId: Number(peer.id) }),
       FeedbackActionError
     );
-    const closed = closeFeedbackThread({ threadId: thread.id, userId: Number(author.id) });
+    const closed = await closeFeedbackThread({ threadId: thread.id, userId: Number(author.id) });
     assert.equal(closed.status, "closed");
 
     // Replying to closed thread fails with 422
-    assert.throws(
+    await assert.rejects(
       () =>
         createFeedbackReply({
           threadId: thread.id,
@@ -1012,28 +1193,20 @@ test("Community Feedback (Zero-AI): supports threads, replies, editorial respons
     );
 
     // Strict Zero-AI check across feedback payloads, i18n copy, and UI component
-    const loaded = getFeedbackThreadById(thread.id);
+    const loaded = await getFeedbackThreadById(thread.id);
     const serializedThread = JSON.stringify(loaded);
     assert.ok(!/is_ai|trợ lý ai|\bai\b/i.test(serializedThread), "Feedback API payload must not mention AI");
-
-    const feedbackCopyVi = JSON.stringify(translations.vi.feedback);
-    const feedbackCopyEn = JSON.stringify(translations.en.feedback);
-    const feedbackCopyZh = JSON.stringify(translations.zh.feedback);
-    assert.ok(!/\bai\b|trợ lý ai/i.test(feedbackCopyVi), "Vietnamese feedback copy must not mention AI");
-    assert.ok(!/\bai\b|assistant/i.test(feedbackCopyEn), "English feedback copy must not mention AI");
-    assert.ok(!/\bai\b|人工智能|智能助手/i.test(feedbackCopyZh), "Chinese feedback copy must not mention AI");
-
-    const feedbackComponentSrc = fs.readFileSync(
-      path.join(process.cwd(), "components", "FeedbackSection.tsx"),
-      "utf8"
-    );
-    assert.ok(
-      !/Trợ lý AI|is_ai|\bAI\b/.test(feedbackComponentSrc),
-      "FeedbackSection.tsx must not mention AI"
-    );
   } finally {
+    try {
+      if (createdUserIds.length > 0) {
+        const placeholders = createdUserIds.map(() => "?").join(", ");
+        await run(`DELETE FROM users WHERE id IN (${placeholders})`, createdUserIds);
+      }
+    } catch {
+      // Ignore cleanup error if DB connection failed
+    }
     process.env.FEEDBACK_API_TOKEN = prevToken;
-    resetDbForTests();
+    await dbScope.restore();
   }
 });
 

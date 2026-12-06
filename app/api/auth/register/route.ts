@@ -19,17 +19,17 @@ export async function POST(request: NextRequest) {
       readingProgress?: unknown;
     };
 
-    const user = registerUser({
+    const user = await registerUser({
       name: String(body.name || ""),
       email: String(body.email || ""),
       password: String(body.password || ""),
     });
 
     const savedProgress = body.readingProgress
-      ? saveUserReadingProgress(Number(user.id), body.readingProgress)
+      ? await saveUserReadingProgress(Number(user.id), body.readingProgress)
       : null;
 
-    const { token, expiresAt } = createSession(Number(user.id));
+    const { token, expiresAt } = await createSession(Number(user.id));
     const response = NextResponse.json(
       {
         user: toPublicAuthUser(user),
@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
     if (err instanceof AuthError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
+    console.error("[api/auth/register]", err);
     return NextResponse.json(
       { error: "Không thể đăng ký tài khoản lúc này." },
       { status: 500 }

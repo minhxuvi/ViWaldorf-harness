@@ -1,0 +1,22 @@
+# Cycle 25 — Persistent Auth & Feedback Database (`MariaDB` via `mysql2`)
+
+- **Date**: 2026-12-06
+- **Gates**:
+  - **G1 (DAO & Life Safety)**: `PASS` — `git diff DAO.md` is empty; migrating from local-disk `node:sqlite` to MariaDB (`mysql2/promise`) removes the read-only/ephemeral serverless filesystem failure on Vercel while preserving zero-AI architecture and existing validation/privacy guarantees.
+  - **G2 (Truth in Evidence)**: `PASS` — Evidence levels:
+    - Full test suite including live MariaDB integration tests (`Auth, Google SSO & Reading Progress Sync` and `Community Feedback`) against `xuvivn_waldorf` on VPS (`pnpm test`): `automated` (34/34 pass, 0 skipped, 0 fail)
+    - TypeScript check (`npx tsc --noEmit`) & Next.js build (`pnpm build`): `automated`
+    - Production (`waldorf.xuvi.vn` on Vercel → VPS MariaDB): `unverified` (pending Vercel env vars and git commit/push/deploy).
+  - **G3 (Privacy & Secrets)**: `PASS` — Credentials stay in environment variables (`DATABASE_URL` or `DB_HOST`/`DB_PORT`/`DB_DATABASE`/`DB_USERNAME`/`DB_PASSWORD`/`DB_SSL`) only; `.env` is untouched and untracked; no passwords or secrets stored in repository files.
+- **Changes**:
+  - Replaced `@libsql/client` with `mysql2` in `package.json` and `pnpm-lock.yaml`.
+  - Rewrote `lib/server/db.ts` for MariaDB (`mysql2/promise`) across all environments (no SQLite/libSQL fallback), with `DATABASE_URL` and discrete `DB_*` + `DB_SSL` (`true` / `no-verify` / `false`) configuration, serverless-friendly pool settings, InnoDB `utf8mb4_unicode_ci` auto-schema initialization, `ON DUPLICATE KEY UPDATE` progress upsert, and async `resetDbForTests()`.
+  - Updated `lib/server/auth.ts` and all DB-backed route handlers under `app/api/**` to async/await with `console.error` diagnostics on generic error catch paths.
+  - Updated `next.config.ts` `serverExternalPackages` to `["mysql2"]`.
+  - Updated `tests/storytelling_practice.test.ts` with MariaDB config unit tests and gated live MariaDB integration tests (`TEST_DATABASE_URL` / `TEST_DB_HOST`).
+  - Updated `.env.example`, `harness/specs/01-architecture-overview.md`, and `README.md`.
+- **Verification**:
+  - `TEST_DB_HOST=... TEST_DB_PORT=3306 TEST_DB_DATABASE=... TEST_DB_USERNAME=... TEST_DB_PASSWORD=... pnpm test` — 34 pass, 0 skipped, 0 fail (`automated`)
+  - `npx tsc --noEmit` — pass (`automated`)
+  - `pnpm build` — pass (`automated`)
+- **Verdict**: `KEEP`

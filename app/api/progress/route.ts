@@ -10,7 +10,7 @@ export async function GET() {
   if (!user) {
     return NextResponse.json({ error: "Chưa đăng nhập." }, { status: 401 });
   }
-  const readingProgress = getUserReadingProgress(Number(user.id));
+  const readingProgress = await getUserReadingProgress(Number(user.id));
   return NextResponse.json({ readingProgress });
 }
 
@@ -22,12 +22,13 @@ export async function PUT(request: NextRequest) {
 
   try {
     const body = (await request.json()) as { readingProgress?: unknown };
-    const saved = saveUserReadingProgress(Number(user.id), body.readingProgress ?? body);
+    const saved = await saveUserReadingProgress(Number(user.id), body.readingProgress ?? body);
     if (!saved) {
       return NextResponse.json({ error: "Dữ liệu tiến độ không hợp lệ." }, { status: 422 });
     }
     return NextResponse.json({ readingProgress: saved });
-  } catch {
+  } catch (err) {
+    console.error("[api/progress]", err);
     return NextResponse.json({ error: "Không thể lưu tiến độ đọc." }, { status: 400 });
   }
 }

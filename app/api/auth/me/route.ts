@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const readingProgress = getUserReadingProgress(Number(user.id));
+    const readingProgress = await getUserReadingProgress(Number(user.id));
     return NextResponse.json({
       user: toPublicAuthUser(user),
       readingProgress,

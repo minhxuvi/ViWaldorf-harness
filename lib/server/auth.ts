@@ -1,6 +1,10 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import { DbUserRow, getDb } from "./db";
+import {
+  isAudioPublishConfigured,
+  isAudioPublisherEmail,
+} from "./audioPublishToken";
+import { DbUserRow, queryOne, run } from "./db";
 
 export const SESSION_COOKIE_NAME = "viwaldorf_session";
 export const OAUTH_STATE_COOKIE_NAME = "viwaldorf_oauth_state";
@@ -47,11 +51,11 @@ function hashSessionToken(token: string): string {
   return crypto.createHash("sha256").update(token).digest("hex");
 }
 
-export function registerUser(params: {
+export async function registerUser(params: {
   name: string;
   email: string;
   password: string;
-}): DbUserRow {
+}): Promise<DbUserRow> {
   const name = params.name.trim();
   const email = normalizeEmail(params.email);
   const password = params.password;
@@ -66,10 +70,10 @@ export function registerUser(params: {
     throw new AuthError("Mật khẩu cần tối thiểu 8 ký tự.", 422);
   }
 
-  const db = getDb();
-  const existing = db
-    .prepare("SELECT id FROM users WHERE LOWER(email) = ?")
-    .get(email) as { id: number } | undefined;
+  const existing = await queryOne<{ id: number }>(
+    "SELECT id FROM users WHERE LOWER(email) = ?",
+    [email]
+  );
 
   if (existing) {
     throw new AuthError("Email này đã được đăng ký. Vui lòng đăng nhập.", 409);
@@ -77,16 +81,15 @@ export function registerUser(params: {
 
   const now = new Date().toISOString();
   const passwordHash = hashPassword(password);
-  const res = db
-    .prepare(
-      `INSERT INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
-       VALUES (?, ?, ?, NULL, 'member', ?, ?)`
-    )
-    .run(name, email, passwordHash, now, now);
+  const res = await run(
+    `INSERT INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
+     VALUES (?, ?, ?, NULL, 'member', ?, ?)`,
+    [name, email, passwordHash, now, now]
+  );
 
-  const created = db
-    .prepare("SELECT * FROM users WHERE id = ?")
-    .get(Number(res.lastInsertRowid)) as DbUserRow | undefined;
+  const created = await queryOne<DbUserRow>("SELECT * FROM users WHERE id = ?", [
+    res.lastInsertRowid,
+  ]);
 
   if (!created) {
     throw new Error("Could not load newly created user.");
@@ -94,7 +97,10 @@ export function registerUser(params: {
   return created;
 }
 
-export function loginUser(params: { email: string; password: string }): DbUserRow {
+export async function loginUser(params: {
+  email: string;
+  password: string;
+}): Promise<DbUserRow> {
   const email = normalizeEmail(params.email);
   const password = params.password;
 
@@ -102,10 +108,9 @@ export function loginUser(params: { email: string; password: string }): DbUserRo
     throw new AuthError("Email hoặc mật khẩu chưa đúng.", 401);
   }
 
-  const db = getDb();
-  const user = db
-    .prepare("SELECT * FROM users WHERE LOWER(email) = ?")
-    .get(email) as DbUserRow | undefined;
+  const user = await queryOne<DbUserRow>("SELECT * FROM users WHERE LOWER(email) = ?", [
+    email,
+  ]);
 
   if (!user || user.role === "editorial") {
     throw new AuthError("Email hoặc mật khẩu chưa đúng.", 401);
@@ -125,39 +130,41 @@ export function loginUser(params: { email: string; password: string }): DbUserRo
   return user;
 }
 
-export function createSession(userId: number): { token: string; expiresAt: Date } {
-  const db = getDb();
+export async function createSession(
+  userId: number
+): Promise<{ token: string; expiresAt: Date }> {
   const token = crypto.randomBytes(32).toString("hex");
   const tokenHash = hashSessionToken(token);
   const now = new Date();
   const expiresAt = new Date(now.getTime() + SESSION_TTL_MS);
 
-  db.prepare(
+  await run(
     `INSERT INTO sessions (token_hash, user_id, expires_at, created_at)
-     VALUES (?, ?, ?, ?)`
-  ).run(tokenHash, userId, expiresAt.toISOString(), now.toISOString());
+     VALUES (?, ?, ?, ?)`,
+    [tokenHash, userId, expiresAt.toISOString(), now.toISOString()]
+  );
 
   return { token, expiresAt };
 }
 
-export function getUserBySessionToken(token: string | undefined | null): DbUserRow | null {
+export async function getUserBySessionToken(
+  token: string | undefined | null
+): Promise<DbUserRow | null> {
   if (!token || token.length < 16) return null;
-  const db = getDb();
   const tokenHash = hashSessionToken(token);
 
-  const row = db
-    .prepare(
-      `SELECT u.*, s.expires_at AS session_expires_at
-       FROM sessions s
-       JOIN users u ON u.id = s.user_id
-       WHERE s.token_hash = ?`
-    )
-    .get(tokenHash) as (DbUserRow & { session_expires_at: string }) | undefined;
+  const row = await queryOne<DbUserRow & { session_expires_at: string }>(
+    `SELECT u.*, s.expires_at AS session_expires_at
+     FROM sessions s
+     JOIN users u ON u.id = s.user_id
+     WHERE s.token_hash = ?`,
+    [tokenHash]
+  );
 
   if (!row) return null;
 
   if (Date.parse(row.session_expires_at) <= Date.now()) {
-    db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(tokenHash);
+    await run("DELETE FROM sessions WHERE token_hash = ?", [tokenHash]);
     return null;
   }
 
@@ -168,17 +175,16 @@ export function getUserBySessionToken(token: string | undefined | null): DbUserR
   return row;
 }
 
-export function destroySession(token: string | undefined | null): void {
+export async function destroySession(token: string | undefined | null): Promise<void> {
   if (!token) return;
-  const db = getDb();
   const tokenHash = hashSessionToken(token);
-  db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(tokenHash);
+  await run("DELETE FROM sessions WHERE token_hash = ?", [tokenHash]);
 }
 
 export async function getAuthenticatedUserFromCookies(): Promise<DbUserRow | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  return getUserBySessionToken(token);
+  return await getUserBySessionToken(token);
 }
 
 export function buildSessionCookieOptions(expiresAt: Date) {
@@ -303,7 +309,9 @@ export async function exchangeGoogleCodeForProfile(
   };
 }
 
-export function authenticateWithGoogleProfile(profile: GoogleUserProfile): DbUserRow {
+export async function authenticateWithGoogleProfile(
+  profile: GoogleUserProfile
+): Promise<DbUserRow> {
   const googleId = profile.sub?.trim();
   if (!googleId || googleId.length > 255) {
     throw new AuthError("Không đọc được định danh Google hợp lệ.", 401);
@@ -319,13 +327,12 @@ export function authenticateWithGoogleProfile(profile: GoogleUserProfile): DbUse
   }
 
   const authoritative = email.endsWith("@gmail.com") || Boolean(profile.hd && profile.hd.trim());
-  const db = getDb();
   const now = new Date().toISOString();
 
   // 1. Prefer stable Google subject ID over mutable email
-  const byGoogleId = db
-    .prepare("SELECT * FROM users WHERE google_id = ?")
-    .get(googleId) as DbUserRow | undefined;
+  const byGoogleId = await queryOne<DbUserRow>("SELECT * FROM users WHERE google_id = ?", [
+    googleId,
+  ]);
   if (byGoogleId) {
     if (byGoogleId.role === "editorial") {
       throw new AuthError("Tài khoản này không hỗ trợ đăng nhập tương tác.", 403);
@@ -334,9 +341,9 @@ export function authenticateWithGoogleProfile(profile: GoogleUserProfile): DbUse
   }
 
   // 2. Safe account linking check by email
-  const byEmail = db
-    .prepare("SELECT * FROM users WHERE LOWER(email) = ?")
-    .get(email) as DbUserRow | undefined;
+  const byEmail = await queryOne<DbUserRow>("SELECT * FROM users WHERE LOWER(email) = ?", [
+    email,
+  ]);
 
   if (byEmail) {
     if (byEmail.role === "editorial") {
@@ -349,30 +356,42 @@ export function authenticateWithGoogleProfile(profile: GoogleUserProfile): DbUse
       );
     }
 
-    db.prepare("UPDATE users SET google_id = ?, updated_at = ? WHERE id = ?").run(
+    await run("UPDATE users SET google_id = ?, updated_at = ? WHERE id = ?", [
       googleId,
       now,
-      byEmail.id
-    );
-    return db
-      .prepare("SELECT * FROM users WHERE id = ?")
-      .get(byEmail.id) as unknown as DbUserRow;
+      byEmail.id,
+    ]);
+    const linked = await queryOne<DbUserRow>("SELECT * FROM users WHERE id = ?", [byEmail.id]);
+    if (!linked) {
+      throw new Error("Could not load linked user.");
+    }
+    return linked;
   }
 
   // 3. Create new member account
   const fallbackName = email.split("@")[0] || "Thành viên";
   const displayName = (profile.name || fallbackName).trim().slice(0, 100) || fallbackName;
 
-  const insertRes = db
-    .prepare(
-      `INSERT INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
-       VALUES (?, ?, NULL, ?, 'member', ?, ?)`
-    )
-    .run(displayName, email, googleId, now, now);
+  const insertRes = await run(
+    `INSERT INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
+     VALUES (?, ?, NULL, ?, 'member', ?, ?)`,
+    [displayName, email, googleId, now, now]
+  );
 
-  return db
-    .prepare("SELECT * FROM users WHERE id = ?")
-    .get(Number(insertRes.lastInsertRowid)) as unknown as DbUserRow;
+  const created = await queryOne<DbUserRow>("SELECT * FROM users WHERE id = ?", [
+    insertRes.lastInsertRowid,
+  ]);
+  if (!created) {
+    throw new Error("Could not load newly created Google user.");
+  }
+  return created;
+}
+
+export function canUserPublishAudio(
+  user: Pick<DbUserRow, "email" | "role"> | null | undefined
+): boolean {
+  if (!user || user.role === "editorial") return false;
+  return isAudioPublisherEmail(user.email) && isAudioPublishConfigured();
 }
 
 export function verifyFeedbackBearerToken(authorizationHeader: string | null): boolean {

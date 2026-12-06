@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   const status = request.nextUrl.searchParams.get("status");
   const includeMessages = request.nextUrl.searchParams.get("includeMessages") === "1";
-  const threads = listFeedbackThreads({ status, includeMessages });
+  const threads = await listFeedbackThreads({ status, includeMessages });
   return NextResponse.json({ data: threads });
 }
 
@@ -40,14 +40,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const thread = createFeedbackThread({
+    const thread = await createFeedbackThread({
       userId: Number(user.id),
       title,
       body,
       chapterRef: typeof payload.chapterRef === "string" ? payload.chapterRef : null,
     });
     return NextResponse.json({ data: thread }, { status: 201 });
-  } catch {
+  } catch (err) {
+    console.error("[api/feedback]", err);
     return NextResponse.json({ error: "Không thể gửi góp ý lúc này." }, { status: 400 });
   }
 }

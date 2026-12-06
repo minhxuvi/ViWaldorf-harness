@@ -1,7 +1,15 @@
-import fs from "node:fs";
-import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import mysql, {
+  type Pool,
+  type PoolOptions,
+  type ResultSetHeader,
+  type RowDataPacket,
+} from "mysql2/promise";
 import { sanitizeReadingProgress } from "../readingProgress";
+import {
+  getDefaultVoiceLabel,
+  isAudioPublishConfigured,
+  isAudioPublisherEmail,
+} from "./audioPublishToken";
 import {
   AuthUser,
   FeedbackDevelopmentStatus,
@@ -67,15 +75,123 @@ interface RawMessageRow {
   author_role: string;
 }
 
-let cachedDb: DatabaseSync | null = null;
-let cachedDbPath: string | null = null;
+export type SqlParam = string | number | boolean | Buffer | Date | null | undefined;
+type SanitizedSqlParam = string | number | boolean | Buffer | Date | null;
 
-function resolveDbPath(overridePath?: string): string {
-  if (overridePath) return overridePath;
-  if (process.env.VIWALDORF_DB_PATH && process.env.VIWALDORF_DB_PATH.trim()) {
-    return process.env.VIWALDORF_DB_PATH.trim();
+export interface ResolvedDbConfig {
+  cacheKey: string;
+  poolOptions: PoolOptions;
+}
+
+let cachedPool: Pool | null = null;
+let dbPromise: Promise<Pool> | null = null;
+let cachedDbKey: string | null = null;
+
+function resolveSslOption(rawSsl?: string | null): PoolOptions["ssl"] | undefined {
+  const mode = (rawSsl ?? "").trim().toLowerCase();
+  if (!mode || mode === "false" || mode === "0" || mode === "disable") {
+    return undefined;
   }
-  return path.join(process.cwd(), "data", "viwaldorf.sqlite");
+  if (mode === "no-verify") {
+    return { rejectUnauthorized: false };
+  }
+  if (mode === "true" || mode === "1" || mode === "require") {
+    return {
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false",
+    };
+  }
+  return undefined;
+}
+
+export function isDbConfigured(): boolean {
+  if (process.env.DATABASE_URL?.trim()) {
+    return true;
+  }
+  const host = process.env.DB_HOST?.trim();
+  const database = process.env.DB_DATABASE?.trim();
+  const username = (process.env.DB_USERNAME ?? process.env.DB_USER)?.trim();
+  return Boolean(host && database && username);
+}
+
+export function resolveDbConfig(): ResolvedDbConfig {
+  const basePoolOptions: Omit<PoolOptions, "host" | "port" | "user" | "password" | "database" | "ssl"> = {
+    connectionLimit: 5,
+    maxIdle: 2,
+    idleTimeout: 30000,
+    enableKeepAlive: true,
+    connectTimeout: 10000,
+    charset: "utf8mb4",
+    waitForConnections: true,
+  };
+
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (databaseUrl) {
+    let parsed: URL;
+    try {
+      parsed = new URL(databaseUrl);
+    } catch {
+      throw new Error("DATABASE_URL is not a valid MariaDB/MySQL URL.");
+    }
+    const host = parsed.hostname;
+    const port = parsed.port ? Number(parsed.port) : 3306;
+    const user = parsed.username ? decodeURIComponent(parsed.username) : "";
+    const password = parsed.password ? decodeURIComponent(parsed.password) : "";
+    const database = decodeURIComponent(parsed.pathname.replace(/^\/+/, ""));
+    if (!host || !user || !database || !Number.isFinite(port) || port <= 0) {
+      throw new Error(
+        "DATABASE_URL must include host, username, and database name (e.g. mysql://user:pass@host:3306/dbname)."
+      );
+    }
+    const sslParam = parsed.searchParams.get("ssl") ?? process.env.DB_SSL;
+    const ssl = resolveSslOption(sslParam);
+
+    const poolOptions: PoolOptions = {
+      ...basePoolOptions,
+      host,
+      port,
+      user,
+      password,
+      database,
+      ...(ssl ? { ssl } : {}),
+    };
+
+    return {
+      cacheKey: `url:${host}:${port}:${database}:${user}:${ssl ? JSON.stringify(ssl) : "plain"}`,
+      poolOptions,
+    };
+  }
+
+  const host = process.env.DB_HOST?.trim();
+  const portRaw = process.env.DB_PORT?.trim();
+  const port = portRaw ? Number(portRaw) : 3306;
+  const database = process.env.DB_DATABASE?.trim();
+  const user = (process.env.DB_USERNAME ?? process.env.DB_USER)?.trim();
+  const password = process.env.DB_PASSWORD ?? "";
+
+  if (!host || !database || !user) {
+    throw new Error(
+      "MariaDB configuration is missing. Set DATABASE_URL or DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD."
+    );
+  }
+  if (!Number.isFinite(port) || port <= 0) {
+    throw new Error("DB_PORT must be a valid positive port number.");
+  }
+
+  const ssl = resolveSslOption(process.env.DB_SSL);
+  const poolOptions: PoolOptions = {
+    ...basePoolOptions,
+    host,
+    port,
+    user,
+    password,
+    database,
+    ...(ssl ? { ssl } : {}),
+  };
+
+  return {
+    cacheKey: `env:${host}:${port}:${database}:${user}:${ssl ? JSON.stringify(ssl) : "plain"}`,
+    poolOptions,
+  };
 }
 
 function getEditorialEmail(): string {
@@ -84,155 +200,222 @@ function getEditorialEmail(): string {
     .toLowerCase();
 }
 
-function initSchema(db: DatabaseSync): void {
-  db.exec(`
-    PRAGMA foreign_keys = ON;
+async function initSchema(pool: Pool): Promise<void> {
+  const statements = [
+    `CREATE TABLE IF NOT EXISTS users (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(255) NOT NULL,
+      email VARCHAR(255) NOT NULL UNIQUE,
+      password_hash VARCHAR(255) NULL,
+      google_id VARCHAR(255) NULL UNIQUE,
+      role VARCHAR(32) NOT NULL DEFAULT 'member',
+      created_at VARCHAR(64) NOT NULL,
+      updated_at VARCHAR(64) NOT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
-    CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE,
-      password_hash TEXT,
-      google_id TEXT UNIQUE,
-      role TEXT NOT NULL DEFAULT 'member',
-      created_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    );
+    `CREATE TABLE IF NOT EXISTS sessions (
+      token_hash VARCHAR(128) NOT NULL PRIMARY KEY,
+      user_id INT UNSIGNED NOT NULL,
+      expires_at VARCHAR(64) NOT NULL,
+      created_at VARCHAR(64) NOT NULL,
+      INDEX idx_sessions_user_id (user_id),
+      CONSTRAINT fk_sessions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
-    CREATE TABLE IF NOT EXISTS sessions (
-      token_hash TEXT PRIMARY KEY,
-      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      expires_at TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
+    `CREATE TABLE IF NOT EXISTS reading_progress (
+      user_id INT UNSIGNED NOT NULL PRIMARY KEY,
+      progress_json LONGTEXT NOT NULL,
+      updated_at VARCHAR(64) NOT NULL,
+      CONSTRAINT fk_reading_progress_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
-    CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
-
-    CREATE TABLE IF NOT EXISTS reading_progress (
-      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-      progress_json TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS feedback_threads (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      title TEXT NOT NULL,
+    `CREATE TABLE IF NOT EXISTS feedback_threads (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      user_id INT UNSIGNED NOT NULL,
+      title VARCHAR(255) NOT NULL,
       body TEXT NOT NULL,
-      chapter_ref TEXT,
-      status TEXT NOT NULL DEFAULT 'open',
-      development_status TEXT NOT NULL DEFAULT 'none',
-      openspec_change TEXT,
-      github_issue_url TEXT,
-      github_pr_url TEXT,
-      implemented_at TEXT,
-      deployed_at TEXT,
-      created_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    );
+      chapter_ref VARCHAR(255) NULL,
+      status VARCHAR(32) NOT NULL DEFAULT 'open',
+      development_status VARCHAR(32) NOT NULL DEFAULT 'none',
+      openspec_change VARCHAR(128) NULL,
+      github_issue_url VARCHAR(512) NULL,
+      github_pr_url VARCHAR(512) NULL,
+      implemented_at VARCHAR(64) NULL,
+      deployed_at VARCHAR(64) NULL,
+      created_at VARCHAR(64) NOT NULL,
+      updated_at VARCHAR(64) NOT NULL,
+      INDEX idx_feedback_threads_status (status),
+      INDEX idx_feedback_threads_dev_status (development_status),
+      CONSTRAINT fk_feedback_threads_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
-    CREATE INDEX IF NOT EXISTS idx_feedback_threads_status ON feedback_threads(status);
-    CREATE INDEX IF NOT EXISTS idx_feedback_threads_dev_status ON feedback_threads(development_status);
-
-    CREATE TABLE IF NOT EXISTS feedback_messages (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      feedback_thread_id INTEGER NOT NULL REFERENCES feedback_threads(id) ON DELETE CASCADE,
-      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    `CREATE TABLE IF NOT EXISTS feedback_messages (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      feedback_thread_id INT UNSIGNED NOT NULL,
+      user_id INT UNSIGNED NOT NULL,
       body TEXT NOT NULL,
-      created_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    );
+      created_at VARCHAR(64) NOT NULL,
+      updated_at VARCHAR(64) NOT NULL,
+      INDEX idx_feedback_messages_thread_id (feedback_thread_id),
+      CONSTRAINT fk_feedback_messages_thread FOREIGN KEY (feedback_thread_id) REFERENCES feedback_threads(id) ON DELETE CASCADE,
+      CONSTRAINT fk_feedback_messages_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  ];
 
-    CREATE INDEX IF NOT EXISTS idx_feedback_messages_thread_id ON feedback_messages(feedback_thread_id);
-  `);
+  for (const sql of statements) {
+    await pool.query(sql);
+  }
 
   const now = new Date().toISOString();
   const editorialEmail = getEditorialEmail();
-  db.prepare(
-    `INSERT OR IGNORE INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
-     VALUES (?, ?, NULL, NULL, 'editorial', ?, ?)`
-  ).run("Ban biên tập ViWaldorf", editorialEmail, now, now);
+  await pool.query(
+    `INSERT IGNORE INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
+     VALUES (?, ?, NULL, NULL, 'editorial', ?, ?)`,
+    ["Ban biên tập ViWaldorf", editorialEmail, now, now]
+  );
 }
 
-export function getDb(): DatabaseSync {
-  const targetPath = resolveDbPath();
-  if (cachedDb && cachedDbPath === targetPath) {
-    return cachedDb;
+export async function getDb(): Promise<Pool> {
+  const config = resolveDbConfig();
+  if (dbPromise && cachedDbKey === config.cacheKey) {
+    return dbPromise;
   }
-  if (cachedDb) {
+
+  if (cachedPool) {
+    const prevPool = cachedPool;
+    cachedPool = null;
     try {
-      cachedDb.close();
+      await prevPool.end();
     } catch {
       // Ignore close error
     }
-    cachedDb = null;
   }
 
-  if (targetPath !== ":memory:") {
-    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-  }
+  cachedDbKey = config.cacheKey;
+  const currentKey = config.cacheKey;
 
-  const db = new DatabaseSync(targetPath);
-  if (targetPath !== ":memory:") {
-    db.exec("PRAGMA journal_mode = WAL;");
-  }
-  initSchema(db);
-  cachedDb = db;
-  cachedDbPath = targetPath;
-  return db;
+  dbPromise = (async () => {
+    let pool: Pool | null = null;
+    try {
+      pool = mysql.createPool(config.poolOptions);
+      await initSchema(pool);
+      if (cachedDbKey === currentKey) {
+        cachedPool = pool;
+      }
+      return pool;
+    } catch (err) {
+      if (pool) {
+        try {
+          await pool.end();
+        } catch {
+          // Ignore close error
+        }
+      }
+      if (cachedDbKey === currentKey) {
+        dbPromise = null;
+        cachedPool = null;
+        cachedDbKey = null;
+      }
+      throw err;
+    }
+  })();
+
+  return dbPromise;
 }
 
-export function resetDbForTests(customPath?: string): void {
-  if (cachedDb) {
+export async function resetDbForTests(): Promise<void> {
+  const poolToClose = cachedPool;
+  cachedPool = null;
+  dbPromise = null;
+  cachedDbKey = null;
+  if (poolToClose) {
     try {
-      cachedDb.close();
+      await poolToClose.end();
     } catch {
       // Ignore close error
     }
-    cachedDb = null;
-    cachedDbPath = null;
   }
-  if (customPath) {
-    process.env.VIWALDORF_DB_PATH = customPath;
-  }
+}
+
+function sanitizeArgs(args: readonly SqlParam[]): SanitizedSqlParam[] {
+  return args.map((v) => (v === undefined ? null : v));
+}
+
+export async function queryOne<T>(
+  sql: string,
+  args: readonly SqlParam[] = []
+): Promise<T | undefined> {
+  const pool = await getDb();
+  const [rows] = await pool.query<RowDataPacket[]>(sql, sanitizeArgs(args));
+  return rows[0] as unknown as T | undefined;
+}
+
+export async function queryAll<T>(
+  sql: string,
+  args: readonly SqlParam[] = []
+): Promise<T[]> {
+  const pool = await getDb();
+  const [rows] = await pool.query<RowDataPacket[]>(sql, sanitizeArgs(args));
+  return rows as unknown as T[];
+}
+
+export async function run(
+  sql: string,
+  args: readonly SqlParam[] = []
+): Promise<{ rowsAffected: number; lastInsertRowid: number }> {
+  const pool = await getDb();
+  const [res] = await pool.query<ResultSetHeader>(sql, sanitizeArgs(args));
+  return {
+    rowsAffected: Number(res.affectedRows ?? 0),
+    lastInsertRowid: Number(res.insertId ?? 0),
+  };
 }
 
 export function toPublicAuthUser(row: DbUserRow): AuthUser {
+  const canPublish =
+    row.role !== "editorial" &&
+    isAudioPublisherEmail(row.email) &&
+    isAudioPublishConfigured();
+
   return {
     id: Number(row.id),
     name: row.name,
     email: row.email,
     googleConnected: Boolean(row.google_id),
     createdAt: row.created_at,
+    canPublishAudio: canPublish,
+    ...(canPublish ? { defaultVoiceLabel: getDefaultVoiceLabel(row.name) } : {}),
   };
 }
 
-export function getEditorialUser(): DbUserRow {
-  const db = getDb();
-  const row = db
-    .prepare("SELECT * FROM users WHERE role = 'editorial' ORDER BY id ASC LIMIT 1")
-    .get() as DbUserRow | undefined;
+export async function getEditorialUser(): Promise<DbUserRow> {
+  const row = await queryOne<DbUserRow>(
+    "SELECT * FROM users WHERE role = 'editorial' ORDER BY id ASC LIMIT 1"
+  );
   if (row) return row;
 
   const now = new Date().toISOString();
   const editorialEmail = getEditorialEmail();
-  const res = db
-    .prepare(
-      `INSERT INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
-       VALUES (?, ?, NULL, NULL, 'editorial', ?, ?)`
-    )
-    .run("Ban biên tập ViWaldorf", editorialEmail, now, now);
+  const res = await run(
+    `INSERT INTO users (name, email, password_hash, google_id, role, created_at, updated_at)
+     VALUES (?, ?, NULL, NULL, 'editorial', ?, ?)`,
+    ["Ban biên tập ViWaldorf", editorialEmail, now, now]
+  );
 
-  return db
-    .prepare("SELECT * FROM users WHERE id = ?")
-    .get(Number(res.lastInsertRowid)) as unknown as DbUserRow;
+  const created = await queryOne<DbUserRow>("SELECT * FROM users WHERE id = ?", [
+    res.lastInsertRowid,
+  ]);
+  if (!created) {
+    throw new Error("Could not load editorial user.");
+  }
+  return created;
 }
 
-export function getUserReadingProgress(userId: number): ReadingProgress | null {
-  const db = getDb();
-  const row = db
-    .prepare("SELECT progress_json FROM reading_progress WHERE user_id = ?")
-    .get(userId) as { progress_json: string } | undefined;
+export async function getUserReadingProgress(userId: number): Promise<ReadingProgress | null> {
+  const row = await queryOne<{ progress_json: string }>(
+    "SELECT progress_json FROM reading_progress WHERE user_id = ?",
+    [userId]
+  );
   if (!row) return null;
   try {
     return sanitizeReadingProgress(JSON.parse(row.progress_json));
@@ -241,23 +424,26 @@ export function getUserReadingProgress(userId: number): ReadingProgress | null {
   }
 }
 
-export function saveUserReadingProgress(userId: number, rawProgress: unknown): ReadingProgress | null {
+export async function saveUserReadingProgress(
+  userId: number,
+  rawProgress: unknown
+): Promise<ReadingProgress | null> {
   const sanitized = sanitizeReadingProgress(rawProgress);
   if (!sanitized) return null;
 
-  const existing = getUserReadingProgress(userId);
+  const existing = await getUserReadingProgress(userId);
   if (existing && Date.parse(existing.updatedAt) > Date.parse(sanitized.updatedAt)) {
     return existing;
   }
 
-  const db = getDb();
-  db.prepare(
+  await run(
     `INSERT INTO reading_progress (user_id, progress_json, updated_at)
      VALUES (?, ?, ?)
-     ON CONFLICT(user_id) DO UPDATE SET
-       progress_json = excluded.progress_json,
-       updated_at = excluded.updated_at`
-  ).run(userId, JSON.stringify(sanitized), sanitized.updatedAt);
+     ON DUPLICATE KEY UPDATE
+       progress_json = VALUES(progress_json),
+       updated_at = VALUES(updated_at)`,
+    [userId, JSON.stringify(sanitized), sanitized.updatedAt]
+  );
 
   return sanitized;
 }
@@ -314,11 +500,10 @@ function mapThreadRow(
   };
 }
 
-export function listFeedbackThreads(options?: {
+export async function listFeedbackThreads(options?: {
   status?: string | null;
   includeMessages?: boolean;
-}): FeedbackThreadItem[] {
-  const db = getDb();
+}): Promise<FeedbackThreadItem[]> {
   const statusFilter =
     options?.status && FEEDBACK_STATUSES.includes(options.status as FeedbackStatus)
       ? options.status
@@ -336,9 +521,9 @@ export function listFeedbackThreads(options?: {
     LIMIT 100
   `;
 
-  const rows = (statusFilter
-    ? db.prepare(sql).all(statusFilter)
-    : db.prepare(sql).all()) as unknown as RawThreadRow[];
+  const rows = statusFilter
+    ? await queryAll<RawThreadRow>(sql, [statusFilter])
+    : await queryAll<RawThreadRow>(sql);
 
   if (!options?.includeMessages || rows.length === 0) {
     return rows.map((row) => mapThreadRow(row));
@@ -346,15 +531,14 @@ export function listFeedbackThreads(options?: {
 
   const threadIds = rows.map((r) => Number(r.id));
   const placeholders = threadIds.map(() => "?").join(", ");
-  const msgRows = db
-    .prepare(
-      `SELECT fm.*, u.name AS author_name, u.role AS author_role
-       FROM feedback_messages fm
-       JOIN users u ON u.id = fm.user_id
-       WHERE fm.feedback_thread_id IN (${placeholders})
-       ORDER BY fm.id ASC`
-    )
-    .all(...threadIds) as unknown as RawMessageRow[];
+  const msgRows = await queryAll<RawMessageRow>(
+    `SELECT fm.*, u.name AS author_name, u.role AS author_role
+     FROM feedback_messages fm
+     JOIN users u ON u.id = fm.user_id
+     WHERE fm.feedback_thread_id IN (${placeholders})
+     ORDER BY fm.id ASC`,
+    threadIds
+  );
 
   const byThread = new Map<number, FeedbackMessageItem[]>();
   for (const m of msgRows) {
@@ -367,68 +551,64 @@ export function listFeedbackThreads(options?: {
   return rows.map((row) => mapThreadRow(row, byThread.get(Number(row.id)) || []));
 }
 
-export function getFeedbackThreadById(threadId: number): FeedbackThreadItem | null {
-  const db = getDb();
-  const row = db
-    .prepare(
-      `SELECT
-         ft.*,
-         u.name AS author_name,
-         (SELECT COUNT(*) FROM feedback_messages fm WHERE fm.feedback_thread_id = ft.id) AS messages_count
-       FROM feedback_threads ft
-       JOIN users u ON u.id = ft.user_id
-       WHERE ft.id = ?`
-    )
-    .get(threadId) as RawThreadRow | undefined;
+export async function getFeedbackThreadById(
+  threadId: number
+): Promise<FeedbackThreadItem | null> {
+  const row = await queryOne<RawThreadRow>(
+    `SELECT
+       ft.*,
+       u.name AS author_name,
+       (SELECT COUNT(*) FROM feedback_messages fm WHERE fm.feedback_thread_id = ft.id) AS messages_count
+     FROM feedback_threads ft
+     JOIN users u ON u.id = ft.user_id
+     WHERE ft.id = ?`,
+    [threadId]
+  );
 
   if (!row) return null;
 
-  const msgRows = db
-    .prepare(
-      `SELECT fm.*, u.name AS author_name, u.role AS author_role
-       FROM feedback_messages fm
-       JOIN users u ON u.id = fm.user_id
-       WHERE fm.feedback_thread_id = ?
-       ORDER BY fm.id ASC`
-    )
-    .all(threadId) as unknown as RawMessageRow[];
+  const msgRows = await queryAll<RawMessageRow>(
+    `SELECT fm.*, u.name AS author_name, u.role AS author_role
+     FROM feedback_messages fm
+     JOIN users u ON u.id = fm.user_id
+     WHERE fm.feedback_thread_id = ?
+     ORDER BY fm.id ASC`,
+    [threadId]
+  );
 
   return mapThreadRow(row, msgRows.map(mapMessageRow));
 }
 
-export function createFeedbackThread(params: {
+export async function createFeedbackThread(params: {
   userId: number;
   title: string;
   body: string;
   chapterRef?: string | null;
-}): FeedbackThreadItem {
-  const db = getDb();
+}): Promise<FeedbackThreadItem> {
   const now = new Date().toISOString();
   const chapterRef =
     params.chapterRef && params.chapterRef.trim() ? params.chapterRef.trim().slice(0, 160) : null;
 
-  const result = db
-    .prepare(
-      `INSERT INTO feedback_threads (user_id, title, body, chapter_ref, status, development_status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, 'open', 'none', ?, ?)`
-    )
-    .run(params.userId, params.title.trim(), params.body.trim(), chapterRef, now, now);
+  const result = await run(
+    `INSERT INTO feedback_threads (user_id, title, body, chapter_ref, status, development_status, created_at, updated_at)
+     VALUES (?, ?, ?, ?, 'open', 'none', ?, ?)`,
+    [params.userId, params.title.trim(), params.body.trim(), chapterRef, now, now]
+  );
 
-  const created = getFeedbackThreadById(Number(result.lastInsertRowid));
+  const created = await getFeedbackThreadById(result.lastInsertRowid);
   if (!created) {
     throw new Error("Could not load newly created feedback thread.");
   }
   return created;
 }
 
-export function createFeedbackReply(params: {
+export async function createFeedbackReply(params: {
   threadId: number;
   userId: number;
   body: string;
   isEditorialResponse?: boolean;
-}): { thread: FeedbackThreadItem; message: FeedbackMessageItem } {
-  const db = getDb();
-  const existing = getFeedbackThreadById(params.threadId);
+}): Promise<{ thread: FeedbackThreadItem; message: FeedbackMessageItem }> {
+  const existing = await getFeedbackThreadById(params.threadId);
   if (!existing) {
     throw new FeedbackActionError("Feedback thread not found.", 404);
   }
@@ -437,40 +617,38 @@ export function createFeedbackReply(params: {
   }
 
   const now = new Date().toISOString();
-  const insertRes = db
-    .prepare(
-      `INSERT INTO feedback_messages (feedback_thread_id, user_id, body, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?)`
-    )
-    .run(params.threadId, params.userId, params.body.trim(), now, now);
+  const insertRes = await run(
+    `INSERT INTO feedback_messages (feedback_thread_id, user_id, body, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?)`,
+    [params.threadId, params.userId, params.body.trim(), now, now]
+  );
 
   const nextStatus: FeedbackStatus =
     params.isEditorialResponse && existing.status === "open" ? "answered" : existing.status;
 
-  db.prepare(`UPDATE feedback_threads SET status = ?, updated_at = ? WHERE id = ?`).run(
+  await run(`UPDATE feedback_threads SET status = ?, updated_at = ? WHERE id = ?`, [
     nextStatus,
     now,
-    params.threadId
-  );
+    params.threadId,
+  ]);
 
-  const updated = getFeedbackThreadById(params.threadId);
-  const message = updated?.messages?.find((m) => m.id === Number(insertRes.lastInsertRowid));
+  const updated = await getFeedbackThreadById(params.threadId);
+  const message = updated?.messages?.find((m) => m.id === insertRes.lastInsertRowid);
   if (!updated || !message) {
     throw new Error("Failed to read saved feedback reply.");
   }
   return { thread: updated, message };
 }
 
-export function closeFeedbackThread(params: {
+export async function closeFeedbackThread(params: {
   threadId: number;
   userId: number;
-}): FeedbackThreadItem {
-  const db = getDb();
-  const existing = getFeedbackThreadById(params.threadId);
+}): Promise<FeedbackThreadItem> {
+  const existing = await getFeedbackThreadById(params.threadId);
   if (!existing) {
     throw new FeedbackActionError("Feedback thread not found.", 404);
   }
-  if (existing.user.id !== params.userId) {
+  if (existing.user.id !== Number(params.userId)) {
     throw new FeedbackActionError("Only the thread author can close this feedback.", 403);
   }
   if (existing.status === "closed") {
@@ -478,12 +656,12 @@ export function closeFeedbackThread(params: {
   }
 
   const now = new Date().toISOString();
-  db.prepare(`UPDATE feedback_threads SET status = 'closed', updated_at = ? WHERE id = ?`).run(
+  await run(`UPDATE feedback_threads SET status = 'closed', updated_at = ? WHERE id = ?`, [
     now,
-    params.threadId
-  );
+    params.threadId,
+  ]);
 
-  const updated = getFeedbackThreadById(params.threadId);
+  const updated = await getFeedbackThreadById(params.threadId);
   if (!updated) {
     throw new Error("Failed to reload closed thread.");
   }
@@ -499,12 +677,11 @@ export interface FeedbackDevelopmentPatch {
   deployed_at?: string | null;
 }
 
-export function updateFeedbackDevelopment(
+export async function updateFeedbackDevelopment(
   threadId: number,
   patch: FeedbackDevelopmentPatch
-): FeedbackThreadItem {
-  const db = getDb();
-  const existing = getFeedbackThreadById(threadId);
+): Promise<FeedbackThreadItem> {
+  const existing = await getFeedbackThreadById(threadId);
   if (!existing) {
     throw new FeedbackActionError("Feedback thread not found.", 404);
   }
@@ -603,7 +780,7 @@ export function updateFeedbackDevelopment(
       ? patch.github_pr_url
       : existing.development.githubPrUrl ?? null;
 
-  db.prepare(
+  await run(
     `UPDATE feedback_threads
      SET development_status = ?,
          openspec_change = ?,
@@ -612,19 +789,20 @@ export function updateFeedbackDevelopment(
          implemented_at = ?,
          deployed_at = ?,
          updated_at = ?
-     WHERE id = ?`
-  ).run(
-    nextDevStatus,
-    nextOpenspecChange,
-    nextIssueUrl,
-    nextPrUrl,
-    nextImplementedAt,
-    normalizedDeployedAt,
-    nowIso,
-    threadId
+     WHERE id = ?`,
+    [
+      nextDevStatus,
+      nextOpenspecChange,
+      nextIssueUrl,
+      nextPrUrl,
+      nextImplementedAt,
+      normalizedDeployedAt,
+      nowIso,
+      threadId,
+    ]
   );
 
-  const updated = getFeedbackThreadById(threadId);
+  const updated = await getFeedbackThreadById(threadId);
   if (!updated) {
     throw new Error("Failed to reload updated feedback thread.");
   }

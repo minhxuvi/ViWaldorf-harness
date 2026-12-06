@@ -14,7 +14,7 @@ export async function GET(
     return NextResponse.json({ error: "Mã góp ý không hợp lệ." }, { status: 404 });
   }
 
-  const thread = getFeedbackThreadById(threadId);
+  const thread = await getFeedbackThreadById(threadId);
   if (!thread) {
     return NextResponse.json({ error: "Không tìm thấy góp ý này." }, { status: 404 });
   }

@@ -55,7 +55,7 @@ Các URL này mở cùng không gian đọc, đặt canonical metadata và đư�
 | **DAO** | Hiến chương bất khả xâm phạm | [DAO.md](DAO.md) |
 | **Đặc tả Hệ thống** | Kiến trúc & plugin Waldorf | [harness/specs/](harness/specs/README.md), [plugins/waldorf/specs/](plugins/waldorf/specs/00_master_prompt.md) |
 | **Giao diện chính** | Không gian Luyện kể chuyện 4 cấp độ, Góp ý cộng đồng & Đăng nhập | [app/page.tsx](app/page.tsx), [components/Shell.tsx](components/Shell.tsx), [components/AuthModal.tsx](components/AuthModal.tsx), [components/FeedbackSection.tsx](components/FeedbackSection.tsx) |
-| **Tiến độ, Auth & API** | Lưu tiến độ đọc, xác thực Email/Google SSO, góp ý trên SQLite | [lib/readingProgress.ts](lib/readingProgress.ts), [lib/server/db.ts](lib/server/db.ts), [lib/server/auth.ts](lib/server/auth.ts), [app/api/](app/api/) |
+| **Tiến độ, Auth & API** | Lưu tiến độ đọc, xác thực Email/Google SSO, góp ý trên MariaDB (`mysql2`) | [lib/readingProgress.ts](lib/readingProgress.ts), [lib/server/db.ts](lib/server/db.ts), [lib/server/auth.ts](lib/server/auth.ts), [app/api/](app/api/) |
 | **Dữ liệu, Tranh & PDF** | Bộ tải `xuvivn/de-dat-de-nuoc` & `xuvivn/from-genesis-to-nativity`, tranh SVG dự phòng & xuất PDF | [lib/types.ts](lib/types.ts), [lib/repoStoryLoader.ts](lib/repoStoryLoader.ts), [lib/seedData.ts](lib/seedData.ts), [lib/art/proceduralIllustrator.ts](lib/art/proceduralIllustrator.ts), [lib/pdfExporter.ts](lib/pdfExporter.ts) |
 | **Kiểm thử & Đánh giá** | Bộ kiểm thử tự động & báo cáo chất lượng | [tests/](tests/), [benchmarker/](benchmarker/specs/01-overall-benchmark.md) |
 

@@ -20,12 +20,13 @@ export async function POST(
   }
 
   try {
-    const thread = closeFeedbackThread({ threadId, userId: Number(user.id) });
+    const thread = await closeFeedbackThread({ threadId, userId: Number(user.id) });
     return NextResponse.json({ data: thread });
   } catch (err) {
     if (err instanceof FeedbackActionError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
+    console.error("[api/feedback/[id]/close]", err);
     return NextResponse.json({ error: "Không thể đóng góp ý." }, { status: 400 });
   }
 }

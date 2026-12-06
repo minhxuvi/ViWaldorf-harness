@@ -25,7 +25,7 @@ graph TD
     UI --> MIC["Browser MediaRecorder (Pause/Resume) & Audio Playback (lib/voiceRecorder.ts)"]
     UI --> FB["Zero-AI Community Feedback (components/FeedbackSection.tsx)"]
     HEADER["Shell Header & Auth Modal (components/Shell.tsx, AuthModal.tsx)"] --> AUTH_API["Next.js Route Handlers (/api/auth/*, /api/progress, /api/feedback/*)"]
-    AUTH_API --> SQLITE["Local SQLite Store via node:sqlite (lib/server/db.ts)"]
+    AUTH_API --> SQLITE["MariaDB via mysql2 (lib/server/db.ts)"]
 ```
 
 ## 3. Data Flow Guarantees

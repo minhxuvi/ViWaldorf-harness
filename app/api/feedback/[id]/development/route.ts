@@ -27,7 +27,7 @@ export async function PATCH(
 
   try {
     const patch = (await request.json()) as FeedbackDevelopmentPatch;
-    const thread = updateFeedbackDevelopment(threadId, patch);
+    const thread = await updateFeedbackDevelopment(threadId, patch);
     return NextResponse.json({
       status: "ok",
       threadId: thread.id,
@@ -38,6 +38,7 @@ export async function PATCH(
     if (err instanceof FeedbackActionError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
+    console.error("[api/feedback/[id]/development]", err);
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
 }

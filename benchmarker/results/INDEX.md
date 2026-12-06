@@ -26,5 +26,6 @@
 | 2026-11-20 | Cycle 22 — Live Browser URL Sync & SEO Chapter Route Fixes | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 22 Report](2026-11-20-cycle-22-seo-url-sync-and-chapter-routes.md) |
 | 2026-11-20 | Cycle 23 — One-Click Tap-to-Scroll 10% Overlap | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 23 Report](2026-11-20-cycle-23-tap-scroll-overlap.md) |
 | 2026-12-05 | Cycle 24 — Hybrid Story Audio Playback | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 24 Report](2026-12-05-cycle-24-hybrid-story-audio.md) |
+| 2026-12-06 | Cycle 25 — Persistent Auth & Feedback Database (MariaDB / mysql2) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 25 Report](2026-12-06-cycle-25-persistent-auth-db.md) |
 | 2026-12-06 | Cycle 26 — Age-Filtered Story Library Picker & Dynamic Age Sync | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 26 Report](2026-12-06-cycle-26-story-age-filter-picker.md) |
 | 2026-12-06 | Cycle 27 — Age 3–4 Story Collections (Vòng Tay Quê Nhà & Ngôi Sao Trong Trái Táo) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 27 Report](2026-12-06-cycle-27-age-3-story-collections.md) |

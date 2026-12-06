@@ -35,8 +35,8 @@ export async function POST(
       );
     }
 
-    const editorial = getEditorialUser();
-    const { thread, message } = createFeedbackReply({
+    const editorial = await getEditorialUser();
+    const { thread, message } = await createFeedbackReply({
       threadId,
       userId: Number(editorial.id),
       body,
@@ -57,6 +57,7 @@ export async function POST(
     if (err instanceof FeedbackActionError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
+    console.error("[api/feedback/[id]/respond]", err);
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
 }

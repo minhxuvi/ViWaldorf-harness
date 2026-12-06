@@ -29,7 +29,7 @@ export async function POST(
       );
     }
 
-    const result = createFeedbackReply({
+    const result = await createFeedbackReply({
       threadId,
       userId: Number(user.id),
       body,
@@ -39,6 +39,7 @@ export async function POST(
     if (err instanceof FeedbackActionError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
+    console.error("[api/feedback/[id]/reply]", err);
     return NextResponse.json({ error: "Không thể gửi phản hồi." }, { status: 400 });
   }
 }

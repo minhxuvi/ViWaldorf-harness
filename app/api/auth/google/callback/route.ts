@@ -54,8 +54,8 @@ export async function GET(request: NextRequest) {
 
   try {
     const profile = await exchangeGoogleCodeForProfile(code, request.nextUrl.origin);
-    const user = authenticateWithGoogleProfile(profile);
-    const { token, expiresAt } = createSession(Number(user.id));
+    const user = await authenticateWithGoogleProfile(profile);
+    const { token, expiresAt } = await createSession(Number(user.id));
 
     const target = new URL("/", origin);
     const response = NextResponse.redirect(target);
@@ -66,6 +66,7 @@ export async function GET(request: NextRequest) {
     if (err instanceof AuthError) {
       return redirectWithError(origin, err.message);
     }
+    console.error("[api/auth/google/callback]", err);
     return redirectWithError(origin, "Không thể đăng nhập bằng Google. Vui lòng thử lại.");
   }
 }
