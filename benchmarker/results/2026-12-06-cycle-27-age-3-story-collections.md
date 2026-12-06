@@ -1,0 +1,25 @@
+# Cycle 27 — Age 3–4 Story Collections (*Vòng Tay Quê Nhà* & *Ngôi Sao Trong Trái Táo*)
+
+- **Date**: 2026-12-06
+- **Gates**:
+  - **G1 (DAO & Life Safety)**: `PASS` — `git diff DAO.md` is empty; both new 3–4 age collections strictly follow *"Thế giới là thiện lành"* (no violence, monsters, harsh punishment, or preachy morals), honor Vietnam's regional & ethnic diversity (*Vòng Tay Quê Nhà*: Northern Delta, Mường, Thái, Tày–Nùng, Khơ Mú, Chăm, Central Highlands, Mekong Delta Kinh & Khmer), preserve Zero-AI copy across `vi`, `en`, and `zh`, and prioritize Vietnamese indigenous tales at `ageOrder: 1` while keeping *Đẻ Đất Đẻ Nước* as `DEFAULT_ACTIVE_STORY_ID`.
+  - **G2 (Truth in Evidence)**: `PASS` — Evidence levels:
+    - Seed generation (`node scripts/build-story-seed.mjs vong-tay-que-nha` & `ngoi-sao-trong-trai-tao` — 0 empty `bookSouls` / `summaryPoints`): `automated`
+    - Strict TypeScript check (`npx tsc --noEmit` — 0 errors): `automated`
+    - Unit & integration tests (`npm test` — 29 passed, 0 failed, 2 MariaDB tests skipped without `TEST_DATABASE_URL`, including direct Levels 0–3 parsing verification of both new repos): `automated`
+    - Next.js production build (`npm run build` — 506/506 static pages generated with 0 errors): `automated`
+    - Live browser visual verification on `http://localhost:3000`: `unverified` (left for manual review).
+  - **G3 (Privacy & Secrets)**: `PASS` — Zero personal/private data exposed, `minhxuvi/` untouched, zero network leakage, `image_generated: false` honestly declared for unillustrated scenes.
+- **Changes**:
+  - Created two 5-level story repositories in `Stories/`:
+    - `Stories/vong-tay-que-nha/` (4 Books · 20 Chapters · 12 `wet-on-wet` visual prompts, `3–4 tuổi`).
+    - `Stories/ngoi-sao-trong-trai-tao/` (3 Books · 16 Chapters · 9 `wet-on-wet` visual prompts, `3–4 tuổi`).
+  - Updated `Stories/catalog.json`, `Stories/README.md`, and `/Users/nucnic/Projects/README.md` (12 → 14 repos).
+  - Updated `plugins/waldorf/specs/00_master_prompt.md` and `plugins/waldorf/specs/04_ui_ux_design_system.md` for 7 enabled collections (ages 3–13) and age filter chips `All · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11–13`.
+  - Updated `lib/storyRegistry.ts`, `lib/storyAgeFilter.ts`, `lib/repoStoryLoader.ts`, `lib/seedData.ts`, `lib/i18n.ts`, and generated `lib/generated/vong-tay-que-nha.seed.json` & `lib/generated/ngoi-sao-trong-trai-tao.seed.json`.
+  - Updated `tests/story_age_filter.test.ts`, `tests/storytelling_practice.test.ts`, and `tests/story_audio.test.ts`.
+- **Verification**:
+  - `npx tsc --noEmit` — pass with 0 errors (`automated`)
+  - `npm test` — 29 passed, 2 MariaDB tests skipped, 0 failed (`automated`)
+  - `npm run build` — pass with 506/506 static pages (`automated`)
+- **Verdict**: `KEEP`

@@ -1,7 +1,7 @@
 import { getStoryRegistryById, type StoryAgeRange } from "./storyRegistry";
 import type { WaldorfStory } from "./types";
 
-export type AgeFilterId = "all" | "5" | "6" | "7" | "8" | "9" | "10" | "11-13";
+export type AgeFilterId = "all" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11-13";
 
 export interface AgeFilterOption {
   id: AgeFilterId;
@@ -13,6 +13,8 @@ export const AGE_FILTER_STORAGE_KEY = "viwaldorf_story_age_filter_v1";
 
 export const AGE_FILTER_OPTIONS: readonly AgeFilterOption[] = [
   { id: "all", minAge: null, maxAge: null },
+  { id: "3", minAge: 3, maxAge: 3 },
+  { id: "4", minAge: 4, maxAge: 4 },
   { id: "5", minAge: 5, maxAge: 5 },
   { id: "6", minAge: 6, maxAge: 6 },
   { id: "7", minAge: 7, maxAge: 7 },

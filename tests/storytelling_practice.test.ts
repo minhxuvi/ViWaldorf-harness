@@ -57,6 +57,8 @@ import {
   GENESIS_STORY_ID,
   LOCAL_REPO_API_BASE_URL,
   REPO_SYNC_TTL_MS,
+  VIET3_STORY_ID,
+  WALDORF3_STORY_ID,
   getCandidateRepoBaseUrls,
   mapWithConcurrency,
   parseLevel0BookMarkdown,
@@ -68,6 +70,7 @@ import {
 } from "../lib/repoStoryLoader";
 import {
   getLocalEarthRepoDir,
+  getLocalStoryRepoDir,
   getLocalGenesisRepoDir,
   resolveSafeLocalRepoFile,
 } from "../lib/server/localRepo";
@@ -175,12 +178,14 @@ test("Minimal UI shell exposes compact practice controls and expandable utility 
   }
 });
 
-test("Default seed includes all 5 Waldorf stories in ascending age order with Đẻ Đất Đẻ Nước preserved", () => {
+test("Default seed includes all 7 Waldorf stories in ascending age order with Đẻ Đất Đẻ Nước preserved", () => {
   const seed = getSeedData();
-  assert.equal(seed.stories.length, 5, "Library must contain all 5 enabled stories");
+  assert.equal(seed.stories.length, 7, "Library must contain all 7 enabled stories");
   assert.deepEqual(
     seed.stories.map((s) => s.id),
     [
+      VIET3_STORY_ID,
+      WALDORF3_STORY_ID,
       "story-tinh-linh-re-cay",
       "story-doi-song-loai-ong",
       EARTH_STORY_ID,
@@ -189,6 +194,22 @@ test("Default seed includes all 5 Waldorf stories in ascending age order with Đ
     ],
     "Stories must be ordered by ascending Waldorf age"
   );
+
+  const viet3 = seed.stories.find((story) => story.id === VIET3_STORY_ID);
+  assert.ok(viet3);
+  assert.equal(viet3.targetAge, "3–4 tuổi");
+  assert.equal(viet3.books?.length, 4);
+  assert.equal(viet3.scenes.length, 20);
+  assert.equal(viet3.illustrations.length, 12);
+  assert.equal(viet3.illustrations.filter((il) => il.imageGenerated).length, 0);
+
+  const waldorf3 = seed.stories.find((story) => story.id === WALDORF3_STORY_ID);
+  assert.ok(waldorf3);
+  assert.equal(waldorf3.targetAge, "3–4 tuổi");
+  assert.equal(waldorf3.books?.length, 3);
+  assert.equal(waldorf3.scenes.length, 16);
+  assert.equal(waldorf3.illustrations.length, 9);
+  assert.equal(waldorf3.illustrations.filter((il) => il.imageGenerated).length, 0);
 
   const gnomes = seed.stories.find((story) => story.id === "story-tinh-linh-re-cay");
   assert.ok(gnomes);
@@ -1462,4 +1483,76 @@ test("One-click page scroll preserves 10% overlap across viewport, header, and r
     /<article\s+onClick=\{handleReadingSurfaceClick\}/.test(pageSource),
     "Ancient text reader <article> must wire handleReadingSurfaceClick"
   );
+});
+
+test("Age 3-4 story repositories parse cleanly across Levels 0-3 with gentle refrains and gestures", () => {
+  const specs = [
+    {
+      repoKey: "viet3" as const,
+      expectedBooks: 4,
+      expectedChapters: 20,
+      expectedIllustrations: 12,
+    },
+    {
+      repoKey: "waldorf3" as const,
+      expectedBooks: 3,
+      expectedChapters: 16,
+      expectedIllustrations: 9,
+    },
+  ];
+
+  for (const spec of specs) {
+    const repoDir = getLocalStoryRepoDir(spec.repoKey);
+    const indexPath = path.join(repoDir, "locales", "vi", "story-index.json");
+    assert.ok(fs.existsSync(indexPath), `Missing story-index.json for ${spec.repoKey}`);
+    const indexData = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+
+    assert.equal(indexData.books.length, spec.expectedBooks);
+    assert.equal(indexData.chapters.length, spec.expectedChapters);
+    assert.equal(indexData.illustrations.length, spec.expectedIllustrations);
+
+    const level3Path = path.join(repoDir, "locales", "vi", indexData.levels[3].file);
+    const level3Map = parseLevel3Markdown(fs.readFileSync(level3Path, "utf8"));
+
+    for (const bk of indexData.books) {
+      const level0Md = fs.readFileSync(path.join(repoDir, "locales", "vi", bk.level_0_file), "utf8");
+      const soul = parseLevel0BookMarkdown(level0Md, "vi");
+      assert.ok(soul.culturalSpirit.length > 20, `${spec.repoKey} ${bk.id} missing culturalSpirit`);
+      assert.ok(soul.storytellingRhythm.length > 20, `${spec.repoKey} ${bk.id} missing storytellingRhythm`);
+      assert.ok(soul.ageMetaphor.length > 20, `${spec.repoKey} ${bk.id} missing ageMetaphor`);
+      assert.ok(soul.pronunciations.length >= 3, `${spec.repoKey} ${bk.id} missing pronunciation table`);
+
+      const level1Md = fs.readFileSync(path.join(repoDir, "locales", "vi", bk.level_1_file), "utf8");
+      const parsedL1 = parseLevel1Markdown(level1Md, "vi");
+
+      const level2Md = fs.readFileSync(path.join(repoDir, "locales", "vi", bk.level_2_file), "utf8");
+      const parsedL2 = parseLevel2Markdown(level2Md, "vi");
+
+      const bookChapters = indexData.chapters.filter((ch: { book_id: string }) => ch.book_id === bk.id);
+      assert.equal(bookChapters.length, bk.total_chapters);
+
+      for (const ch of bookChapters) {
+        const l1 = parsedL1[ch.chapter_number];
+        assert.ok(l1, `${spec.repoKey} ${ch.id} missing Level 1`);
+        assert.ok(l1.passage.length > 300, `${spec.repoKey} ${ch.id} passage too short`);
+        assert.ok(l1.voiceNote.length > 30, `${spec.repoKey} ${ch.id} missing vocal note`);
+
+        const l2 = parsedL2[ch.chapter_number];
+        assert.ok(l2, `${spec.repoKey} ${ch.id} missing Level 2`);
+        assert.ok(l2.characters.length > 0, `${spec.repoKey} ${ch.id} missing characters`);
+        assert.ok(l2.beats.length >= 3, `${spec.repoKey} ${ch.id} missing beats`);
+        assert.ok(
+          l2.localizedDetails.some((d) => d.startsWith("Điệp khúc:")),
+          `${spec.repoKey} ${ch.id} missing Điệp khúc in Level 2`
+        );
+        assert.ok(
+          l2.localizedDetails.some((d) => d.startsWith("Cử chỉ minh họa:")),
+          `${spec.repoKey} ${ch.id} missing Cử chỉ minh họa in Level 2`
+        );
+
+        const l3Points = level3Map[ch.id];
+        assert.ok(Array.isArray(l3Points) && l3Points.length >= 3, `${spec.repoKey} ${ch.id} missing Level 3`);
+      }
+    }
+  }
 });

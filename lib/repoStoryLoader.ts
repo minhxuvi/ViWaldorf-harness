@@ -5,6 +5,9 @@ import {
   GENESIS_STORY_ID,
   GNOMES_STORY_ID,
   SAINTS_STORY_ID,
+  STORY_REGISTRY,
+  VIET3_STORY_ID,
+  WALDORF3_STORY_ID,
   getRepoKeyByStoryId as getRegistryRepoKeyByStoryId,
   getStoryRegistryById,
   getStoryRegistryByRepoKey,
@@ -47,6 +50,8 @@ export const EARTH_JSDELIVR_BASE_URL = earthUrls.jsdelivrBaseUrl;
 export const EARTH_LOCAL_REPO_API_BASE_URL = earthUrls.localApiBaseUrl;
 
 export {
+  VIET3_STORY_ID,
+  WALDORF3_STORY_ID,
   EARTH_STORY_ID,
   GENESIS_STORY_ID,
   SAINTS_STORY_ID,
@@ -116,12 +121,8 @@ function inferRepoKeyFromUrl(baseUrl?: string): StoryRepoKey | undefined {
     const entry = getStoryRegistryByRepoKey(repoParamMatch[1]);
     if (entry) return entry.repoKey;
   }
-  if (baseUrl.includes("de-dat-de-nuoc")) return "earth";
-  if (baseUrl.includes("thanh-tich-va-hiep-si")) return "saints";
-  if (baseUrl.includes("doi-song-loai-ong")) return "bees";
-  if (baseUrl.includes("tinh-linh-re-cay")) return "gnomes";
-  if (baseUrl.includes("from-genesis-to-nativity")) return "genesis";
-  return undefined;
+  const matched = STORY_REGISTRY.find((entry) => baseUrl.includes(entry.repoName));
+  return matched?.repoKey;
 }
 
 export function getCandidateRepoBaseUrls(

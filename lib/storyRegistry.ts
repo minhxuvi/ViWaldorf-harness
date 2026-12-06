@@ -1,7 +1,9 @@
 export type RepoLanguage = "vi" | "en" | "zh";
 
-export type StoryRepoKey = "gnomes" | "bees" | "earth" | "genesis" | "saints";
+export type StoryRepoKey = "viet3" | "waldorf3" | "gnomes" | "bees" | "earth" | "genesis" | "saints";
 
+export const VIET3_STORY_ID = "story-vong-tay-que-nha";
+export const WALDORF3_STORY_ID = "story-ngoi-sao-trong-trai-tao";
 export const EARTH_STORY_ID = "story-de-dat-de-nuoc";
 export const GENESIS_STORY_ID = "story-from-genesis-to-nativity";
 export const SAINTS_STORY_ID = "story-thanh-tich-va-hiep-si";
@@ -47,13 +49,103 @@ export interface StoryRegistryEntry {
 
 /**
  * Thứ tự hiển thị trên waldorf.xuvi.vn theo độ tuổi Waldorf tăng dần:
- * 1. Tinh Linh Rễ Cây (5–8 tuổi)
- * 2. Đời Sống Loài Ong (6–10 tuổi)
- * 3. Đẻ Đất Đẻ Nước (9–10 tuổi — giữ làm mặc định khi vào trang chủ)
- * 4. Từ Sáng Thế Đến Giáng Sinh (9–10 tuổi)
- * 5. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
+ * 1. Vòng Tay Quê Nhà (3–4 tuổi — Chuyện bản địa đa vùng miền Việt Nam)
+ * 2. Ngôi Sao Trong Trái Táo (3–4 tuổi — Truyện truyền thống mầm non Waldorf)
+ * 3. Tinh Linh Rễ Cây (5–8 tuổi)
+ * 4. Đời Sống Loài Ong (6–10 tuổi)
+ * 5. Đẻ Đất Đẻ Nước (9–10 tuổi — giữ làm mặc định khi vào trang chủ)
+ * 6. Từ Sáng Thế Đến Giáng Sinh (9–10 tuổi)
+ * 7. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
  */
 export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
+  {
+    id: VIET3_STORY_ID,
+    repoKey: "viet3",
+    repoOwner: "xuvivn",
+    repoName: "vong-tay-que-nha",
+    branch: "main",
+    seoSlug: "vong-tay-que-nha",
+    audioSlug: "vong-tay-que-nha",
+    localDirRel: "../Stories/vong-tay-que-nha",
+    localDirFallbackRel: "../vong-tay-que-nha",
+    envLocalDirVar: "VIET3_LOCAL_REPO_DIR",
+    unitLabel: { vi: "Quyển", en: "Book", zh: "卷" },
+    allowProceduralFallback: false,
+    defaultLanguage: "vi",
+    supportedLanguages: ["vi"],
+    ageRange: { min: 3, max: 4 },
+    ageOrder: 1,
+    enabled: true,
+    fallbackMeta: {
+      title: {
+        vi: "Vòng Tay Quê Nhà — Chuyện Bản Địa Việt Nam Cho Bé Tuổi Lên Ba",
+        en: "Warm Embrace of Home — Vietnamese Indigenous Tales for Age Three",
+        zh: "故乡的怀抱——献给三岁幼儿的越南本土故事集",
+      },
+      titleEn: "Warm Embrace of Home — Vietnamese Indigenous Tales for Age Three",
+      targetAge: { vi: "3–4 tuổi", en: "3–4 years", zh: "3–4岁" },
+      styleReference: {
+        vi: "Truyện bản địa & đồng dao đa vùng miền Việt Nam cho trẻ 3–4 tuổi",
+        en: "Vietnamese regional folklore & nursery rhymes for ages 3–4",
+        zh: "适合3–4岁幼儿的越南各民族民间与童谣故事",
+      },
+      goal: {
+        vi: "Kể lặp 20 câu chuyện dịu lành qua bốn miền Bắc – Trung – Tây Nguyên – Nam theo 4 cấp độ từ toàn văn đến khung hình gợi nhớ.",
+        en: "Practice 20 gentle Vietnamese regional stories across 4 levels with rhythmic refrains and simple hand gestures.",
+        zh: "按四阶循序练习讲述贯穿越南北中南及西原的20个温暖童谣与自然故事。",
+      },
+      culturalSpirit:
+        "Hơi ấm sân gạch Bắc Bộ, nhà sàn núi rừng phía Bắc, bếp lửa nhà rông Tây Nguyên và bến nước sông Cửu Long chắt lọc dịu lành cho bé 3–4 tuổi.",
+      storytellingRhythm:
+        "Giọng kể chậm ấm, giàu điệp khúc có vần, âm thanh tự nhiên và cử chỉ bàn tay nhẹ nhàng; khuyến khích kể lặp 5–7 tối mỗi truyện.",
+      ageMetaphor:
+        "Thế giới quanh bé là một vòng tay thiện lành: mọi sinh linh đều giúp đỡ nhau và luôn có đường trở về mái nhà ấm.",
+    },
+  },
+  {
+    id: WALDORF3_STORY_ID,
+    repoKey: "waldorf3",
+    repoOwner: "xuvivn",
+    repoName: "ngoi-sao-trong-trai-tao",
+    branch: "main",
+    seoSlug: "ngoi-sao-trong-trai-tao",
+    audioSlug: "ngoi-sao-trong-trai-tao",
+    localDirRel: "../Stories/ngoi-sao-trong-trai-tao",
+    localDirFallbackRel: "../ngoi-sao-trong-trai-tao",
+    envLocalDirVar: "WALDORF3_LOCAL_REPO_DIR",
+    unitLabel: { vi: "Quyển", en: "Book", zh: "卷" },
+    allowProceduralFallback: false,
+    defaultLanguage: "vi",
+    supportedLanguages: ["vi"],
+    ageRange: { min: 3, max: 4 },
+    ageOrder: 2,
+    enabled: true,
+    fallbackMeta: {
+      title: {
+        vi: "Ngôi Sao Trong Trái Táo — Truyện Truyền Thống Waldorf Cho Bé Tuổi Lên Ba",
+        en: "The Apple Star — Classic Waldorf Tales for Age Three",
+        zh: "苹果里的星星——华德福三岁幼儿经典故事集",
+      },
+      titleEn: "The Apple Star — Classic Waldorf Tales for Age Three",
+      targetAge: { vi: "3–4 tuổi", en: "3–4 years", zh: "3–4岁" },
+      styleReference: {
+        vi: "Truyện truyền thống mầm non Waldorf (WECAN · Joan Almon)",
+        en: "Classic Waldorf early childhood storytelling (WECAN · Joan Almon)",
+        zh: "华德福幼教经典故事传承（WECAN · Joan Almon）",
+      },
+      goal: {
+        vi: "Luyện kể 16 câu chuyện chuỗi xích, thiên nhiên bốn mùa và ru ngủ kinh điển của lớp mẫu giáo Waldorf dành cho trẻ 3–4 tuổi.",
+        en: "Practice 16 classic Waldorf cumulative, seasonal nature, and bedtime tales crafted for 3–4 year olds.",
+        zh: "按四阶练习讲述16个经典华德福循环链式、四季自然与睡前故事。",
+      },
+      culturalSpirit:
+        "Tuyển tập những truyện chuỗi xích kinh điển (Củ Cải Khổng Lồ, Chiếc Găng Tay, Nồi Cháo Ngọt), thiên nhiên bốn mùa (Ngôi Sao Trái Táo, Bầy Con Của Mẹ Đất) và nhịp ru ngủ Waldorf.",
+      storytellingRhythm:
+        "Nhịp kể an toàn, lặp đi lặp lại có trật tự (3–5 nhịp), giọng đọc sống ấm áp và khuyến khích kể lặp lại nhiều tối liên tiếp.",
+      ageMetaphor:
+        "Niềm tin vào thế giới thiện lành, trật tự tự nhiên theo bốn mùa và cảm giác bình an khi đi ra khám phá rồi trở về vòng tay ấm.",
+    },
+  },
   {
     id: GNOMES_STORY_ID,
     repoKey: "gnomes",
@@ -70,7 +162,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageRange: { min: 5, max: 8 },
-    ageOrder: 1,
+    ageOrder: 3,
     enabled: true,
     fallbackMeta: {
       title: {
@@ -112,7 +204,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageRange: { min: 6, max: 10 },
-    ageOrder: 2,
+    ageOrder: 4,
     enabled: true,
     fallbackMeta: {
       title: {
@@ -154,7 +246,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi", "en", "zh"],
     ageRange: { min: 9, max: 10 },
-    ageOrder: 3,
+    ageOrder: 5,
     enabled: true,
     fallbackMeta: {
       title: {
@@ -196,7 +288,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi", "en", "zh"],
     ageRange: { min: 9, max: 10 },
-    ageOrder: 4,
+    ageOrder: 6,
     enabled: true,
     fallbackMeta: {
       title: {
@@ -235,7 +327,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageRange: { min: 8, max: 13 },
-    ageOrder: 5,
+    ageOrder: 7,
     enabled: true,
     fallbackMeta: {
       title: {

@@ -3,7 +3,7 @@ export type Language = "vi" | "en" | "zh";
 export const translations = {
   vi: {
     brand: "ViWaldorf",
-    tagline: "Luyện Kể Chuyện Sư Phạm Đa Độ Tuổi · Thư Viện Truyện Waldorf (5–13 tuổi)",
+    tagline: "Luyện Kể Chuyện Sư Phạm Đa Độ Tuổi · Thư Viện Truyện Waldorf (3–13 tuổi)",
     header: {
       languageLabel: "Ngôn ngữ",
       feedbackBtn: "Góp ý",
@@ -117,7 +117,7 @@ export const translations = {
       },
       pageTitle: "Thư viện Luyện Kể Chuyện",
       pageSubtitle:
-        "Không gian luyện kể chuyện sư phạm cho trẻ 5–13 tuổi với các bộ truyện bản địa Việt Nam và cổ điển Waldorf. Luyện tập theo 4 cấp độ, đọc thêm bối cảnh & cổ thư, xuất bản PDF toàn văn, cùng thu âm và nghe lại giọng kể ngay trên thiết bị của bạn.",
+        "Không gian luyện kể chuyện sư phạm cho trẻ 3–13 tuổi với các bộ truyện bản địa Việt Nam và cổ điển Waldorf. Luyện tập theo 4 cấp độ, đọc thêm bối cảnh & cổ thư, xuất bản PDF toàn văn, cùng thu âm và nghe lại giọng kể ngay trên thiết bị của bạn.",
       booksCountSuffix: "Quyển",
       actsCountSuffix: "Hồi",
       chaptersCountSuffix: "Chương",
@@ -317,7 +317,7 @@ export const translations = {
   },
   en: {
     brand: "ViWaldorf",
-    tagline: "Pedagogical Storytelling · Multi-Age Waldorf Story Library (Ages 5–13)",
+    tagline: "Pedagogical Storytelling · Multi-Age Waldorf Story Library (Ages 3–13)",
     header: {
       languageLabel: "Language",
       feedbackBtn: "Feedback",
@@ -431,7 +431,7 @@ export const translations = {
       },
       pageTitle: "Storytelling Practice Library",
       pageSubtitle:
-        "Dedicated storytelling practice studio for ages 5–13 featuring Vietnamese indigenous stories and classic Waldorf cycles. Practice across 4 levels, read optional background context, download the full story as PDF, and record and play back your telling right on your own device.",
+        "Dedicated storytelling practice studio for ages 3–13 featuring Vietnamese indigenous stories and classic Waldorf cycles. Practice across 4 levels, read optional background context, download the full story as PDF, and record and play back your telling right on your own device.",
       booksCountSuffix: "Books",
       actsCountSuffix: "Acts",
       chaptersCountSuffix: "Chapters",
@@ -631,7 +631,7 @@ export const translations = {
   },
   zh: {
     brand: "ViWaldorf",
-    tagline: "华德福故事讲述练习 · 分龄故事图书馆（5–13岁）",
+    tagline: "华德福故事讲述练习 · 分龄故事图书馆（3–13岁）",
     header: {
       languageLabel: "语言",
       feedbackBtn: "意见反馈",
@@ -743,7 +743,7 @@ export const translations = {
       },
       pageTitle: "故事讲述练习库",
       pageSubtitle:
-        "面向5–13岁儿童的纯口述故事练习空间，收录越南本土故事与经典华德福故事系列。支持4阶练习、背景灵魂导读、全文PDF导出，以及本机直接录音与回放。",
+        "面向3–13岁儿童的纯口述故事练习空间，收录越南本土故事与经典华德福故事系列。支持4阶练习、背景灵魂导读、全文PDF导出，以及本机直接录音与回放。",
       booksCountSuffix: "卷",
       actsCountSuffix: "幕",
       chaptersCountSuffix: "章",

@@ -9,6 +9,8 @@ import {
   GENESIS_STORY_ID,
   GNOMES_STORY_ID,
   SAINTS_STORY_ID,
+  VIET3_STORY_ID,
+  WALDORF3_STORY_ID,
 } from "../lib/storyRegistry";
 import {
   AGE_FILTER_OPTIONS,
@@ -37,20 +39,25 @@ test("isValidAgeFilterId validates exact child-age filter options", () => {
     assert.equal(isValidAgeFilterId(opt.id), true);
   }
   assert.equal(isValidAgeFilterId("11"), false);
-  assert.equal(isValidAgeFilterId("4"), false);
+  assert.equal(isValidAgeFilterId("2"), false);
+  assert.equal(isValidAgeFilterId("14"), false);
   assert.equal(isValidAgeFilterId(null), false);
   assert.equal(isValidAgeFilterId(7), false);
 });
 
-test("filterStoriesByAge filters all 5 stories accurately and preserves ascending age order across vi/en/zh", () => {
+test("filterStoriesByAge filters all 7 stories accurately and preserves ascending age order across vi/en/zh", () => {
   const expectedByAge: Record<string, string[]> = {
     all: [
+      VIET3_STORY_ID,
+      WALDORF3_STORY_ID,
       GNOMES_STORY_ID,
       BEES_STORY_ID,
       EARTH_STORY_ID,
       GENESIS_STORY_ID,
       SAINTS_STORY_ID,
     ],
+    "3": [VIET3_STORY_ID, WALDORF3_STORY_ID],
+    "4": [VIET3_STORY_ID, WALDORF3_STORY_ID],
     "5": [GNOMES_STORY_ID],
     "6": [GNOMES_STORY_ID, BEES_STORY_ID],
     "7": [GNOMES_STORY_ID, BEES_STORY_ID],

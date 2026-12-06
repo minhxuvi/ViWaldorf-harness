@@ -1,0 +1,666 @@
+{
+  "slug": "vong-tay-que-nha",
+  "title": "Vòng Tay Quê Nhà — Chuyện Bản Địa Việt Nam Cho Bé Tuổi Lên Ba",
+  "targetAge": "3–4 tuổi",
+  "styleReference": "Truyện bản địa & đồng dao đa vùng miền Việt Nam cho trẻ 3–4 tuổi",
+  "level3File": "level-3-summary-outline/chapter-summaries.md",
+  "level4Gallery": "level-4-visual-prompts/illustration-gallery.md",
+  "level4PromptSpec": "level-4-visual-prompts/prompts-12-scenes.md",
+  "ancientBooks": [],
+  "bookSouls": {
+    "quyen-1": {
+      "culturalSpirit": "Quyển I đưa bé trở về không gian thân thuộc nhất của làng quê đồng bằng Bắc Bộ: sân gạch phơi thóc, rặng tre xanh, nồi bánh ấm bếp lửa hồng và những câu đồng dao truyền miệng qua bao thế hệ. Những tích quen như Cóc kiện Trời, Con vỏi con voi hay Sự tích bánh chưng bánh giầy được chuyển hóa hoàn toàn thành những bức tranh êm dịu: các bạn thú chung tay vỗ trống gọi mưa tưới mát cánh đồng, chú gà trống tốt bụng cất tiếng gáy đánh thức nắng mai, cả nhà quây quần rửa lá dong gói bánh vuông bánh tròn.",
+      "storytellingRhythm": "Giữ nhịp kể vui tươi, tròn vành rõ chữ, thời lượng mỗi tối khoảng 2–4 phút. Nhấn mạnh các âm thanh gần gũi của sân nhà (ộp oạp, ò ó o, thình thịch, lách tách) và cấu trúc chuỗi lặp dễ đoán trước ở Cóc Nhỏ Gọi Mưa Về Đồng và Chú Kiến Con Chở Hạt Gạo Về Tổ. Nên kể lặp lại cùng một câu chuyện trong 5–7 tối liên tiếp để bé tự thuộc điệp khúc và ngân nga theo.",
+      "ageMetaphor": "Trẻ cảm nhận thế giới quanh nhà là một đại gia đình biết nương tựa vào nhau: một hạt gạo nhỏ bé cũng có bao bạn cùng đẩy về tổ, một tiếng gọi trong trẻo của chú cóc con cũng đánh thức được cơn mưa mát lành cho cây cỏ. Mọi chuyển động trong ngày (ra đồng, qua làng, nấu bánh) đều dẫn về sự ấm no và bình yên bên người thân.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Cóc Nhỏ",
+          "pronunciation": "Cóc Nhỏ (ộp... ộp...)",
+          "meaning": "Chú cóc hiền hòa rủ các bạn cùng gọi mưa (Chương 1)"
+        },
+        {
+          "term": "Gà Trống Mào Đỏ",
+          "pronunciation": "Ò... ó... o...",
+          "meaning": "Tiếng gáy gọi ông mặt trời thức dậy mỗi sớm (Chương 2)"
+        },
+        {
+          "term": "Bánh chưng – Bánh giầy",
+          "pronunciation": "Bánh chưng – Bánh giầy",
+          "meaning": "Chiếc bánh vuông màu lá xanh, chiếc bánh tròn màu xôi trắng (Chương 3)"
+        },
+        {
+          "term": "Bác Voi Con",
+          "pronunciation": "Thình... thịch...",
+          "meaning": "Dáng đi khoan thai từ đồng dao Con vỏi con voi (Chương 4)"
+        },
+        {
+          "term": "Kiến Con",
+          "pronunciation": "Một hai ba, đẩy nào!",
+          "meaning": "Chú kiến nhỏ cần mẫn rủ bạn cùng đưa hạt gạo về tổ (Chương 5)"
+        }
+      ]
+    },
+    "quyen-2": {
+      "culturalSpirit": "Quyển II mở ra khung cảnh núi non mây trắng, nương lúa bậc thang, mái nhà sàn gỗ ấm và dòng suối trong veo của đồng bào Mường, Thái, Tày–Nùng, Khơ Mú và H'Mông/Dao ở miền núi phía Bắc. Ở lứa tuổi lên ba, trẻ bắt đầu cảm nhận niềm vui có thêm bạn bè và sự gắn bó trong gia đình. Những truyền thuyết đẹp như Quả bầu mẹ, tích Tìm lúa xứ Mường, chuyện chim én bạc của người Tày và mùa hoa ban trắng xứ Thái được viết lại nhẹ nhàng như lời ru trên nương.",
+      "storytellingRhythm": "Giọng kể khoan thai, mềm mại như gió thổi qua thung lũng và tiếng sáo trúc bên suối. Gõ nhẹ tay hoặc vỗ đùi đều nhịp khi đọc điệp khúc Quả bầu mẹ (\"Cốc, cốc, cốc... ai ở bên trong thế?\") để bé cảm nhận sự chờ đợi háo hức mà an toàn. Duy trì thói quen kể lặp lại mỗi chương từ 5–7 tối, kết hợp động tác tay đan vòng tròn hoặc giơ tay hứng hạt mưa phùn.",
+      "ageMetaphor": "Trẻ cảm thấy sự đa dạng của các bạn nhỏ khắp núi rừng đều chung một mái nhà ấm áp: từ trong một quả bầu tròn lớn, mọi người bước ra nắm tay nhau cùng cười vui, cùng múa hát. Hạt lúa, bông hoa ban và quả rừng chín đỏ là món quà hiền hòa mà đất trời và bàn tay chăm chỉ gửi tặng.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Quả Bầu Mẹ",
+          "pronunciation": "Quả Bầu Mẹ (cốc, cốc, cốc)",
+          "meaning": "Quả bầu tròn lớn nương xanh, nơi anh em các dân tộc bước ra (Chương 1)"
+        },
+        {
+          "term": "Nhà sàn Mường",
+          "pronunciation": "Nhà sàn Mường",
+          "meaning": "Ngôi nhà gỗ cao ráo có bếp lửa ấm và hương cơm mới (Chương 2)"
+        },
+        {
+          "term": "Chim Én Bạc",
+          "pronunciation": "Én bạc (chiếp... chiếp...)",
+          "meaning": "Chú chim én mang hạt cải, hạt hoa gọi xuân về bản Tày (Chương 3)"
+        },
+        {
+          "term": "Hoa Ban Trắng",
+          "pronunciation": "Hoa Ban (rì rào... rì rào...)",
+          "meaning": "Loài hoa năm cánh trắng nở bên suối mỗi độ xuân sang (Chương 4)"
+        },
+        {
+          "term": "Chiếc Gùi Mây",
+          "pronunciation": "Chiếc Gùi Mây",
+          "meaning": "Chiếc giỏ đan bằng mây đeo trên lưng đi hái quả chín (Chương 5)"
+        }
+      ]
+    },
+    "quyen-3": {
+      "culturalSpirit": "Quyển III đưa bé xuôi dải đất miền Trung rực nắng bên tháp gạch đỏ, làng gốm xoay tròn bên sông (gợi tinh thần Thanh Hà, Bàu Trúc và Mẹ Xứ Sở Po Ino Nagar xứ Chăm), rồi bước lên cao nguyên đất đỏ bazan với mái nhà rông cao vút, chú voi con hiền lành và tiếng cồng chiêng trầm ấm của đồng bào Ê-đê, Ba-na, Gia-rai. Mọi chi tiết đều ấm áp, đậm sắc màu thủ công truyền thống và tình bạn giữa muôn loài.",
+      "storytellingRhythm": "Nhịp kể tròn ấm, khi rộn ràng theo vòng xoay bàn gốm (\"Xoay tròn, xoay tròn...\") hay bước chân voi con phun nước (\"Phì... phì... mát quá!\"), lúc lại trầm sâu vang vọng như tiếng chiêng đêm trăng (\"Boong... boong... boong...\"). Ở Chương 3 (Mái Nhà Rông Ấm Dưới Cơn Mưa Đại Ngàn), giữ nhịp chuỗi xích đều đặn mỗi khi một bạn thú gõ cửa xin trú mưa để bé dễ nhập vai.",
+      "ageMetaphor": "Đôi bàn tay biết vỗ đất, xoay gốm, tưới hoa và nhóm bếp lửa mang lại niềm vui kỳ diệu cho cả bản làng. Mái nhà rông giữa rừng là biểu tượng của vòng tay rộng mở: dù ngoài trời có đổ mưa rào, bên trong bếp lửa vẫn đủ ấm cho mọi sinh linh nhỏ bé.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Mẹ Xứ Sở",
+          "pronunciation": "Mẹ Xứ Sở (Po I-nô Na-ga)",
+          "meaning": "Bà mẹ hiền hậu xứ Chăm dạy gieo lúa bên sông (Chương 1)"
+        },
+        {
+          "term": "Chim Kơ-tia",
+          "pronunciation": "Chim Kơ-tia",
+          "meaning": "Loài chim rừng nhỏ nhắn mỏ đỏ ở Tây Nguyên (Chương 3)"
+        },
+        {
+          "term": "Nhà Rông",
+          "pronunciation": "Nhà Rông",
+          "meaning": "Ngôi nhà mái cao chung của buôn làng Tây Nguyên (Chương 3)"
+        },
+        {
+          "term": "Bàn xoay gốm",
+          "pronunciation": "Xoay tròn... xoay tròn...",
+          "meaning": "Bàn gỗ xoay nặn đất sét thành chiếc bát tròn xinh (Chương 4)"
+        },
+        {
+          "term": "Cồng chiêng",
+          "pronunciation": "Boong... boong... boong...",
+          "meaning": "Tiếng nhạc cụ bằng đồng vang trầm ru núi rừng ngủ yên (Chương 5)"
+        }
+      ]
+    },
+    "quyen-4": {
+      "culturalSpirit": "Quyển IV khép lại bộ truyện bằng vẻ đẹp hiền hòa, phóng khoáng của vùng sông nước Nam Bộ (Kinh và Khmer Nam Bộ): bông điên điển vàng rực mùa nước nổi, chiếc cầu tre lắt lẻo qua vườn bí xanh, đầm sen hồng tỏa hương dưới nắng trưa và ánh đèn dầu vàng ấm trên bến nước khi đêm về. Hai bạn Thỏ Trắng – bác Rùa của dân gian Khmer và hình ảnh đôi bạn dắt nhau qua cầu từ đồng dao Bắc kim thang được chuyển thể trọn vẹn thành những câu chuyện dịu dàng, tràn đầy tình bạn.",
+      "storytellingRhythm": "Giọng kể mềm mại, ngân nga như nhịp chèo khua nước (\"Kẽo cà kẽo kẹt, khua nhẹ mái chèo\"), vui nhộn ở đoạn Thỏ Trắng nhảy tót và lắng dịu dần ở hai chương cuối về bông sen hồng và bến nước đêm yên. Chương 5 (Ánh Đèn Dầu Trên Bến Nước Đêm Yên) được viết như một bài ru ngủ hoàn chỉnh để khép lại cả bộ 20 chương trước giờ bé đi ngủ.",
+      "ageMetaphor": "Sông nước mênh mông không hề đáng sợ mà luôn nâng đỡ con xuồng nhỏ; mỗi bạn thú (vịt trắng, cò trắng, thỏ, rùa) đều góp một niềm vui riêng cho chuyến đi. Bông sen mọc từ bùn mát vẫn nở cánh hồng thơm ngát, cũng như giấc ngủ đêm yên luôn ôm ấp mọi sinh linh trở về bến bình an.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Bông điên điển",
+          "pronunciation": "Bông điên điển",
+          "meaning": "Loài hoa vàng rực nở dọc bờ kênh mùa nước nổi Nam Bộ (Chương 1)"
+        },
+        {
+          "term": "Cầu tre",
+          "pronunciation": "Cót két... cót két...",
+          "meaning": "Cây cầu bắc bằng thân tre qua rạch nhỏ vườn bí (Chương 2)"
+        },
+        {
+          "term": "Bìm Bịp – Dế Mèn",
+          "pronunciation": "Bìm bịp... Bìm bịp...",
+          "meaning": "Đôi bạn nhỏ dắt tay nhau qua cầu tre (Chương 2)"
+        },
+        {
+          "term": "Lục bình",
+          "pronunciation": "Lục bình",
+          "meaning": "Đám bèo tây hoa tím trôi êm trên sông Cửu Long (Chương 5)"
+        },
+        {
+          "term": "Ánh đèn dầu",
+          "pronunciation": "Ánh đèn dầu vàng ấm",
+          "meaning": "Ngọn đèn nhỏ trên bến nước gọi xuồng về nhà (Chương 5)"
+        }
+      ]
+    }
+  },
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "quyen-1-nhip-dong-dao-san-nha",
+      "title": "Quyển I: Nhịp Đồng Dao Sân Nhà",
+      "subtitle": "Đồng Bằng Bắc Bộ — Chuyện Làng Quê Êm Ấm Cho Bé Lên Ba (3–4 Tuổi)",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_warm_pastel",
+      "totalChapters": 5,
+      "level0File": "level-0-context/book-1-nhip-dong-dao-san-nha.md",
+      "level1File": "level-1-full-text/book-1-nhip-dong-dao-san-nha.md",
+      "level2File": "level-2-detailed-outline/book-1-nhip-dong-dao-san-nha.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "quyen-2-hoi-am-nui-rung-phia-bac",
+      "title": "Quyển II: Hơi Ấm Núi Rừng Phía Bắc",
+      "subtitle": "Mường, Thái, Tày–Nùng, Khơ Mú & H'Mông — Chuyện Nhà Sàn Và Mùa Hoa (3–4 Tuổi)",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_warm_pastel",
+      "totalChapters": 5,
+      "level0File": "level-0-context/book-2-hoi-am-nui-rung-phia-bac.md",
+      "level1File": "level-1-full-text/book-2-hoi-am-nui-rung-phia-bac.md",
+      "level2File": "level-2-detailed-outline/book-2-hoi-am-nui-rung-phia-bac.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "quyen-3-nang-gio-mien-trung-tay-nguyen",
+      "title": "Quyển III: Nắng Gió Miền Trung Và Đại Ngàn Tây Nguyên",
+      "subtitle": "Chăm, Ê-đê, Ba-na, Gia-rai & Làng Gốm Bên Sông (3–4 Tuổi)",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_warm_pastel",
+      "totalChapters": 5,
+      "level0File": "level-0-context/book-3-nang-gio-mien-trung-tay-nguyen.md",
+      "level1File": "level-1-full-text/book-3-nang-gio-mien-trung-tay-nguyen.md",
+      "level2File": "level-2-detailed-outline/book-3-nang-gio-mien-trung-tay-nguyen.md"
+    },
+    {
+      "id": "quyen-4",
+      "number": 4,
+      "slug": "quyen-4-song-nuoc-cuu-long-dam-sen",
+      "title": "Quyển IV: Sông Nước Cửu Long Và Bờ Đầm Sen",
+      "subtitle": "Nam Bộ Kinh & Khmer — Nhịp Xuồng Bông Điên Điển Và Đêm Yên (3–4 Tuổi)",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_warm_pastel",
+      "totalChapters": 5,
+      "level0File": "level-0-context/book-4-song-nuoc-cuu-long-dam-sen.md",
+      "level1File": "level-1-full-text/book-4-song-nuoc-cuu-long-dam-sen.md",
+      "level2File": "level-2-detailed-outline/book-4-song-nuoc-cuu-long-dam-sen.md"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "tranh-01",
+      "number": 1,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 1–2",
+      "title": "Cóc Nhỏ Gọi Mưa Rào Và Gà Trống Gọi Nắng Mai",
+      "image": "assets/images/canh-01-coc-goi-mua-ga-gay-sang.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-02",
+      "number": 2,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 3–4",
+      "title": "Bếp Hồng Bánh Vuông Bánh Tròn Và Bác Voi Con Qua Làng",
+      "image": "assets/images/canh-02-banh-vuong-tron-va-voi-con.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-03",
+      "number": 3,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 5",
+      "title": "Chú Kiến Con Và Những Người Bạn Đẩy Hạt Gạo Về Tổ",
+      "image": "assets/images/canh-03-kien-con-day-hat-gao.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-04",
+      "number": 4,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 1–2",
+      "title": "Quả Bầu Mẹ Giữa Nương Xanh Và Hương Lúa Nhà Sàn Mường",
+      "image": "assets/images/canh-04-qua-bau-me-va-nha-san.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-05",
+      "number": 5,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 3–4",
+      "title": "Chim Én Bạc Bản Tày Và Hoa Ban Trắng Bên Suối Thái",
+      "image": "assets/images/canh-05-en-bac-va-hoa-ban-trang.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-06",
+      "number": 6,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 5",
+      "title": "Chiếc Gùi Mây Nhỏ Đầy Quả Đỏ Trên Đỉnh Đồi",
+      "image": "assets/images/canh-06-chiec-gui-may-tren-doi.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-07",
+      "number": 7,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 1–2",
+      "title": "Mẹ Xứ Sở Gieo Lúa Bờ Sông Và Chú Voi Con Tưới Hoa Rừng",
+      "image": "assets/images/canh-07-me-xu-so-va-voi-tuoi-hoa.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-08",
+      "number": 8,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 3–4",
+      "title": "Mái Nhà Rông Ấm Dưới Mưa Và Bàn Xoay Đất Sét Bên Sông",
+      "image": "assets/images/canh-08-nha-rong-va-lang-gom.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-09",
+      "number": 9,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 5",
+      "title": "Tiếng Cồng Chiêng Ru Trăng Lên Trên Đại Ngàn",
+      "image": "assets/images/canh-09-cong-chieng-ru-trang.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-10",
+      "number": 10,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 1–2",
+      "title": "Xuồng Nhỏ Mùa Bông Điên Điển Và Cây Cầu Tre Qua Vườn Bí",
+      "image": "assets/images/canh-10-xuong-dien-dien-va-cau-tre.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-11",
+      "number": 11,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 3–4",
+      "title": "Ô Lá Sen Của Thỏ Trắng – Bác Rùa Và Bông Sen Hồng Ao Làng",
+      "image": "assets/images/canh-11-tho-rua-va-sen-hong.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-12",
+      "number": 12,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 5",
+      "title": "Ánh Đèn Dầu Vàng Ấm Trên Bến Nước Đêm Yên",
+      "image": "assets/images/canh-12-anh-den-ben-nuoc.png",
+      "imageGenerated": false
+    }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "globalNumber": 1,
+      "bookId": "quyen-1",
+      "chapterNumber": 1,
+      "section": "Quyển I: Nhịp Đồng Dao Sân Nhà",
+      "title": "Cóc Nhỏ Gọi Mưa Về Đồng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-coc-goi-mua-ga-gay-sang.png",
+      "summaryPoints": [
+        "Trời nắng kéo dài làm ruộng lúa khát nước, Cóc Nhỏ ở bờ ao quyết định đi gọi mưa rào.",
+        "Dọc đường, Cóc lần lượt rủ bác Cua Đồng, chị Ong Vàng, bác Gấu Nâu và chú Cọp Vàng hiền lành cùng nhập đoàn.",
+        "Năm bạn leo lên gò đất cao cùng vỗ trống gọi mây trắng (Tùng tùng tùng — mây trắng ghé chơi!).",
+        "Mây trắng phì cười hóa mây xám thả mưa mát rượi xuống tưới xanh đồng ruộng, năm bạn cười vang rồi trở về nhà."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "globalNumber": 2,
+      "bookId": "quyen-1",
+      "chapterNumber": 2,
+      "section": "Quyển I: Nhịp Đồng Dao Sân Nhà",
+      "title": "Tiếng Gáy Sáng Gọi Ông Mặt Trời",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-coc-goi-mua-ga-gay-sang.png",
+      "summaryPoints": [
+        "Đêm yên ắng trên mái ngói đỏ và khu vườn làng quê còn đang say ngủ.",
+        "Sáng sớm, Gà Trống Mào Đỏ bước ra sân gạch cất tiếng gáy vang gọi Ông Mặt Trời thức dậy.",
+        "Ông Mặt Trời vén chăn mây hồng rọi nắng vàng xuống sân, đánh thức luống rau cải và giàn hoa thiên lý tỏa hương.",
+        "Mèo Mướp, Cún Vàng vươn vai và mẹ mở cửa sổ đón một ngày mới hiền hòa."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "globalNumber": 3,
+      "bookId": "quyen-1",
+      "chapterNumber": 3,
+      "section": "Quyển I: Nhịp Đồng Dao Sân Nhà",
+      "title": "Chiếc Bánh Vuông, Chiếc Bánh Tròn",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-banh-vuong-tron-va-voi-con.png",
+      "summaryPoints": [
+        "Gió xuân về, cả gia đình quây quần bên hiên nhà gói bánh vuông (bánh chưng) và nặn bánh tròn (bánh giầy).",
+        "Bé cùng mẹ vo gạo nếp (xào xạc), ông lau lá dong (sột soạt), bố gói bánh chưng vuông vức.",
+        "Mẹ giã xôi (thình thịch) để đôi tay bé xoay tròn nặn chiếc bánh giầy trắng mịn như vầng trăng.",
+        "Nồi bánh sôi ục ục bên bếp lửa hồng, chiều xuống cả nhà sum họp thưởng thức bánh ấm bụng."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-04",
+      "globalNumber": 4,
+      "bookId": "quyen-1",
+      "chapterNumber": 4,
+      "section": "Quyển I: Nhịp Đồng Dao Sân Nhà",
+      "title": "Bác Voi Con Đi Qua Làng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-banh-vuong-tron-va-voi-con.png",
+      "summaryPoints": [
+        "Trên con đường làng rợp bóng tre xanh, bác Voi Con bước đi khoan thai nghe thình... thịch...",
+        "Vừa đi bác vừa ngân nga đồng dao Con vỏi con voi giới thiệu cái vòi dài, đôi tai quạt và bốn chân vững.",
+        "Bác chào Cún Đốm, ghé giếng làng hút nước phun mưa bụi tưới rau giúp bà, rồi chào bác Trâu Đen đầu xóm.",
+        "Nắng chiều ngả vàng, bác Voi Con thong thả trở về bìa rừng xanh."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-05",
+      "globalNumber": 5,
+      "bookId": "quyen-1",
+      "chapterNumber": 5,
+      "section": "Quyển I: Nhịp Đồng Dao Sân Nhà",
+      "title": "Chú Kiến Con Chở Hạt Gạo Về Tổ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/canh-03-kien-con-day-hat-gao.png",
+      "summaryPoints": [
+        "Chiều chuyển mây sắp mưa, chú Kiến Con tìm thấy một hạt gạo trắng to hơn cả người mình nhưng đẩy không nổi.",
+        "Bạn Sâu Xanh và cô Bọ Rùa Chấm Đỏ lần lượt ghé vai đẩy phụ giúp hạt gạo vượt qua hòn sỏi nhỏ.",
+        "Đến dốc cao gần hang, Chuồn Chuồn Ớt quạt mát và gọi thêm hai anh Kiến Lớn chạy ra đón.",
+        "Cả nhóm hợp sức đưa hạt gạo lăn gọn vào tổ ấm ngay khi hạt mưa đầu tiên rơi tí tách."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-01",
+      "globalNumber": 6,
+      "bookId": "quyen-2",
+      "chapterNumber": 1,
+      "section": "Quyển II: Hơi Ấm Núi Rừng Phía Bắc",
+      "title": "Quả Bầu Mẹ Tròn Lớn Giữa Nương Xanh",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-qua-bau-me-va-nha-san.png",
+      "summaryPoints": [
+        "Giữa thung lũng núi rừng xanh ngát có một Quả Bầu Mẹ tròn lớn dần từng ngày trên giàn lá.",
+        "Nghe tiếng cười rúc rích bên trong, bác Gà Rừng gõ cốc, cốc, cốc đón em bé Khơ Mú bước ra.",
+        "Chú Sóc Nâu gõ tiếp, đón em bé Thái đội khăn piêu cầm sáo trúc, rồi em bé Mường, Tày, H'Mông và anh em các dân tộc cùng bước ra.",
+        "Các bạn nhỏ nắm tay múa vòng quanh Quả Bầu Mẹ trong tiếng sáo trúc và gió núi rì rào."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-02",
+      "globalNumber": 7,
+      "bookId": "quyen-2",
+      "chapterNumber": 2,
+      "section": "Quyển II: Hơi Ấm Núi Rừng Phía Bắc",
+      "title": "Hạt Lúa Thơm Lăn Về Nhà Sàn Mường",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-qua-bau-me-va-nha-san.png",
+      "summaryPoints": [
+        "Mùa xuân ở bản Mường, bác Trâu Cày xới đất mềm và chị Gió Xuân đưa hạt lúa nhỏ vào luống đất ẩm.",
+        "Hạt lúa uống mưa xuân tí tách, sưởi nắng ấm rồi vươn rễ trắng, nhú mầm xanh lớn thành bông vàng óng.",
+        "Mùa thu về, bà con gặt lúa phơi trên nia tre, giã gạo (cốc... cốc...) tách vỏ trấu vàng.",
+        "Buổi tối bên bếp lửa bập bùng trên nhà sàn gỗ, cả nhà quây quần bên mâm cơm trắng thơm lừng."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-03",
+      "globalNumber": 8,
+      "bookId": "quyen-2",
+      "chapterNumber": 3,
+      "section": "Quyển II: Hơi Ấm Núi Rừng Phía Bắc",
+      "title": "Chú Chim Én Bạc Mang Hạt Xuân Về Bản Tày",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-en-bac-va-hoa-ban-trang.png",
+      "summaryPoints": [
+        "Cuối đông sương mù, khu vườn sau nhà sàn người Tày còn ngủ yên trong lá khô.",
+        "Sáng đầu xuân, chú Chim Én Bạc bay về hót vang, trong mỏ ngậm hạt cải nâu và hạt hoa cúc vàng.",
+        "Chim Én thả hạt xuống mảnh vườn ẩm sương và lấy chân gạt lớp đất tơi đắp chăn cho hạt.",
+        "Ít hôm sau, luống cải xanh mơn mởn và hoa cúc vàng bung nở đón bướm ong, gọi mùa xuân về khắp bản Tày."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-04",
+      "globalNumber": 9,
+      "bookId": "quyen-2",
+      "chapterNumber": 4,
+      "section": "Quyển II: Hơi Ấm Núi Rừng Phía Bắc",
+      "title": "Nụ Hoa Ban Trắng Bên Dòng Suối Thái",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-en-bac-va-hoa-ban-trang.png",
+      "summaryPoints": [
+        "Suốt mùa đông lạnh, cây ban già bên suối bản Thái ôm ấp những nụ hoa tròn ngủ say trên cành.",
+        "Một sáng nắng ấm, dòng suối hát róc rách hòa cùng tiếng sáo trúc réo rắt vang qua thung lũng.",
+        "Nghe tiếng suối và tiếng sáo, từng nụ hoa ban cựa mình xòe năm cánh trắng muốt nhụy tím hồng.",
+        "Cả cây ban nở trắng như đám mây hiền, thả vài cánh hoa xoay tròn trôi êm trên mặt suối."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-05",
+      "globalNumber": 10,
+      "bookId": "quyen-2",
+      "chapterNumber": 5,
+      "section": "Quyển II: Hơi Ấm Núi Rừng Phía Bắc",
+      "title": "Chiếc Gùi Mây Nhỏ Trên Đỉnh Đồi",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-chiec-gui-may-tren-doi.png",
+      "summaryPoints": [
+        "Sáng trời trong, bé đeo chiếc gùi mây nhỏ dây vải chàm cùng bố mẹ và Cún Đuôi Xù đi rừng lên đồi.",
+        "Tới vạt nắng ấm, bé hái từng chùm quả mâm xôi chín đỏ bỏ vào gùi chia phần cho bố, mẹ, bé và Cún.",
+        "Chiếc gùi mây đầy ắp quả chín và hoa dại tím biếc; cả nhà bước xuống đồi trong gió mát.",
+        "Về tới hiên nhà sàn, cả nhà rửa quả bằng nước suối mát rồi cùng ăn ngọt lịm giữa tiếng chim hót."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-01",
+      "globalNumber": 11,
+      "bookId": "quyen-3",
+      "chapterNumber": 1,
+      "section": "Quyển III: Nắng Gió Miền Trung Và Đại Ngàn Tây Nguyên",
+      "title": "Mẹ Xứ Sở Dạy Gieo Hạt Lúa Bờ Sông",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-me-xu-so-va-voi-tuoi-hoa.png",
+      "summaryPoints": [
+        "Bên dòng sông xanh và những ngọn tháp gạch đỏ, Mẹ Xứ Sở mang thúng thóc vàng bước xuống bờ phù sa.",
+        "Mẹ vừa đi vừa vãi hạt lúa xuống đất nâu, rồi lấy tay vỗ nhẹ lên mặt đất như ru em bé ngủ trưa.",
+        "Nước sông thấm đất, nắng sớm sưởi ấm, gió biển thổi mát giúp cánh đồng lúa xanh mướt rồi chín vàng óng.",
+        "Bà con vui mừng gặt lúa và quây quần bên nồi cơm trắng thơm dịu hương nắng gió miền Trung."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-02",
+      "globalNumber": 12,
+      "bookId": "quyen-3",
+      "chapterNumber": 2,
+      "section": "Quyển III: Nắng Gió Miền Trung Và Đại Ngàn Tây Nguyên",
+      "title": "Chú Voi Con Và Chiếc Vòi Tưới Hoa Rừng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-me-xu-so-va-voi-tuoi-hoa.png",
+      "summaryPoints": [
+        "Trưa nắng trên cao nguyên đất đỏ, các khóm hoa dại bên bìa rừng hơi khát nên rũ cánh xuống.",
+        "Voi Con chạy xuống suối hút đầy vòi nước mát rồi phun tia nước mịn như sương tưới tươi tỉnh cả bãi hoa.",
+        "Trên đường về, Voi Con vươn vòi dài hái chuối chín vàng trên cành cao chia cho bạn Sóc Nâu và Khỉ Con.",
+        "Chiều xuống, Voi Con thong thả trở về dụi đầu vào mẹ voi và uống nước suối trong vắt."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-03",
+      "globalNumber": 13,
+      "bookId": "quyen-3",
+      "chapterNumber": 3,
+      "section": "Quyển III: Nắng Gió Miền Trung Và Đại Ngàn Tây Nguyên",
+      "title": "Mái Nhà Rông Ấm Dưới Cơn Mưa Đại Ngàn",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-nha-rong-va-lang-gom.png",
+      "summaryPoints": [
+        "Chiều đại ngàn đổ cơn mưa rừng lộp độp xuống mái tranh cao vút của ngôi nhà rông buôn làng.",
+        "Gà Rừng, Nhím Tròn, Mang Nhỏ và Chim Kơ-tia lần lượt chạy tới gõ cửa cầu thang gỗ xin vào trú mưa.",
+        "Bếp lửa hồng ấm áp luôn mời các bạn vào hong lông, sưởi ấm và kể chuyện rừng xanh cùng nhau.",
+        "Mưa tạnh, cầu vồng bảy sắc hiện ra sau đỉnh núi, các bạn vui vẻ chào nhau trở về tổ ấm."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-04",
+      "globalNumber": 14,
+      "bookId": "quyen-3",
+      "chapterNumber": 4,
+      "section": "Quyển III: Nắng Gió Miền Trung Và Đại Ngàn Tây Nguyên",
+      "title": "Vòng Xoay Đất Sét Ở Làng Gốm Bên Sông",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-nha-rong-va-lang-gom.png",
+      "summaryPoints": [
+        "Dưới mái hiên bên sông miền Trung, ông đẩy bàn xoay gỗ quay đều và đặt nắm đất sét ướt mát vào giữa.",
+        "Đôi tay ông và đôi tay nhỏ của bé cùng ôm đất sét, nhấn nhẹ và vuốt dần lên thành chiếc bát tròn xinh.",
+        "Bé lấy que tre vạch vòng sóng nước quanh thân bát rồi mang phơi nắng vàng rực rỡ.",
+        "Sau khi nung ấm trong lò gạch, bé dùng chiếc bát mới múc đầy nước giếng trong mời cả nhà."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-05",
+      "globalNumber": 15,
+      "bookId": "quyen-3",
+      "chapterNumber": 5,
+      "section": "Quyển III: Nắng Gió Miền Trung Và Đại Ngàn Tây Nguyên",
+      "title": "Tiếng Cồng Chiêng Ru Trăng Lên",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/canh-09-cong-chieng-ru-trang.png",
+      "summaryPoints": [
+        "Hoàng hôn tím dịu buông xuống Tây Nguyên, trăng tròn nhô lên rải ánh bạc khắp buôn làng.",
+        "Già làng nâng dùi vải gõ ba tiếng chiêng trầm ấm boong... boong... boong... lan qua ngọn cây pơ-lang.",
+        "Nghe tiếng chiêng ru êm, Voi Con tựa vào mẹ khép mắt, Nhím Tròn cuộn trong chăn lá, Chim Kơ-tia giấu mỏ dưới cánh.",
+        "Tiếng chiêng nhỏ dần như hơi thở núi rừng, đưa cả buôn làng và bé vào giấc ngủ bình yên."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-01",
+      "globalNumber": 16,
+      "bookId": "quyen-4",
+      "chapterNumber": 1,
+      "section": "Quyển IV: Sông Nước Cửu Long Và Bờ Đầm Sen",
+      "title": "Chiếc Xuồng Nhỏ Qua Mùa Bông Điên Điển",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/canh-10-xuong-dien-dien-va-cau-tre.png",
+      "summaryPoints": [
+        "Mùa nước nổi về trên miền sông nước Cửu Long, hai bên bờ kênh nở rực bông điên điển vàng tươi.",
+        "Bà chèo chiếc xuồng gỗ nhỏ chở bé đi chơi theo nhịp mái chèo kẽo cà kẽo kẹt.",
+        "Dọc đường, hai bà cháu chào bác Vịt Trắng dẫn đàn vịt con, cô Cò Trắng và chú Cá Rô Con quẫy nước tõm... tõm.",
+        "Bà hái đầy giỏ bông điên điển vàng rồi quay mũi xuồng trở về ngôi nhà mái lá ấm áp."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-02",
+      "globalNumber": 17,
+      "bookId": "quyen-4",
+      "chapterNumber": 2,
+      "section": "Quyển IV: Sông Nước Cửu Long Và Bờ Đầm Sen",
+      "title": "Cây Cầu Tre Nhỏ Và Đôi Bạn Qua Vườn Bí",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/canh-10-xuong-dien-dien-va-cau-tre.png",
+      "summaryPoints": [
+        "Sau vườn có cây cầu tre nhỏ bắc qua rạch nước sang giàn bí đỏ trổ hoa vàng tươi.",
+        "Dế Mèn muốn sang vườn bí tìm giọt sương ngọt nhưng còn hơi chần chừ trước mặt nước lấp lánh.",
+        "Bạn Bìm Bịp bước tới nắm tay Dế Mèn cùng đi qua từng nhịp cầu tre cót két... cót két...",
+        "Bước đủ ba nhịp vững vàng, hai bạn uống sương mát dưới tán bí xanh rồi dắt tay nhau trở về bình yên."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-03",
+      "globalNumber": 18,
+      "bookId": "quyen-4",
+      "chapterNumber": 3,
+      "section": "Quyển IV: Sông Nước Cửu Long Và Bờ Đầm Sen",
+      "title": "Bạn Thỏ Trắng Và Bác Rùa Bên Đầm Sen",
+      "isEpilogue": false,
+      "illustrationId": "tranh-11",
+      "image": "assets/images/canh-11-tho-rua-va-sen-hong.png",
+      "summaryPoints": [
+        "Nắng trưa trên đầm sen vùng Khmer Nam Bộ, Thỏ Trắng và bác Rùa rủ nhau sang bờ bên kia ngắm hoa nở.",
+        "Thỏ Trắng chạy tót ra mép nước ngắt hai chiếc lá sen xanh to tròn làm ô che nắng cho hai bác cháu.",
+        "Dưới bóng mát ô lá sen, Thỏ Trắng đi chậm lại sóng bước cùng bác Rùa dọc bờ đầm nước trong.",
+        "Đến dưới tán xoài râm mát, hai bạn cùng nghỉ ngơi và chia nhau củ khoai lang nướng thơm lừng."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-04",
+      "globalNumber": 19,
+      "bookId": "quyen-4",
+      "chapterNumber": 4,
+      "section": "Quyển IV: Sông Nước Cửu Long Và Bờ Đầm Sen",
+      "title": "Hạt Sen Hồng Nở Trong Ao Làng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-11",
+      "image": "assets/images/canh-11-tho-rua-va-sen-hong.png",
+      "summaryPoints": [
+        "Hạt sen nhỏ nằm ngủ suốt mùa đông dưới lớp bùn nâu mềm mịn của ao làng yên tĩnh.",
+        "Nắng hạ xuyên qua làn nước đánh thức hạt sen vươn rễ trắng và đẩy chiếc lá xanh tròn lên mặt nước.",
+        "Một chiếc nụ hồng phớt lặng lẽ trồi lên giữa những tán lá lấp lánh giọt nước tròn xoe.",
+        "Từng cánh sen hồng bung nở tỏa hương dịu, đón chú Chuồn Chuồn Kim đậu nhẹ và cá con bơi quanh."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-05",
+      "globalNumber": 20,
+      "bookId": "quyen-4",
+      "chapterNumber": 5,
+      "section": "Quyển IV: Sông Nước Cửu Long Và Bờ Đầm Sen",
+      "title": "Ánh Đèn Dầu Trên Bến Nước Đêm Yên",
+      "isEpilogue": false,
+      "illustrationId": "tranh-12",
+      "image": "assets/images/canh-12-anh-den-ben-nuoc.png",
+      "summaryPoints": [
+        "Hoàng hôn tím phủ xuống sông Cửu Long, sao đêm bắt đầu nhấp nháy trên bầu trời cao.",
+        "Ngoại mang ngọn đèn dầu thủy tinh thắp trên cầu gỗ bến nước, tỏa ánh sáng vàng ấm áp.",
+        "Lục bình khép cánh sát bờ, Cá Rô Con rúc vào rễ dừa nước, đàn cò xếp cánh ngủ trên ngọn dừa cao.",
+        "Trong nhà, chiếc võng đung đưa kẽo kẹt, tiếng sóng vỗ bờ ì oạp thật khẽ đưa bé vào giấc ngủ sâu."
+      ]
+    }
+  ]
+}

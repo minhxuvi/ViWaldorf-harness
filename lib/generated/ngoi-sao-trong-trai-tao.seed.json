@@ -1,0 +1,516 @@
+{
+  "slug": "ngoi-sao-trong-trai-tao",
+  "title": "Ngôi Sao Trong Trái Táo — Truyện Truyền Thống Waldorf Cho Bé Tuổi Lên Ba",
+  "targetAge": "3–4 tuổi",
+  "styleReference": "Truyện truyền thống mầm non Waldorf (WECAN · Joan Almon)",
+  "level3File": "level-3-summary-outline/chapter-summaries.md",
+  "level4Gallery": "level-4-visual-prompts/illustration-gallery.md",
+  "level4PromptSpec": "level-4-visual-prompts/prompts-09-scenes.md",
+  "ancientBooks": [],
+  "bookSouls": {
+    "quyen-1": {
+      "culturalSpirit": "Quyển I quy tụ sáu câu chuyện chuỗi xích (cumulative tales) kinh điển nhất của giáo dục mầm non Waldorf. Ở tuổi lên ba, trẻ nhận thức thế giới qua trật tự lặp lại: từng nhân vật nối tiếp nhau xuất hiện, cùng một câu hỏi, cùng một hành động, tạo nên cảm giác chắc chắn và niềm vui dự đoán mà không hề gây căng thẳng. Những chi tiết đáng sợ trong các bản dân gian cũ (như cáo ăn bánh hay sói phá nhà) đều được chuyển hóa theo chuẩn Waldorf cho bé 3 tuổi thành niềm vui sum họp, hợp tác và trở về mái ấm.",
+      "storytellingRhythm": "Giọng kể đều, ấm, nhấn rõ nhịp tích lũy ở mỗi lần nhân vật mới bước vào (\"Ông gọi bà, bà gọi cháu, cháu gọi cún...\"). Nhường một khoảng lặng 1–2 giây trước mỗi điệp khúc lặp lại để bé tự bật ra câu thoại quen thuộc cùng người kể. Thời lượng mỗi chương từ 2–4 phút; kể lặp lại 5–7 tối liên tiếp sẽ giúp bé phát triển vốn từ và trí nhớ hình ảnh rất tự nhiên.",
+      "ageMetaphor": "Người nhỏ bé nhất (chú Chuột Nhắt kéo củ cải, chú Dế Nhỏ chui vào găng tay) cũng có vai trò quan trọng không thể thiếu trong đại gia đình. Lao động chăm chỉ hàng ngày (như Cô Gà Mái Đỏ gieo lúa, xay bột, nướng bánh) và sự sẻ chia (nồi cháo ngọt thơm, ngôi nhà nhỏ giữa đồng cỏ) nuôi dưỡng ý chí lành mạnh cho đôi tay nhỏ.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Củ Cải Khổng Lồ",
+          "pronunciation": "Hò dô ta... Ực!",
+          "meaning": "Nhịp kéo củ cải cùng đại gia đình và chuột nhắt (Chương 1)"
+        },
+        {
+          "term": "Chiếc Găng Tay Len",
+          "pronunciation": "Rét quá... cho vào với!",
+          "meaning": "Chiếc găng tay ấm giữa tuyết cho các bạn thú nhỏ (Chương 2)"
+        },
+        {
+          "term": "Nồi Cháo Ngọt",
+          "pronunciation": "Nồi nhỏ ơi, nấu đi!",
+          "meaning": "Câu thần chú ấm áp của cô bé tốt bụng (Chương 3)"
+        },
+        {
+          "term": "Cô Gà Mái Đỏ",
+          "pronunciation": "Cục tác... cục tác...",
+          "meaning": "Nhịp lao động từ hạt lúa mì thành ổ bánh mì thơm (Chương 4)"
+        },
+        {
+          "term": "Chiếc Bánh Tròn",
+          "pronunciation": "Lăn tròn, lăn tròn...",
+          "meaning": "Chiếc bánh ấm lăn đi thăm bạn rồi lăn về mâm cơm (Chương 5)"
+        }
+      ]
+    },
+    "quyen-2": {
+      "culturalSpirit": "Quyển II mang tinh thần Nature Stories của tổ chức WECAN và các nhà giáo dục mầm non Waldorf như Joan Almon và Sibylle von Olfers: đưa trẻ bước vào vòng quay dịu dàng của bốn mùa qua ánh mắt trong veo. Từ điều kỳ diệu bé nhỏ ẩn giấu trong một trái táo đỏ cắt ngang, đến giấc ngủ mùa đông của hạt giống, bầy con của Mẹ Đất may áo hoa mùa xuân, chú sâu đan kén hóa bướm, chuột đồng gom hạt mùa thu và cuộc trò chuyện giữa bông tuyết với chiếc lá vàng.",
+      "storytellingRhythm": "Giọng kể nhẹ như hơi thở tự nhiên, giàu tính cảm giác: ấm áp của đất nâu, mát dịu của mưa xuân, mềm mịn của tơ kén và êm ái của bông tuyết đầu đông. Không giảng giải kiến thức sinh học khô khan; hãy để hình ảnh tự nói lên quy luật trưởng thành và nghỉ ngơi của đất trời. Khi kể Chương 1 (Ngôi Sao Trong Trái Táo Đỏ), chuẩn bị sẵn một trái táo thật để cắt ngang làm món quà bất ngờ cho bé sau giờ kể.",
+      "ageMetaphor": "Những phép màu đẹp nhất luôn nằm ngay trong những vật quen thuộc quanh ta: ngôi sao trong trái táo, đôi cánh trong chiếc kén, mầm xanh trong hạt giống ngủ yên. Mùa thu và mùa đông không hề buồn bã mà là thời gian ấm áp để muôn loài thu vén, đắp chăn lá và nghỉ ngơi chuẩn bị cho mùa xuân mới.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Ngôi Sao Trái Táo",
+          "pronunciation": "Tách... Ô kìa!",
+          "meaning": "Năm hạt táo xếp thành hình ngôi sao khi cắt ngang quả (Chương 1)"
+        },
+        {
+          "term": "Mẹ Đất",
+          "pronunciation": "Thức dậy nào các con!",
+          "meaning": "Hình tượng dịu hiền đánh thức bầy con rễ cây mùa xuân (Chương 3)"
+        },
+        {
+          "term": "Chiếc Kén Lụa",
+          "pronunciation": "Quấn một vòng tơ êm...",
+          "meaning": "Chú sâu nhỏ đan chiếc giường lụa trước khi hóa bướm (Chương 4)"
+        },
+        {
+          "term": "Chuột Đồng Nhỏ",
+          "pronunciation": "Sột soạt... lách tách...",
+          "meaning": "Chú chuột chăm chỉ gom hạt lúa mạch và hạt dẻ mùa thu (Chương 5)"
+        },
+        {
+          "term": "Bông Tuyết – Chiếc Lá",
+          "pronunciation": "Xoay tròn thật êm...",
+          "meaning": "Hai người bạn nhỏ cùng giữ ấm cho hạt giống dưới đất (Chương 6)"
+        }
+      ]
+    },
+    "quyen-3": {
+      "culturalSpirit": "Quyển III chọn lọc bốn câu chuyện gắn liền với trật tự sinh hoạt ấm áp trong nhà và khoảnh khắc đi vào giấc ngủ sâu của trẻ lên ba. Những chi tiết kịch tính quá mức của truyện cổ phương Tây (như gã khổng lồ hung dữ dưới cầu hay ba chú gấu làm cô bé hoảng sợ) đã được điều chỉnh hoàn toàn theo nguyên tắc sư phạm Waldorf cho độ tuổi 3–4: gã khổng lồ chỉ đang buồn ngủ thèm bánh ngọt, cô bé Tóc Vàng chào tạm biệt ba chú gấu rồi chạy về bên mẹ, chú thỏ nhỏ đi thăm vườn rồi luôn quay về hang ấm, và ngọn đèn lồng nhỏ sưởi ấm đêm đông (Martinmas / Lantern Walk).",
+      "storytellingRhythm": "Nhịp 3 bậc rõ ràng (lớn – vừa – nhỏ ở Ba Chú Gấu và Ba Chú Dê), giúp bé cảm nhận trật tự kích thước và giọng nói trầm – vừa – cao thật tự nhiên. Giữ giọng trầm ổn, an toàn trong mọi đoạn có bước chân hoặc bóng tối, rồi kết thúc mỗi chương bằng không khí ấm áp trong vòng tay người thân hoặc ánh đèn dịu nhẹ.",
+      "ageMetaphor": "Trẻ học được sự an tâm sâu sắc của hành trình đi ra rồi trở về nhà: thế giới bên ngoài rất thú vị, nhưng tổ ấm và tiếng mẹ gọi luôn ở đó chờ con. Ánh sáng nhỏ từ ngọn đèn lồng giấy nhắc trẻ rằng lòng tử tế biết sẻ chia có thể sưởi ấm cả khu rừng đêm đông.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Cô Bé Tóc Vàng",
+          "pronunciation": "Lớn – Vừa – Nhỏ",
+          "meaning": "Nhịp 3 cỡ bát cháo, ghế gỗ và giường ngủ nhà gấu (Chương 1)"
+        },
+        {
+          "term": "Ba Chú Dê",
+          "pronunciation": "Cộp... cộp... cộp...",
+          "meaning": "Tiếng bước chân qua cầu đá từ nhỏ tới lớn (Chương 2)"
+        },
+        {
+          "term": "Chú Thỏ Nhỏ",
+          "pronunciation": "Nhảy tót... nhảy tót...",
+          "meaning": "Chú thỏ đi thăm vườn sáng sớm rồi chạy về hang (Chương 3)"
+        },
+        {
+          "term": "Đèn Lồng Đêm Đông",
+          "pronunciation": "Sáng ấm lên nào!",
+          "meaning": "Truyền thống rước đèn giấy Martinmas trong lớp mẫu giáo Waldorf (Chương 4)"
+        }
+      ]
+    }
+  },
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "quyen-1-truyen-chuoi-xich-lap-nhip",
+      "title": "Quyển I: Truyện Chuỗi Xích Lặp Nhịp Kinh Điển",
+      "subtitle": "Sáu Truyện Lặp Nhịp Kinh Điển Trong Nhà Trẻ Waldorf (3–4 Tuổi)",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_warm_pastel",
+      "totalChapters": 6,
+      "level0File": "level-0-context/book-1-truyen-chuoi-xich-lap-nhip.md",
+      "level1File": "level-1-full-text/book-1-truyen-chuoi-xich-lap-nhip.md",
+      "level2File": "level-2-detailed-outline/book-1-truyen-chuoi-xich-lap-nhip.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "quyen-2-truyen-thien-nhien-bon-mua",
+      "title": "Quyển II: Truyện Thiên Nhiên Bốn Mùa Waldorf",
+      "subtitle": "Xuân Hạ Thu Đông Qua Ánh Mắt Trong Veo (WECAN · 3–4 Tuổi)",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_warm_pastel",
+      "totalChapters": 6,
+      "level0File": "level-0-context/book-2-truyen-thien-nhien-bon-mua.md",
+      "level1File": "level-1-full-text/book-2-truyen-thien-nhien-bon-mua.md",
+      "level2File": "level-2-detailed-outline/book-2-truyen-thien-nhien-bon-mua.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "quyen-3-nhip-song-gia-dinh-va-ru-ngu",
+      "title": "Quyển III: Nhịp Sống Gia Đình Và Ru Ngủ Đêm Đông",
+      "subtitle": "Đi Ra Khám Phá Rồi Trở Về Tổ Ấm Bình An (3–4 Tuổi)",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_warm_pastel",
+      "totalChapters": 4,
+      "level0File": "level-0-context/book-3-nhip-song-gia-dinh-va-ru-ngu.md",
+      "level1File": "level-1-full-text/book-3-nhip-song-gia-dinh-va-ru-ngu.md",
+      "level2File": "level-2-detailed-outline/book-3-nhip-song-gia-dinh-va-ru-ngu.md"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "tranh-01",
+      "number": 1,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 1–2",
+      "title": "Củ Cải Khổng Lồ Và Chiếc Găng Tay Ấm Trong Rừng Tuyết",
+      "image": "assets/images/canh-01-cu-cai-va-gang-tay-am.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-02",
+      "number": 2,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 3–4",
+      "title": "Nồi Cháo Ngọt Thần Kỳ Và Cô Gà Mái Đỏ Chăm Chỉ",
+      "image": "assets/images/canh-02-noi-chao-ngot-va-ga-mai-do.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-03",
+      "number": 3,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 5–6",
+      "title": "Chiếc Bánh Tròn Lăn Về Bếp Và Ngôi Nhà Mới Giữa Đồng Cỏ",
+      "image": "assets/images/canh-03-banh-tron-va-ngoi-nha-nho.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-04",
+      "number": 4,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 1–2",
+      "title": "Ngôi Sao Trong Trái Táo Đỏ Và Hạt Giống Nhỏ Nảy Mầm",
+      "image": "assets/images/canh-04-ngoi-sao-trai-tao-va-hat-giong.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-05",
+      "number": 5,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 3–4",
+      "title": "Bầy Con Của Mẹ Đất Và Chiếc Kén Lụa Hóa Bướm Vàng",
+      "image": "assets/images/canh-05-me-dat-va-ken-buom-vang.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-06",
+      "number": 6,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 5–6",
+      "title": "Chuột Đồng Gom Hạt Mùa Thu Và Bông Tuyết – Chiếc Lá Cuối Thu",
+      "image": "assets/images/canh-06-chuot-dong-va-bong-tuyet-la-vang.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-07",
+      "number": 7,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 1–2",
+      "title": "Ngôi Nhà Ba Chú Gấu Và Ba Chú Dê Qua Cây Cầu Đá",
+      "image": "assets/images/canh-07-ba-chu-gau-va-ba-chu-de.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-08",
+      "number": 8,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 3",
+      "title": "Chú Thỏ Nhỏ Chơi Vườn Hoa Và Nhảy Về Hang Ấm Bên Mẹ",
+      "image": "assets/images/canh-08-tho-nho-ve-hang-am.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-09",
+      "number": 9,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 4",
+      "title": "Ngọn Đèn Lồng Giấy Sáp Ong Soi Sáng Đêm Đông Yên Bình",
+      "image": "assets/images/canh-09-den-long-dem-dong.png",
+      "imageGenerated": false
+    }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "globalNumber": 1,
+      "bookId": "quyen-1",
+      "chapterNumber": 1,
+      "section": "Quyển I: Truyện Chuỗi Xích Lặp Nhịp Kinh Điển",
+      "title": "Củ Cải Khổng Lồ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-cu-cai-va-gang-tay-am.png",
+      "summaryPoints": [
+        "Ông lão gieo hạt cải nhỏ, chăm tưới mỗi sáng cho tới mùa thu mọc thành một củ cải khổng lồ.",
+        "Ông kéo mãi không lên, lần lượt gọi bà lão, cô cháu gái, Cún Vàng và Mèo Tam Thể cùng bám nhau kéo (Hò dô ta!).",
+        "Cuối cùng chú Chuột Nhắt nhỏ xíu chạy tới bám đuôi Mèo, cả sáu cùng kéo bật củ cải lên (\"Ực!\").",
+        "Cả nhà vui vẻ khiêng củ cải vào bếp nấu nồi súp nóng thơm chia cho tất cả mọi người."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "globalNumber": 2,
+      "bookId": "quyen-1",
+      "chapterNumber": 2,
+      "section": "Quyển I: Truyện Chuỗi Xích Lặp Nhịp Kinh Điển",
+      "title": "Chiếc Găng Tay Ấm Trong Rừng Tuyết",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-cu-cai-va-gang-tay-am.png",
+      "summaryPoints": [
+        "Ông lão đi nhặt củi mùa đông vô tình đánh rơi chiếc găng tay len nâu mềm trên lối mòn tuyết trắng.",
+        "Chuột Nâu, Ếch Xanh, Thỏ Trắng, Cáo Lông Đỏ, bác Gấu Nâu và Dế Nhỏ lần lượt gõ cửa xin vào cùng sưởi ấm.",
+        "Mọi người đều nhích lại nhường chỗ cho nhau thật ấm cúng bên trong chiếc găng tay co giãn.",
+        "Râu Dế Nhỏ khẽ chạm mũi Gấu làm bác hắt hơi nhẹ \"Ắt xì!\", cả nhóm lăn ra tuyết cười vui khi ông lão quay lại nhặt găng tay."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "globalNumber": 3,
+      "bookId": "quyen-1",
+      "chapterNumber": 3,
+      "section": "Quyển I: Truyện Chuỗi Xích Lặp Nhịp Kinh Điển",
+      "title": "Nồi Cháo Ngọt Thần Kỳ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-noi-chao-ngot-va-ga-mai-do.png",
+      "summaryPoints": [
+        "Cô bé ngoan chia quả chín trong rừng cho bà cụ tóc bạc nên được tặng chiếc nồi đất nhỏ thần kỳ.",
+        "Gọi \"Nồi nhỏ ơi, nấu đi!\", nồi nấu đầy cháo ngọt thơm; gọi \"Nồi nhỏ ơi, dừng lại!\", nồi ngừng nấu.",
+        "Một hôm mẹ ở nhà gọi nồi nấu cháo nhưng quên câu dừng lại khiến cháo ngọt tràn ra sân, ra đường làng.",
+        "Cô bé về kịp gọi \"Nồi nhỏ ơi, dừng lại!\", cả xóm cùng ra múc cháo ngọt thơm lừng ăn no nê vui vẻ."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-04",
+      "globalNumber": 4,
+      "bookId": "quyen-1",
+      "chapterNumber": 4,
+      "section": "Quyển I: Truyện Chuỗi Xích Lặp Nhịp Kinh Điển",
+      "title": "Cô Gà Mái Đỏ Chăm Chỉ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-noi-chao-ngot-va-ga-mai-do.png",
+      "summaryPoints": [
+        "Cô Gà Mái Đỏ tìm thấy hạt lúa mì và rủ Vịt Trắng, Mèo Khoang, Lợn Hồng cùng gieo trồng nhưng ba bạn đều từ chối.",
+        "Gà Mái Đỏ tự gieo hạt, gặt lúa, mang tới cối xay bột và nướng thành ổ bánh mì vàng thơm phức.",
+        "Nghe mùi thơm, ba người bạn chạy tới xin ăn cùng.",
+        "Gà Mái Đỏ cho đàn gà con ăn no trước rồi để dành mẩu nhỏ nhắc các bạn ngày mai cùng phụ làm bánh cho vui."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-05",
+      "globalNumber": 5,
+      "bookId": "quyen-1",
+      "chapterNumber": 5,
+      "section": "Quyển I: Truyện Chuỗi Xích Lặp Nhịp Kinh Điển",
+      "title": "Chiếc Bánh Tròn Lăn Đi Chơi",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/canh-03-banh-tron-va-ngoi-nha-nho.png",
+      "summaryPoints": [
+        "Mẹ nướng chiếc bánh tròn vàng ươm đặt bên cửa sổ cho nguội; chiếc bánh nhảy xuống cỏ lăn đi chơi dọc đường mòn.",
+        "Chiếc bánh lăn tròn, lăn tròn qua Thỏ Nâu, bạn Dê Trắng và bạn Vịt Vàng, vui vẻ hát khoe áo vàng.",
+        "Chiều xuống se lạnh, nghe tiếng mẹ gọi dịu dàng, chiếc bánh xoay người lăn thẳng về bếp ấm quen thuộc.",
+        "Mẹ mỉm cười bế bé vào lòng và cắt chiếc bánh thơm chia cho cả nhà bên tách sữa ấm."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-06",
+      "globalNumber": 6,
+      "bookId": "quyen-1",
+      "chapterNumber": 6,
+      "section": "Quyển I: Truyện Chuỗi Xích Lặp Nhịp Kinh Điển",
+      "title": "Ngôi Nhà Nhỏ Giữa Đồng Cỏ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/canh-03-banh-tron-va-ngoi-nha-nho.png",
+      "summaryPoints": [
+        "Giữa đồng cỏ hoa cúc có một ngôi nhà gỗ nhỏ xinh; Chuột Nhắt tới gõ cửa vào quét dọn ở trước.",
+        "Lần lượt Ếch Xanh, Thỏ Xám, Cáo Cam và bác Sói hiền thổi sáo gỗ gõ cửa xin vào ở chung mỗi người một việc.",
+        "Bác Gấu Nâu to lớn bước vào khiến mái nhà nghiêng nhẹ xuống thảm cỏ mềm nhưng chẳng ai bị đau.",
+        "Cả sáu bạn cùng góp sức cưa gỗ, lợp mái dựng nên ngôi nhà mới to rộng ấm áp cho tất cả mọi người."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-01",
+      "globalNumber": 7,
+      "bookId": "quyen-2",
+      "chapterNumber": 1,
+      "section": "Quyển II: Truyện Thiên Nhiên Bốn Mùa Waldorf",
+      "title": "Ngôi Sao Trong Trái Táo Đỏ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-ngoi-sao-trai-tao-va-hat-giong.png",
+      "summaryPoints": [
+        "Mẹ đố cậu bé đi tìm ngôi nhà nhỏ màu đỏ không cửa sổ nhưng bên trong giấu một ngôi sao xinh đẹp.",
+        "Cậu bé ra vườn hỏi chị Gió Thu rồi hỏi bác Chim Sâu trên cây táo già.",
+        "Bác Chim Sâu chỉ chiếc mỏ xinh về phía một trái táo chín đỏ mọng đang đung đưa trên cành thấp.",
+        "Mẹ cắt ngang trái táo (\"tách!\"), để lộ ngôi sao năm cánh xếp từ năm hạt táo nâu giữa lòng táo trắng giòn ngọt."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-02",
+      "globalNumber": 8,
+      "bookId": "quyen-2",
+      "chapterNumber": 2,
+      "section": "Quyển II: Truyện Thiên Nhiên Bốn Mùa Waldorf",
+      "title": "Hạt Giống Nhỏ Ngủ Trong Lòng Đất",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-ngoi-sao-trai-tao-va-hat-giong.png",
+      "summaryPoints": [
+        "Suốt những ngày gió lạnh, hạt giống nhỏ nằm cuộn tròn thật êm dưới tấm chăn đất nâu mềm mịn.",
+        "Sáng mùa xuân, hạt mưa rơi tí tách gõ khẽ gọi hạt giống uống ngụm nước mát.",
+        "Tia nắng vàng ấm sưởi ấm tấm lưng nhỏ, khích lệ hạt giống vươn rễ trắng xuống đất và đẩy đôi lá mầm xanh lên trời.",
+        "Hạt giống đứng thẳng giữa khu vườn sáng rực đón gió xuân và chú bướm vàng bay lượn."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-03",
+      "globalNumber": 9,
+      "bookId": "quyen-2",
+      "chapterNumber": 3,
+      "section": "Quyển II: Truyện Thiên Nhiên Bốn Mùa Waldorf",
+      "title": "Bầy Con Của Mẹ Đất Thức Giấc Mùa Xuân",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-me-dat-va-ken-buom-vang.png",
+      "summaryPoints": [
+        "Mùa xuân về, Mẹ Đất thắp ngọn đèn ấm đi gọi bầy con rễ non đang ngủ dưới gốc cây cổ thụ thức dậy.",
+        "Mẹ Đất lấy chỉ màu cầu vồng cùng các con may áo mới màu vàng, tím, xanh cho từng loài hoa cỏ.",
+        "Cô bọ rùa và chú kiến nhỏ chạy tới phụ đánh bóng những đôi giày nhỏ xíu.",
+        "Mẹ Đất mở cửa hang để các con bước lên đồng cỏ nắng vàng biến thành muôn hoa rực rỡ đón xuân."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-04",
+      "globalNumber": 10,
+      "bookId": "quyen-2",
+      "chapterNumber": 4,
+      "section": "Quyển II: Truyện Thiên Nhiên Bốn Mùa Waldorf",
+      "title": "Chú Sâu Nhỏ Và Chiếc Kén Lụa Êm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-me-dat-va-ken-buom-vang.png",
+      "summaryPoints": [
+        "Trên cành dâu xanh mướt, chú Sâu Nhỏ bò chậm rãi gặm lá non và lớn tròn từng ngày.",
+        "Thu về thấy buồn ngủ, Sâu Nhỏ tìm nhánh cây kín gió rút tơ trắng quấn thành chiếc kén lụa êm để ngủ sâu.",
+        "Sau giấc ngủ dài bình yên, chiếc kén lụa khẽ động đậy và mở ra một khe nhỏ dưới nắng ấm.",
+        "Sâu Nhỏ bước ra với đôi cánh vàng cam lấp lánh, trở thành cô Bướm Vàng bay lượn giữa vườn hoa."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-05",
+      "globalNumber": 11,
+      "bookId": "quyen-2",
+      "chapterNumber": 5,
+      "section": "Quyển II: Truyện Thiên Nhiên Bốn Mùa Waldorf",
+      "title": "Chú Chuột Đồng Gom Hạt Mùa Thu",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-chuot-dong-va-bong-tuyet-la-vang.png",
+      "summaryPoints": [
+        "Cuối thu lá rụng xào xạc, chú Chuột Đồng mặc áo nâu mịn xách giỏ cói nhỏ ra cánh đồng lúa mì vừa gặt.",
+        "Chú nhặt hạt lúa mạch, hạt ngô và hạt dẻ tròn mang về cất gọn trong kho hang ấm dưới gốc sồi già.",
+        "Chuột Đồng chào cô Sóc Nâu đang ôm quả thông rồi tha cỏ khô (sột soạt) về lót chiếc giường êm.",
+        "Khi gió đông thổi qua mặt đồng, Chuột Đồng cuộn tròn trong ổ cỏ khô ăn hạt dẻ bùi rồi ngủ yên ấm bụng."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-06",
+      "globalNumber": 12,
+      "bookId": "quyen-2",
+      "chapterNumber": 6,
+      "section": "Quyển II: Truyện Thiên Nhiên Bốn Mùa Waldorf",
+      "title": "Bông Tuyết Nhỏ Và Chiếc Lá Cuối Thu",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-chuot-dong-va-bong-tuyet-la-vang.png",
+      "summaryPoints": [
+        "Trên cành cây phong cao nhất chỉ còn một chiếc lá vàng cuối cùng khẽ đung đưa trong gió giao mùa.",
+        "Bông Tuyết Nhỏ sáu cánh trắng muốt bay xuống đậu cạnh chiếc lá, trò chuyện bằng giọng trong veo.",
+        "Chiếc Lá Vàng kể mình chuẩn bị bay xuống luống đất làm chiếc chăn ấm đắp cho các hạt hoa ngủ đông.",
+        "Gió nhẹ đưa Lá Vàng đáp xuống đất, rồi Bông Tuyết Nhỏ cùng bạn bè phủ tấm chăn trắng mịn ru cả khu vườn ngủ say."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-01",
+      "globalNumber": 13,
+      "bookId": "quyen-3",
+      "chapterNumber": 1,
+      "section": "Quyển III: Nhịp Sống Gia Đình Và Ru Ngủ Đêm Đông",
+      "title": "Ba Chú Gấu Và Cô Bé Tóc Vàng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-ba-chu-gau-va-ba-chu-de.png",
+      "summaryPoints": [
+        "Mẹ Gấu nấu cháo múc ra ba bát gỗ lớn – vừa – nhỏ rồi cùng Bố Gấu và Bé Gấu đi dạo rừng chờ cháo nguội.",
+        "Cô Bé Tóc Vàng bước vào ngôi nhà gỗ, thử ba bát cháo, ba chiếc ghế và thấy cỡ nhỏ xíu của Bé Gấu vừa vặn nhất.",
+        "Lên gác thử ba chiếc giường, cô bé ngủ thiếp đi trên chiếc giường nhỏ xíu ấm êm.",
+        "Cả nhà Gấu trở về mỉm cười hiền lành; cô bé thức dậy lễ phép xin lỗi, cảm ơn rồi chạy về nhà bên mẹ."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-02",
+      "globalNumber": 14,
+      "bookId": "quyen-3",
+      "chapterNumber": 2,
+      "section": "Quyển III: Nhịp Sống Gia Đình Và Ru Ngủ Đêm Đông",
+      "title": "Ba Chú Dê Qua Cây Cầu Đá",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-ba-chu-gau-va-ba-chu-de.png",
+      "summaryPoints": [
+        "Ba anh em Dê Út, Dê Nhỡ, Dê Anh muốn qua cây cầu đá sang bãi cỏ non thơm hoa bồ công anh bên kia suối.",
+        "Dưới gầm cầu có bác Khổng Lồ hay ngủ nướng; Dê Út và Dê Nhỡ lễ phép hứa tặng hoa và cỏ ngọt nên bác vui vẻ mời qua.",
+        "Dê Anh bước qua cầu mang sẵn chiếc bánh mật ong thơm lừng biếu bác Khổng Lồ ăn điểm tâm rồi ngủ tiếp.",
+        "Ba anh em Dê ăn cỏ no nê dưới nắng ấm rồi chiều về lại bước qua cầu trở về chuồng ấm."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-03",
+      "globalNumber": 15,
+      "bookId": "quyen-3",
+      "chapterNumber": 3,
+      "section": "Quyển III: Nhịp Sống Gia Đình Và Ru Ngủ Đêm Đông",
+      "title": "Chú Thỏ Nhỏ Tìm Đường Về Hang",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-tho-nho-ve-hang-am.png",
+      "summaryPoints": [
+        "Sáng nắng đẹp, chú Thỏ Nhỏ xin phép Thỏ Mẹ ra khu vườn dạo chơi quanh bờ cỏ đầy hoa.",
+        "Thỏ Nhỏ chơi trốn tìm với bạn Bướm Trắng trên khóm hoa cúc, rồi ra bờ suối soi bóng cùng chị Ong Vàng.",
+        "Nắng chiều ngả cam, nghe tiếng Thỏ Mẹ gọi dịu dàng từ gốc cây dẻ, Thỏ Nhỏ chào tạm biệt các bạn.",
+        "Thỏ Nhỏ nhảy nhanh về hang sà vào vòng tay mẹ, đắp chăn len mềm uống sữa ấm và ngủ ngon."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-04",
+      "globalNumber": 16,
+      "bookId": "quyen-3",
+      "chapterNumber": 4,
+      "section": "Quyển III: Nhịp Sống Gia Đình Và Ru Ngủ Đêm Đông",
+      "title": "Ngọn Đèn Lồng Nhỏ Đêm Đông",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/canh-09-den-long-dem-dong.png",
+      "summaryPoints": [
+        "Buổi tối đầu đông nhiều sao, bé cùng bố mẹ và các bạn cầm đèn lồng giấy nến sáp ong đi dạo chậm qua vườn yên.",
+        "Ánh đèn vàng ấm soi sáng giúp chú Nhím Nhỏ tìm lại được ổ lá khô ngủ đông bị gió thổi bay.",
+        "Bác Cú Mèo trên cây sồi già chớp mắt mỉm cười ngắm đoàn đèn lồng sáng như dải sao dưới mặt đất.",
+        "Đoàn trở về ngôi nhà gỗ uống trà hoa cúc nóng; bé đặt đèn lên bệ cửa sổ rồi đắp chăn ngủ bình yên."
+      ]
+    }
+  ]
+}
