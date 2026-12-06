@@ -64,7 +64,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageOrder: 1,
-    enabled: false,
+    enabled: true,
     fallbackMeta: {
       title: {
         vi: "Tinh Linh Rễ Cây — Bí Mật Lòng Đất Và Hang Đá Bạc",
@@ -105,7 +105,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageOrder: 2,
-    enabled: false,
+    enabled: true,
     fallbackMeta: {
       title: {
         vi: "Đời Sống Loài Ong — Bốn Mùa Hương Mật Rừng Hoa",
@@ -225,7 +225,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageOrder: 5,
-    enabled: false,
+    enabled: true,
     fallbackMeta: {
       title: {
         vi: "Thánh Tích Và Hiệp Sĩ — Hành Trình Ánh Sáng Thời Trung Cổ",

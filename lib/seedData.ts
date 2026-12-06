@@ -18,6 +18,9 @@ import {
   getStoryRepoUrls,
   type StoryRegistryEntry,
 } from "./storyRegistry";
+import gnomesSeedJson from "./generated/tinh-linh-re-cay.seed.json";
+import beesSeedJson from "./generated/doi-song-loai-ong.seed.json";
+import saintsSeedJson from "./generated/thanh-tich-va-hiep-si.seed.json";
 
 const earthUrls = getStoryRepoUrls(getStoryRegistryByRepoKey("earth")!);
 const genesisUrls = getStoryRepoUrls(getStoryRegistryByRepoKey("genesis")!);
@@ -637,8 +640,26 @@ export function getSeedData(lang: Language = "vi"): WaldorfData {
   const earthStory = buildEarthSeedStory(lang);
 
   const registryBuilders: Record<string, () => WaldorfStory> = {
+    gnomes: () =>
+      buildStorySeedFromGeneratedJson(
+        getStoryRegistryByRepoKey("gnomes")!,
+        gnomesSeedJson as CompactGeneratedSeedJson,
+        lang
+      ),
+    bees: () =>
+      buildStorySeedFromGeneratedJson(
+        getStoryRegistryByRepoKey("bees")!,
+        beesSeedJson as CompactGeneratedSeedJson,
+        lang
+      ),
     earth: () => earthStory,
     genesis: () => genesisStory,
+    saints: () =>
+      buildStorySeedFromGeneratedJson(
+        getStoryRegistryByRepoKey("saints")!,
+        saintsSeedJson as CompactGeneratedSeedJson,
+        lang
+      ),
   };
 
   const stories = getEnabledStoriesRegistry()

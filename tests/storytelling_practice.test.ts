@@ -175,9 +175,38 @@ test("Minimal UI shell exposes compact practice controls and expandable utility 
   }
 });
 
-test("Default seed opens Đẻ Đất Đẻ Nước and includes Từ Sáng Thế Đến Giáng Sinh", () => {
+test("Default seed includes all 5 Waldorf stories in ascending age order with Đẻ Đất Đẻ Nước preserved", () => {
   const seed = getSeedData();
-  assert.equal(seed.stories.length, 2, "Library must contain the two epic stories");
+  assert.equal(seed.stories.length, 5, "Library must contain all 5 enabled stories");
+  assert.deepEqual(
+    seed.stories.map((s) => s.id),
+    [
+      "story-tinh-linh-re-cay",
+      "story-doi-song-loai-ong",
+      EARTH_STORY_ID,
+      GENESIS_STORY_ID,
+      "story-thanh-tich-va-hiep-si",
+    ],
+    "Stories must be ordered by ascending Waldorf age"
+  );
+
+  const gnomes = seed.stories.find((story) => story.id === "story-tinh-linh-re-cay");
+  assert.ok(gnomes);
+  assert.equal(gnomes.books?.length, 3);
+  assert.equal(gnomes.scenes.length, 56);
+  assert.equal(gnomes.illustrations.filter((il) => il.imageGenerated).length, 0);
+
+  const bees = seed.stories.find((story) => story.id === "story-doi-song-loai-ong");
+  assert.ok(bees);
+  assert.equal(bees.books?.length, 2);
+  assert.equal(bees.scenes.length, 52);
+  assert.equal(bees.illustrations.filter((il) => il.imageGenerated).length, 0);
+
+  const saints = seed.stories.find((story) => story.id === "story-thanh-tich-va-hiep-si");
+  assert.ok(saints);
+  assert.equal(saints.books?.length, 5);
+  assert.equal(saints.scenes.length, 107);
+  assert.equal(saints.illustrations.filter((il) => il.imageGenerated).length, 0);
 
   const earthStory = seed.stories.find((story) => story.id === EARTH_STORY_ID);
   assert.ok(earthStory);

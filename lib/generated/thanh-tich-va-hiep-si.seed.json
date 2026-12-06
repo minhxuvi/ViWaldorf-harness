@@ -1,0 +1,2605 @@
+{
+  "slug": "thanh-tich-va-hiep-si",
+  "title": "Thánh Tích Và Hiệp Sĩ — Hành Trình Ánh Sáng Thời Trung Cổ",
+  "targetAge": "8–13 tuổi",
+  "styleReference": "Sử liệu & huyền tích trung cổ châu Âu theo tinh thần Waldorf",
+  "level3File": "level-3-summary-outline/chapter-summaries.md",
+  "level4Gallery": "level-4-visual-prompts/illustration-gallery.md",
+  "level4PromptSpec": "level-4-visual-prompts/prompts-24-scenes.md",
+  "ancientBooks": [],
+  "bookSouls": {
+    "quyen-1": {
+      "culturalSpirit": "Quyển I đưa người nghe đến với nước Ý cuối thế kỷ XII và đầu thế kỷ XIII — vùng đất Umbria xanh biếc những rặng ô liu bạc, cây bách sẫm và những thị trấn đá vôi xây vắt vẻo trên sườn núi như Assisi, Perugia, Gubbio. Đó là thời đại của các phường hội thương nhân đang vươn lên giàu có, những cuộc giao tranh giữa các thành bang trung cổ, những đoàn thập tự quân lên đường ra biển lớn, và cả những khúc ca hiệp sĩ lãng mạn của các Troubadour từ miền Nam nước Pháp. Giữa thế giới rực rỡ lụa là, gươm giáo và tường thành ấy, câu chuyện về Giovanni di Pietro di Bernardone — người được cả thế giới nhớ đến với tên gọi Thánh Phanxicô thành Assisi — mở ra một con đường hiệp sĩ hoàn toàn khác: con đường của lòng trắc ẩn không điều kiện, sự nghèo khó tự nguyện và tình huynh đệ với mọi loài thọ tạo.",
+      "storytellingRhythm": "Nhịp trẻ trung, rộn rã và phóng khoáng (Chương 1–3): Giọng kể sáng, linh hoạt, mang âm hưởng những buổi chiều náo nhiệt ở phố buôn Assisi với tiếng sáo, tiếng cười của nhóm bạn trẻ mặc áo lụa sặc sỡ, rồi chùng xuống đột ngột trong không khí ẩm lạnh của hầm đá Perugia và lắng sâu khi giấc mơ lâu đài cất lên câu hỏi đánh thức tâm hồn. Nhịp lắng dịu, can đảm và chuyển hóa (Chương 4–9): Chậm rãi và giàu cảm xúc nội tâm khi Phanxicô đối diện nỗi sợ trước người bệnh phong, tiếng gọi vang giữa vòm đá nứt của San Damiano, và sự kịch tính dứt khoát tại phiên tòa trước quảng trường giám mục. Từ Chương 7 trở đi, nhịp kể ấm lên như tiếng búa gõ đá, tiếng hát tiếng Pháp vang trên đường làng và sự thanh thản khi những người bạn đầu tiên cùng nhau bước đi dưới bóng cây ô liu.",
+      "ageMetaphor": "Điểm chạm: Trẻ ở độ tuổi 8–13 rất nhạy cảm với câu hỏi \"Điều gì làm nên một con người thật sự lớn lao và dũng cảm?\". Hình ảnh Phanxicô từ bỏ bộ giáp lộng lẫy để đi chân trần không phải là sự yếu đuối, mà là lòng can đảm lớn nhất: dám thắng nỗi sợ của chính mình trước người bị bỏ rơi, dám đứng vững trước cơn giận của người cha quyền thế, dám đi tay không vào nơi người ta sợ hãi nhất — hang sói ở Gubbio hay chiến tuyến ở Ai Cập.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Giovanni / Phanxicô",
+          "pronunciation": "Giô-van-ni / Phan-xi-cô",
+          "meaning": "Tên rửa tội và tên gọi thân mật (\"Cậu bé người Pháp\") của Thánh Phanxicô (Chương 1–18)"
+        },
+        {
+          "term": "Pietro Bernardone",
+          "pronunciation": "Pi-ê-trô Béc-na-đô-nê",
+          "meaning": "Cha của Phanxicô, thương nhân buôn vải lụa giàu có tại Assisi (Chương 1, 5–6)"
+        },
+        {
+          "term": "Donna Pica",
+          "pronunciation": "Đon-na Pi-ca",
+          "meaning": "Mẹ của Phanxicô, người phụ nữ dịu dàng quê miền Nam nước Pháp (Chương 1, 5–6)"
+        },
+        {
+          "term": "Assisi / Umbria",
+          "pronunciation": "Át-xi-di / Um-bri-a",
+          "meaning": "Thị trấn trên đồi và vùng thung lũng miền Trung nước Ý (Chương 1–18)"
+        },
+        {
+          "term": "Perugia / Spoleto",
+          "pronunciation": "Pê-ru-gia / Spô-lê-tô",
+          "meaning": "Thành bang láng giềng đối địch với Assisi và vùng đất nơi chàng nằm mơ thấy lâu đài (Chương 2–3)"
+        },
+        {
+          "term": "San Damiano / Foligno",
+          "pronunciation": "Xan Đa-mi-a-nô / Phô-li-nhô",
+          "meaning": "Ngôi nhà thờ cổ đổ nát ngoài thành Assisi và khu chợ nơi bán tấm vải đỏ (Chương 5–7, 17)"
+        },
+        {
+          "term": "Guido",
+          "pronunciation": "Guy-đô",
+          "meaning": "Giám mục thành Assisi, người lấy áo choàng che cho Phanxicô tại quảng trường (Chương 6, 17)"
+        },
+        {
+          "term": "Portiuncula",
+          "pronunciation": "Poóc-ti-un-cu-la",
+          "meaning": "Đền nhỏ Đức Mẹ Các Thiên Thần giữa rừng sồi dưới chân đồi Assisi (Chương 7–9, 18)"
+        },
+        {
+          "term": "Bernard / Peter Catani / Giles",
+          "pronunciation": "Béc-na / Pi-tơ Ca-ta-ni / Giai-lơ",
+          "meaning": "Những người anh em đầu tiên gia nhập đời sống mới cùng Phanxicô (Chương 9, 11)"
+        },
+        {
+          "term": "Masseo / Leo / Illuminato",
+          "pronunciation": "Mát-xê-ô / Lê-ô / I-lu-mi-na-tô",
+          "meaning": "Các huynh đệ thân tín đồng hành bên suối mát, trên núi La Verna và tới Ai Cập (Chương 10, 14, 16)"
+        },
+        {
+          "term": "Innocent III / Lateran",
+          "pronunciation": "In-nô-xen Đệ Tam / La-tê-ran",
+          "meaning": "Đức Giáo hoàng tại Rome và cung điện nơi Ngài mơ thấy ngôi đền nghiêng (Chương 11)"
+        }
+      ]
+    },
+    "quyen-2": {
+      "culturalSpirit": "Quyển II đưa người nghe bước vào châu Âu thế kỷ thứ VI và đầu thế kỷ thứ VII — thời kỳ mà những ngọn đèn văn minh cổ đại đang chập chờn giữa rừng rậm hoang vu và các vương quốc mới lập sau khi đế quốc La Mã tan rã. Từ hòn đảo xanh Ireland nơi biên thùy Đại Tây Dương, một người học trò thông thái tên Columban (tiếng Latin: Columbanus, nghĩa là \"Bồ Câu Trắng\") cùng mười hai bạn đồng hành đã lên những chiếc thuyền khung gỗ bọc da bò (curragh) vượt biển lạnh sang lục địa châu Âu. Trong truyền thống tu viện Ái Nhĩ Lan cổ xưa, cuộc ra đi ấy mang tên peregrinatio pro Christo — cuộc hành hương không hẹn ngày trở về, bỏ lại quê hương, gia đình và sự êm ấm để mang ánh sáng tri thức, lao động cần mẫn và lòng ngay thẳng vào tận những cánh rừng sâu nhất của xứ Gaul, dọc sông Rhine, quanh Hồ Constance và vượt qua rặng núi tuyết Alps tới đất Ý.",
+      "storytellingRhythm": "Giọng kể khởi hành vững chãi và sâu lắng (Chương 1–5): Chậm rãi, ấm áp khi miêu tả đồng cỏ xanh xứ Leinster, ngọn đèn mỡ cừu trên đảo hồ Lough Erne và tiếng sóng Bắc Hải vỗ vào vách đá Bangor. Ở khoảnh khắc Columban bước qua ngưỡng cửa nơi người mẹ nằm chắn ngang (Chương 2), giọng kể cần điềm tĩnh, không bi lụy mà dứt khoát, cho trẻ cảm nhận cái giá của một lý tưởng lớn. Nhịp lao động và rừng thiêng (Chương 6–12): Sống động tiếng rìu đốn cây, tiếng cuốc vỡ đất đá hoang vu, xen lẫn những khoảng lặng kỳ diệu bên hang gấu, bầy sói hay con nai rừng nép mình bên hiên tu viện. Giữ nhịp đối thoại bình thản, mộc mạc mà uy nghi giữa Columban và thiên nhiên.",
+      "ageMetaphor": "Điểm chạm: Lòng can đảm nói sự thật dù phải trả giá bằng cảnh lưu đày; sự kết hợp hài hòa giữa đôi tay lao động (chặt gỗ, cày ruộng, đóng thuyền, đan lưới) và tâm trí hiếu học (chép sách, làm thơ, giữ gìn tri thức); và tình thầy trò sâu nặng vượt qua cả hiểu lầm lẫn khoảng cách địa lý (cây gậy hành hương gửi lại cho Gall ở cuối đời). Ẩn dụ cốt lõi: *Con thuyền da bò (curragh) giữa biển lớn:* Chiếc thuyền nhỏ bọc da tưởng chừng mong manh trước sóng dữ Đại Tây Dương, nhưng khi biết giữ tay chèo vững vàng và không sợ bão tố, nó đưa con người vượt qua biên giới của nỗi sợ để sang một bờ bến mới.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Columban (Columbanus)",
+          "pronunciation": "Cô-lum-ban (Cô-lum-ba-nút)",
+          "meaning": "Nhân vật chính, vị tu sĩ hành hương người Ireland"
+        },
+        {
+          "term": "Leinster / Lough Erne",
+          "pronunciation": "Len-xtơ / Lóc Ơn",
+          "meaning": "Quê hương và hồ đảo tu viện đầu tiên ở Ireland (Chương 1–3)"
+        },
+        {
+          "term": "Sinell / Comgall",
+          "pronunciation": "Xi-nen / Com-gan",
+          "meaning": "Lão tu sĩ thầy dạy đầu tiên và Viện phụ tu viện Bangor (Chương 3–4)"
+        },
+        {
+          "term": "Bangor",
+          "pronunciation": "Ban-go",
+          "meaning": "Đại tu viện bên bờ biển bắc Ireland (Chương 4–5)"
+        },
+        {
+          "term": "Gall (Gallus)",
+          "pronunciation": "Gan (Gan-lút)",
+          "meaning": "Người học trò thân cận thông thạo tiếng Alemanni, sau lập Tu viện St. Gall (Chương 5–25, 30)"
+        },
+        {
+          "term": "Attala / Donatus / Sigisbert",
+          "pronunciation": "Át-ta-la / Đô-na-tút / Xi-gít-bớt",
+          "meaning": "Các môn đệ và bạn đồng hành trung thành của Columban (Chương 5–16, 26–30)"
+        },
+        {
+          "term": "Vosges / Annegray / Luxeuil / Fontaines",
+          "pronunciation": "Vô-giơ / An-nơ-grê / Luy-xơi / Phông-ten",
+          "meaning": "Dãy núi rừng và ba tu viện Columban dựng tại xứ Gaul (Chương 6–16)"
+        },
+        {
+          "term": "Brunhilda / Theuderic II",
+          "pronunciation": "Brun-hin-đa / Thơ-đơ-ríc đệ Nhị",
+          "meaning": "Thái hậu và nhà vua vương quốc Burgundy (Chương 13–17)"
+        },
+        {
+          "term": "Besançon / Loire / Nantes",
+          "pronunciation": "Bơ-dăng-xông / Loa-rơ / Năng-tơ",
+          "meaning": "Thành ngục giam giữ, dòng sông và hải cảng nơi lưu đày (Chương 15–18)"
+        },
+        {
+          "term": "Clothar II / Theodebert II",
+          "pronunciation": "Clô-ta đệ Nhị / Thê-ô-đơ-bớt đệ Nhị",
+          "meaning": "Hai vị vua phương Bắc đón tiếp Columban sau cơn bão biển (Chương 19)"
+        },
+        {
+          "term": "Rhine / Mainz / Tuggen / Zurich",
+          "pronunciation": "Rai-nơ / Mai-en-xơ / Tu-ghen / Duy-rích",
+          "meaning": "Dòng sông lớn và vùng hồ nơi Columban cùng Gall ngược dòng (Chương 20–21)"
+        }
+      ]
+    },
+    "quyen-3": {
+      "culturalSpirit": "Quyển III đưa người nghe về vùng Alsace và dãy núi Vosges vào cuối thế kỷ thứ VII — thời kỳ những pháo đài đá trên đỉnh núi còn vang tiếng khiên giáo và luật lệ khắc nghiệt của các công tước phong kiến. Giữa bức tường đá lạnh lẽo của lâu đài Hohenburg, nhìn xuống thung lũng sông Rhine bảng lảng sương mù, một bé gái mù bẩm sinh ra đời trong nỗi xấu hổ và cơn giận dữ của người cha quyền uy: Công tước Adalrich (Eticho). Bị ruồng bỏ ngay từ đêm đầu tiên, Odilia được mẹ là Công nương Bereswinda lén gửi qua rừng sâu đến ngôi làng Scherwiller, rồi lớn lên trong sự che chở âm thầm của tu viện Palma (Baume-les-Dames) ở vùng Burgundy.",
+      "storytellingRhythm": "Giọng trầm ấm, giàu xúc giác và thính giác (Chương 1–6): Khi Odilia chưa nhìn thấy ánh sáng, người kể cần làm chậm nhịp câu để trẻ cảm nhận thế giới bằng đôi tai, làn da và đôi bàn tay: tiếng vó ngựa trên sỏi lạnh, mùi khói bếp gỗ sồi ở Scherwiller, độ nhám của thớ gỗ khắc chữ tại Palma, hay hơi ẩm của sương sớm trên mặt cỏ. Nhịp bừng sáng trong trẻo (Chương 7–9): Giây phút Giám mục Erhard rảy nước rửa tội phải có một khoảng lặng rõ rệt trước khi ánh sáng ùa vào câu chữ — màu vàng của nến sáp ong, màu trắng của tấm vải lanh và nụ hoa lê ngoài khung cửa sổ.",
+      "ageMetaphor": "Điểm chạm: Sức mạnh thật sự không nằm ở vương miện, tháp canh hay cơn thịnh nộ biết khuất phục kẻ yếu, mà ở lòng kiên nhẫn không trả thù và sự dịu dàng không chịu khuất phục trước bất công. Odilia từng bị xem là \"đứa trẻ vô dụng\" vì không nhìn thấy gì, nhưng chính cô lại trở thành ngọn hải đăng soi đường cho cả vùng Alsace và cho chính người cha kiêu hãnh của mình. Ẩn dụ cốt lõi: Ánh sáng không chỉ ở ngoài đôi mắt mà nằm bên trong trái tim biết lắng nghe. Khi mù lòa, Odilia thấy thế giới qua âm thanh và hơi ấm; khi sáng mắt, cô lại cúi xuống rửa chân cho người mù khác; khi bị vây hãm, vách đá cứng nhất cũng biết nứt ra mở lối và tảng đá khô nhất cũng biết tuôn dòng suối mát cho người biết sống vì kẻ khác.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Odilia (Odelia)",
+          "pronunciation": "Ô-đi-li-a",
+          "meaning": "Nhân vật chính, cô gái mù bẩm sinh trở thành Thánh nữ vùng Alsace (Chương 2–18)"
+        },
+        {
+          "term": "Adalrich (Eticho)",
+          "pronunciation": "A-đan-rích (Ê-ti-kô)",
+          "meaning": "Công tước vùng Alsace, cha của Odilia (Chương 1–2, 10–14, 18)"
+        },
+        {
+          "term": "Bereswinda",
+          "pronunciation": "Bê-rết-vin-đa",
+          "meaning": "Công nương hiền hậu, mẹ của Odilia (Chương 1–3, 8–10, 14)"
+        },
+        {
+          "term": "Hugh (Hugo)",
+          "pronunciation": "Hiu (Hu-gô)",
+          "meaning": "Người em trai dũng cảm lén đón Odilia trở về Hohenburg (Chương 8–10)"
+        },
+        {
+          "term": "Erhard",
+          "pronunciation": "E-hát",
+          "meaning": "Vị Giám mục từ thành Regensburg sang rửa tội cho Odilia (Chương 6–7)"
+        },
+        {
+          "term": "Hohenburg / Odilienberg",
+          "pronunciation": "Hô-hen-bua / Ô-đi-li-en-béc",
+          "meaning": "Lâu đài trên đỉnh núi đá cao ở dãy Vosges (Chương 1–3, 9–18)"
+        },
+        {
+          "term": "Alsace / Vosges / Sông Rhine",
+          "pronunciation": "An-xát / Vô-giơ / Sông Rai",
+          "meaning": "Vùng đồng bằng, dãy núi thông và dòng sông lớn miền biên viễn (Toàn quyển)"
+        },
+        {
+          "term": "Scherwiller",
+          "pronunciation": "Se-vi-lơ",
+          "meaning": "Ngôi làng nhỏ nơi bà vú nuôi dưỡng Odilia thuở ấu thơ (Chương 3–4)"
+        },
+        {
+          "term": "Palma (Baume-les-Dames)",
+          "pronunciation": "Pan-ma (Bôm-lơ-Đam)",
+          "meaning": "Tu viện ở vùng Burgundy nơi Odilia học tập và được rửa tội (Chương 5–9)"
+        },
+        {
+          "term": "Regensburg / Burgundy",
+          "pronunciation": "Rê-ghen-xbua / Bơ-gân-đi",
+          "meaning": "Miền đông Bavaria của Giám mục Erhard và vùng đất tu viện Palma (Chương 5–8)"
+        },
+        {
+          "term": "Niedermünster / Felsenweg",
+          "pronunciation": "Ni-đơ-muyn-xtơ / Phen-xen-vếch",
+          "meaning": "Bệnh xá dưới chân núi và lối mòn vách đá nứt trên sườn Hohenburg (Chương 13, 17)"
+        }
+      ]
+    },
+    "quyen-4": {
+      "culturalSpirit": "Quyển IV đưa người nghe bước qua ba chặng đường lịch sử và truyền thuyết Trung Cổ châu Âu — từ biên thùy La Mã thế kỷ IV, qua vách đá hồ băng Thụy Sĩ thời sơ khai, đến tòa thành Silene cổ kính trên bờ đầm lầy phương Nam. Nếu các quyển trước khắc họa đời sống tu viện và hành hương giữa núi rừng, thì Quyển IV đặt câu hỏi sâu thẳm hơn về lòng dũng cảm: Người hiệp sĩ thật sự là ai, và thanh gươm hay ngọn giáo phải dùng vào việc gì?",
+      "storytellingRhythm": "Phần I — Thánh Martin (Chương 1–8): Nhịp kể ấm áp, gần gũi và giàu tính nhân văn. Khi kể cảnh doanh trại La Mã, giữ tiếng bước chân đều, tiếng kèn đồng rền vang; đến đêm bão tuyết ở cổng thành Amiens thì hạ giọng run rẩy theo cơn gió bấc, rồi bừng sáng, rành mạch ở nhát kiếm sẻ đôi tấm áo choàng. Về cuối đời bên dòng Loire, nhịp điệu chậm lại như ánh nắng vàng dịu của \"Mùa Hè Thánh Martin\". Phần II — Thánh Beatus (Chương 9–14): Nhịp điệu phóng khoáng của núi cao và hồ sâu. Hãy cho trẻ cảm nhận tiếng gió thung lũng Alps, mặt hồ Thun xanh thẫm soi bóng tuyết trắng, hơi nóng khét mùi lưu huỳnh phả ra từ miệng hang đen, và sự đối lập kỳ diệu giữa hơi thở lửa đỏ với ngọn đèn dầu bé nhỏ bình thản trong tay Beatus.",
+      "ageMetaphor": "Điểm chạm: Lòng nhân ái không phải là sự yếu đuối. Martin dám chống lại lệnh Hoàng đế mà không cần vũ khí; Beatus dám bước vào hang rồng một mình chỉ với ngọn đèn nhỏ; George dám dừng ngựa trước đầm lầy chết chóc mà không nhận vàng bạc đền ơn. Ẩn dụ cốt lõi: Nửa tấm áo choàng đỏ: Chia sẻ khi mình chỉ có một chiếc áo đủ ấm — đó mới là lòng rộng lượng thật sự. Sợi thắt lưng lụa buộc rồng: Con rồng tượng trưng cho nỗi sợ hãi, cơn giận và lòng tham bên trong cũng như bên ngoài; khi con người không còn hận thù hay khiếp sợ, sức mạnh tỉnh táo sẽ biến quái vật thành thứ có thể chế ngự và dẫn dắt.",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Martin",
+          "pronunciation": "Mác-tanh",
+          "meaning": "Chiến sĩ La Mã và Giám mục thành Tours (Chương 1–8)"
+        },
+        {
+          "term": "Pannonia / Sabaria / Pavia",
+          "pronunciation": "Pan-nô-ni-a / Sa-ba-ri-a / Pa-vi-a",
+          "meaning": "Quê hương và nơi tuổi thơ của Martin (Chương 1)"
+        },
+        {
+          "term": "Amiens / Gaul",
+          "pronunciation": "A-mi-ăng / Gôn",
+          "meaning": "Thành phố mùa đông nơi Martin sẻ đôi áo choàng (Chương 2–3)"
+        },
+        {
+          "term": "Julian / Maximus",
+          "pronunciation": "Giu-li-an / Mắc-xi-mút",
+          "meaning": "Hai vị Hoàng đế La Mã trong câu chuyện của Martin (Chương 4, 7)"
+        },
+        {
+          "term": "Hilary / Poitiers / Ligugé",
+          "pronunciation": "Hi-la-ri / Poa-ti-ê / Li-gu-giê",
+          "meaning": "Vị thầy khả kính và tu viện lều gỗ đầu tiên (Chương 5)"
+        },
+        {
+          "term": "Tours / Loire / Candes",
+          "pronunciation": "Tua / Loa-rơ / Căng-đơ",
+          "meaning": "Thành phố, dòng sông và nơi Martin qua đời (Chương 6–8)"
+        },
+        {
+          "term": "Beatus / Achates",
+          "pronunciation": "Bê-a-tút / A-kha-tết",
+          "meaning": "Hai vị khách hành hương từ Hibernia tới dãy Alps (Chương 9–14)"
+        },
+        {
+          "term": "Thun / Beatenberg / Aare",
+          "pronunciation": "Tun / Bê-a-ten-béc / A-rơ",
+          "meaning": "Hồ nước xanh, ngọn núi vách đá và dòng sông Thụy Sĩ (Chương 10–14)"
+        },
+        {
+          "term": "George / Cappadocia",
+          "pronunciation": "Gioóc-giơ / Cáp-pa-đô-ki-a",
+          "meaning": "Chàng hiệp sĩ áo trắng cưỡi ngựa bạch (Chương 17–20)"
+        },
+        {
+          "term": "Silene / Sabra",
+          "pronunciation": "Xi-lê-nơ / Xa-bra",
+          "meaning": "Tòa thành bên đầm lầy và nàng công chúa trẻ (Chương 15–20)"
+        }
+      ]
+    },
+    "quyen-5": {
+      "culturalSpirit": "Quyển V đưa người nghe bước vào thế giới rực rỡ và trầm sâu của châu Âu thời Trung Cổ — nơi những lâu đài đá sừng sững giữa rừng thông xứ Swabia, thương cảng tấp nập bên dòng sông Rhine tại Cologne, trường y danh tiếng Salerno bên bờ biển Địa Trung Hải, và những đấu trường kỵ sĩ rợp cờ hoa ở Provence và Naples. Nhưng trái tim của tập truyện không nằm ở thanh gươm sắc bén hay bộ giáp sáng loáng, mà ở lòng khiêm nhường, sự trung tín và tinh thần hiệp sĩ đích thực.",
+      "storytellingRhythm": "Giọng sử thi phong kiến và chiều sâu bi tráng (Chương 1–7): Mở đầu trang trọng, lộng lẫy như tiếng kèn hiệu nơi đại sảnh lâu đài Swabia; rồi lắng xuống khô khốc, cô quạnh khi bệnh phong ập đến; ấm áp, mộc mạc nơi túp lều bìa rừng; và dâng trào xúc động ở khoảnh khắc cánh cửa phòng y sư thành Salerno bật mở. Giọng kể trầm ổn, ấm áp và giàu chất hài hước tinh tế (Chương 8–14): Tương phản rõ nét giữa giọng uy nghiêm, có phần tự đắc của Hoàng đế Otto với giọng nói chậm rãi, điềm đạm và khiêm tốn của thương nhân Gerald. Đoạn trên biển Ma-rốc mang nhịp sóng vỗ dồn dập, còn cảnh đám cưới ở Cologne cần độ lắng bất ngờ khi Hoàng tử William xuất hiện.",
+      "ageMetaphor": "Điểm chạm: Lòng cao thượng không phân biệt tước vị hay giàu nghèo. Một cô bé nông dân có trái tim dũng cảm hơn cả vị lãnh chúa từng được cả nước ca tụng; một thương nhân áo vải có tâm hồn vĩ đại hơn cả bậc hoàng đế; một công chúa cởi bỏ nhung lụa để băng bó vết thương cho thủy thủ vô danh chính là người giữ được vương miện tinh khiết nhất. Ẩn dụ cốt lõi: Bức tường ngăn cách của lòng kiêu ngạo (Henry chỉ thấy được trái tim mình khi mọi danh vọng bên ngoài sụp đổ).",
+      "pronunciations": [
+        {
+          "term": ":---",
+          "pronunciation": ":---",
+          "meaning": ":---"
+        },
+        {
+          "term": "Heinrich / Henry",
+          "pronunciation": "Hain-rích / Hen-ri",
+          "meaning": "Vị lãnh chúa trẻ xứ Swabia lâm trọng bệnh rồi được chữa lành (Chương 1–7)"
+        },
+        {
+          "term": "Swabia",
+          "pronunciation": "Xva-bi-a",
+          "meaning": "Vùng đất cổ phía tây nam nước Đức, quê hương của Henry (Chương 1, 4, 7)"
+        },
+        {
+          "term": "Montpellier",
+          "pronunciation": "Mông-pơ-li-ê",
+          "meaning": "Thành phố có trường y danh tiếng ở miền nam nước Pháp (Chương 2)"
+        },
+        {
+          "term": "Salerno",
+          "pronunciation": "Sa-léc-nô",
+          "meaning": "Thành phố cảng nước Ý nổi tiếng với bậc thầy y khoa thời Trung Cổ (Chương 3, 5, 6)"
+        },
+        {
+          "term": "Otto",
+          "pronunciation": "Ốt-tô",
+          "meaning": "Vị Hoàng đế uy quyền đi tìm người có lòng quảng đại hơn mình (Chương 8–9, 14)"
+        },
+        {
+          "term": "Gerald",
+          "pronunciation": "Gê-ran",
+          "meaning": "Người thương nhân hiền lành và đức độ ở thành Cologne (Chương 8–14)"
+        },
+        {
+          "term": "Cologne",
+          "pronunciation": "Cô-lô-nhơ",
+          "meaning": "Thương cảng sầm uất bên bờ sông Rhine nước Đức (Chương 8–9, 13–14)"
+        },
+        {
+          "term": "Stranmur",
+          "pronunciation": "Xtran-mua",
+          "meaning": "Vị tiểu vương lịch thiệp vùng duyên hải Ma-rốc (Chương 10–12)"
+        },
+        {
+          "term": "Ma-rốc",
+          "pronunciation": "Ma-rốc",
+          "meaning": "Vùng đất ven bờ Bắc Phi nơi đoàn thuyền Gerald trôi dạt tới (Chương 10–12)"
+        },
+        {
+          "term": "Irene",
+          "pronunciation": "I-rê-nơ",
+          "meaning": "Nàng công chúa Na Uy bị giam cầm và được Gerald chuộc về (Chương 11–14)"
+        },
+        {
+          "term": "William",
+          "pronunciation": "Uy-li-am",
+          "meaning": "Hoàng tử nước Anh sống sót sau vụ đắm tàu, hôn phu của Irene (Chương 13–14)"
+        }
+      ]
+    }
+  },
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "quyen-1-thanh-phanxico-thanh-assisi",
+      "title": "Quyển I: Thánh Phanxicô Thành Assisi",
+      "subtitle": "Từ Chàng Công Tử Phố Buôn Lụa Đến Người Anh Em Của Muôn Loài",
+      "isEpilogue": false,
+      "illustrationStyle": "monochrome_sepia_watercolor_and_pencil_oval_vignette",
+      "totalChapters": 18,
+      "level0File": "level-0-context/book-1-saint-francis.md",
+      "level1File": "level-1-full-text/book-1-saint-francis.md",
+      "level2File": "level-2-detailed-outline/book-1-saint-francis.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "quyen-2-thanh-columban-nguoi-hanh-huong",
+      "title": "Quyển II: Thánh Columban — Người Hành Hương Phương Bắc",
+      "subtitle": "Từ Đảo Xanh Leinster Qua Rừng Già Vosges Tới Thung Lũng Bobbio",
+      "isEpilogue": false,
+      "illustrationStyle": "monochrome_sepia_watercolor_and_pencil_oval_vignette",
+      "totalChapters": 30,
+      "level0File": "level-0-context/book-2-saint-columban.md",
+      "level1File": "level-1-full-text/book-2-saint-columban.md",
+      "level2File": "level-2-detailed-outline/book-2-saint-columban.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "quyen-3-thanh-odilia-anh-sang-tu-bong-toi",
+      "title": "Quyển III: Thánh Odilia — Từ Bóng Tối Bước Ra Ánh Sáng",
+      "subtitle": "Ngọn Hải Đăng Nhân Ái Trên Đỉnh Núi Hohenburg",
+      "isEpilogue": false,
+      "illustrationStyle": "monochrome_sepia_watercolor_and_pencil_oval_vignette",
+      "totalChapters": 18,
+      "level0File": "level-0-context/book-3-saint-odilia.md",
+      "level1File": "level-1-full-text/book-3-saint-odilia.md",
+      "level2File": "level-2-detailed-outline/book-3-saint-odilia.md"
+    },
+    {
+      "id": "quyen-4",
+      "number": 4,
+      "slug": "quyen-4-ngon-lua-long-nhan-ai",
+      "title": "Quyển IV: Ngọn Lửa Lòng Nhân Ái",
+      "subtitle": "Thánh Martin Thành Tours, Thánh Beatus Bên Hồ Thun Và Thánh George",
+      "isEpilogue": false,
+      "illustrationStyle": "monochrome_sepia_watercolor_and_pencil_oval_vignette",
+      "totalChapters": 20,
+      "level0File": "level-0-context/book-4-saints-martin-beatus-george.md",
+      "level1File": "level-1-full-text/book-4-saints-martin-beatus-george.md",
+      "level2File": "level-2-detailed-outline/book-4-saints-martin-beatus-george.md"
+    },
+    {
+      "id": "quyen-5",
+      "number": 5,
+      "slug": "quyen-5-ba-khuc-ca-hiep-si-trung-co",
+      "title": "Quyển V: Ba Khúc Ca Hiệp Sĩ Trung Cổ",
+      "subtitle": "Hiệp Sĩ Henry, Thương Nhân Gerald Hiền Lành Và Peter — Magelone",
+      "isEpilogue": false,
+      "illustrationStyle": "monochrome_sepia_watercolor_and_pencil_oval_vignette",
+      "totalChapters": 21,
+      "level0File": "level-0-context/book-5-three-knight-tales.md",
+      "level1File": "level-1-full-text/book-5-three-knight-tales.md",
+      "level2File": "level-2-detailed-outline/book-5-three-knight-tales.md"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "tranh-01",
+      "number": 1,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 1–4",
+      "title": "Chàng Công Tử Assisi, Hầm Tối Perugia Và Nụ Hôn Trên Đường Vắng",
+      "image": "assets/images/canh-01-phanxico-tuoi-tre.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-02",
+      "number": 2,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 5–9",
+      "title": "Tiếng Gọi San Damiano Và Đôi Tay Xách Đá Xây Thánh Đường",
+      "image": "assets/images/canh-02-san-damiano.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-03",
+      "number": 3,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 10–13",
+      "title": "Bữa Cơm Bên Suối, Chim Trời Bevagna Và Con Sói Thành Gubbio",
+      "image": "assets/images/canh-03-chim-troi-va-soi-gubbio.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-04",
+      "number": 4,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 14–18",
+      "title": "Thung Lũng Greccio, Núi La Verna Và Bài Ca Anh Mặt Trời",
+      "image": "assets/images/canh-04-greccio-va-anh-mat-troi.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-05",
+      "number": 5,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 1–5",
+      "title": "Giấc Mơ Đảo Xanh Leinster Và Chiếc Thuyền Da Bò Vượt Biển",
+      "image": "assets/images/canh-05-columban-vuot-bien.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-06",
+      "number": 6,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 6–10",
+      "title": "Phế Tích Annegray, Con Gấu Hang Đá Và Rừng Già Vosges",
+      "image": "assets/images/canh-06-annegray-va-con-gau.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-07",
+      "number": 7,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 11–15",
+      "title": "Tiếng Chuông Fontaines Và Đêm Ngục Tù Thành Besançon",
+      "image": "assets/images/canh-07-luxeuil-va-besancon.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-08",
+      "number": 8,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 16–20",
+      "title": "Cảng Nantes, Cơn Bão Trả Thuyền Và Hành Trình Ngược Dòng Rhine",
+      "image": "assets/images/canh-08-nantes-va-song-rhine.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-09",
+      "number": 9,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 21–25",
+      "title": "Hồ Constance, Bregenz Và Cuộc Chia Tay Thầy Trò Columban — Gall",
+      "image": "assets/images/canh-09-ho-constance-va-gall.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-10",
+      "number": 10,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 26–30",
+      "title": "Đèo Tuyết Dãy Alps Và Tiếng Chuông Chiều Tu Viện Bobbio",
+      "image": "assets/images/canh-10-deo-alps-va-bobbio.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-11",
+      "number": 11,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 1–4",
+      "title": "Lâu Đài Đá Hohenburg Và Tuổi Thơ Lắng Nghe Gió Ngàn",
+      "image": "assets/images/canh-11-odilia-tuoi-tho.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-12",
+      "number": 12,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 5–9",
+      "title": "Tu Viện Palma Và Khoảnh Khắc Mở Mắt Đón Ánh Sáng",
+      "image": "assets/images/canh-12-odilia-mo-mat.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-13",
+      "number": 13,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 10–13",
+      "title": "Chiếc Khăn Bột Mì Và Vách Đá Mở Lối Giữa Rừng Thông",
+      "image": "assets/images/canh-13-vach-da-mo-loi.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-14",
+      "number": 14,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 14–18",
+      "title": "Dòng Suối Chữa Lành Và Ngọn Hải Đăng Đỉnh Odilienberg",
+      "image": "assets/images/canh-14-suoi-chua-lanh.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-15",
+      "number": 15,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 1–4",
+      "title": "Thánh Martin Cắt Đôi Chiếc Áo Choàng Đỏ Giữa Bão Tuyết Amiens",
+      "image": "assets/images/canh-15-martin-ao-choang.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-16",
+      "number": 16,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 5–8",
+      "title": "Đàn Ngỗng Trắng Và Ngọn Đèn Mùa Thu Bên Sông Loire",
+      "image": "assets/images/canh-16-martin-song-loire.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-17",
+      "number": 17,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 9–11",
+      "title": "Mặt Hồ Thun Xanh Thẳm Và Con Đường Lên Hang Đá Beatenberg",
+      "image": "assets/images/canh-17-beatus-ho-thun.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-18",
+      "number": 18,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 12–14",
+      "title": "Ngọn Đèn Bình An Đẩy Lùi Con Rồng Trong Hang Đá",
+      "image": "assets/images/canh-18-beatus-hang-rong.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-19",
+      "number": 19,
+      "bookId": "quyen-4",
+      "chaptersRef": "Chương 15–20",
+      "title": "Hiệp Sĩ George Áo Trắng Và Sợi Thắt Lưng Buộc Con Rồng Đầm Lầy",
+      "image": "assets/images/canh-19-thanh-george.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-20",
+      "number": 20,
+      "bookId": "quyen-5",
+      "chaptersRef": "Chương 1–4",
+      "title": "Hiệp Sĩ Henry Và Mái Tranh Bìa Rừng Thông Swabia",
+      "image": "assets/images/canh-20-henry-swabia.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-21",
+      "number": 21,
+      "bookId": "quyen-5",
+      "chaptersRef": "Chương 5–7",
+      "title": "Khoảnh Khắc Thức Tỉnh Tại Salerno Và Con Đường Về Xanh Mướt",
+      "image": "assets/images/canh-21-henry-salerno.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-22",
+      "number": 22,
+      "bookId": "quyen-5",
+      "chaptersRef": "Chương 8–11",
+      "title": "Thương Nhân Gerald Thành Cologne Và Bờ Biển Ma-rốc",
+      "image": "assets/images/canh-22-gerald-cologne.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-23",
+      "number": 23,
+      "bookId": "quyen-5",
+      "chaptersRef": "Chương 12–14",
+      "title": "Đoàn Người Tù Được Chuộc Tự Do Và Bài Học Khiêm Nhường",
+      "image": "assets/images/canh-23-gerald-chuoc-tu.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-24",
+      "number": 24,
+      "bookId": "quyen-5",
+      "chaptersRef": "Chương 15–21",
+      "title": "Chàng Hiệp Sĩ Chìa Khóa Bạc, Con Quạ Và Ba Chiếc Nhẫn Của Magelone",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "imageGenerated": false
+    }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "globalNumber": 1,
+      "bookId": "quyen-1",
+      "chapterNumber": 1,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Cậu Bé Ở Phố Buôn Assisi",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-phanxico-tuoi-tre.png",
+      "summaryPoints": [
+        "Giới thiệu thị trấn Assisi xây bằng đá vôi trắng trên sườn núi vùng Umbria, rợp bóng ô liu và cây bách, nơi có cửa hiệu buôn vải lụa tấp nập của gia đình ông Pietro Bernardone.",
+        "Năm 1181, khi cha đi buôn ở miền Nam nước Pháp, cậu bé Giovanni chào đời; mẹ Donna Pica thường ru con bằng tiếng Pháp và kể chuyện các hiệp sĩ trung hậu, còn ông Pietro khi trở về đã gọi con là Francesco (\"Cậu bé người Pháp\" — Phanxicô).",
+        "Lớn lên, Phanxicô không hứng thú với sổ sách tính toán mà yêu ca hát, kết giao hào phóng, thường mặc áo tunic hai màu rực rỡ thêu chỉ vàng, cầm đàn luýt dẫn đầu nhóm bạn trẻ dạo phố hát vang những khúc ca lãng mạn buổi chiều tà.",
+        "Dù sống xa hoa và mơ ước trở thành công tử lừng danh, trong lòng chàng vẫn có nét nhân hậu lạ thường: hay lặng lẽ chia hết tiền trong túi cho người ăn xin ngồi góc tường đá.",
+        "Một lần bận tiếp khách trong cửa hiệu, chàng lỡ gắt đuổi một người hành khất rách rưới; ngay sau đó chàng hối hận day dứt, chạy dọc con dốc phố đá đuổi theo để dúi tiền vào tay người ấy và tự thề sẽ không bao giờ quay lưng trước người cầu xin nữa.",
+        "Điểm nhấn: Khắc họa bức chân dung tuổi trẻ rực rỡ, hào hoa nhưng nhạy cảm của Phanxicô, đặt nền tảng cho tâm hồn thi sĩ và lòng trắc ẩn tự nhiên của chàng."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "globalNumber": 2,
+      "bookId": "quyen-1",
+      "chapterNumber": 2,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Cuộc Chiến Với Perugia Và Đêm Trong Hầm Đá",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-phanxico-tuoi-tre.png",
+      "summaryPoints": [
+        "Tranh chấp đất đai và quyền lực khiến chiến tranh nổ ra giữa hai thành bang láng giềng Assisi và Perugia; chuông nhà thờ gióng giả báo động khắp các con ngõ đá.",
+        "Phanxicô hăng hái khoác áo giáp, đeo kiếm bạc cưỡi ngựa chiến ra trận để tìm kiếm vinh quang hiệp sĩ như trong các bài thơ.",
+        "Trong trận đánh ác liệt gần cầu San Giovanni, quân Assisi thảm bại trước lực lượng hùng hậu của Perugia; Phanxicô chiến đấu đến kiệt sức rồi bị bắt giam cùng nhiều thanh niên quý tộc khác.",
+        "Bị nhốt suốt một năm trong căn hầm đá ẩm tối và lạnh lẽo ở Perugia, trong khi các bạn đồng tù chán nản tuyệt vọng, Phanxicô vẫn đứng dậy mỉm cười, ca hát, kể chuyện và hòa giải xích mích cho mọi người.",
+        "Chàng đặc biệt kiên nhẫn chia bánh mì và lắng nghe một người bạn tù cáu kỉnh bị mọi người xa lánh, mang hơi ấm tình bạn vào nơi tối tăm nhất.",
+        "Điểm nhấn: Cho thấy bước gãy đầu tiên của giấc mộng chiến công bằng gươm giáo, đồng thời làm nổi bật sức mạnh tinh thần lạc quan và lòng kiên trì trong nghịch cảnh."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "globalNumber": 3,
+      "bookId": "quyen-1",
+      "chapterNumber": 3,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Giấc Mơ Lâu Đài Đầy Khiên Kiếm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-phanxico-tuoi-tre.png",
+      "summaryPoints": [
+        "Nhiều tháng nằm liệt giường dưới sự chăm sóc dịu dàng của mẹ Donna Pica, Phanxicô dần bình phục khi mùa xuân trở lại vùng Umbria.",
+        "Lần đầu chống gậy đi ra ngoài cổng thành ngắm thung lũng xanh tươi, chàng bàng hoàng nhận ra những buổi tiệc ồn ào và bộ áo lụa năm xưa không còn mang lại niềm vui cho mình nữa.",
+        "Khi nghe tin một bá tước tuyển quân xuống vùng Apulia lập chiến công, ngọn lửa hiệp sĩ lại bùng lên; chàng sắm bộ giáp mới lộng lẫy và hào phóng tặng ngay chiếc áo choàng đắt giá của mình cho một hiệp sĩ nghèo gặp dọc đường.",
+        "Đêm ngủ lại thị trấn Spoleto, Phanxicô mơ thấy một tòa lâu đài cẩm thạch khổng lồ treo đầy khiên bạc, gươm nạm ngọc và cờ hiệu rực rỡ hơn bất cứ kho báu nào trên đời.",
+        "Một giọng nói trầm ấm vang lên trong giấc mơ hỏi chàng: \"Ai ban cho con nhiều hơn — Chủ nhân hay người đầy tớ?\"; khi chàng đáp là \"Chủ nhân\", giọng nói hỏi tiếp vì sao chàng bỏ Chủ nhân tối cao để chạy theo vinh quang phù du của người đầy tớ.",
+        "Điểm nhấn: Đánh dấu cuộc chuyển hướng mục tiêu sống từ tìm kiếm danh vọng trần thế sang lắng nghe tiếng gọi sâu thẳm hơn bên trong tâm hồn."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-04",
+      "globalNumber": 4,
+      "bookId": "quyen-1",
+      "chapterNumber": 4,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Nụ Hôn Bên Đường Vắng Và Hang Đá Ngoài Thành",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/canh-01-phanxico-tuoi-tre.png",
+      "summaryPoints": [
+        "Trở về Assisi, Phanxicô lánh xa các cuộc vui thâu đêm, thường đáp lời trêu chọc của bạn bè bằng câu nói ẩn dụ về việc sắp cưới một \"nàng công chúa cao quý\" hơn mọi người trên mặt đất.",
+        "Chàng thường một mình vào hang đá yên tĩnh trên sườn đồi cầu nguyện hàng giờ, tìm kiếm câu trả lời rõ ràng cho cuộc đời mình.",
+        "Nỗi sợ hãi sâu kín nhất từ nhỏ của Phanxicô là những người mắc bệnh phong hủi bị đuổi ra ngoài cổng thành, mỗi khi nghe tiếng chuông gỗ lốc cốc báo hiệu từ xa là chàng vội quay ngựa tránh đường khác.",
+        "Một buổi chiều cưỡi ngựa qua con đường vắng dưới đồng bằng Spoleto, Phanxicô chạm mặt đột ngột với một người bệnh phong lở loét đứng co ro bên vệ đường.",
+        "Giằng co dữ dội với nỗi ghê sợ bản năng, chàng nhớ lại lời hứa làm hiệp sĩ của Chủ nhân tối cao, liền ghìm ngựa bước xuống, đặt những đồng tiền vàng vào bàn tay sần sùi và cúi xuống hôn lên bàn tay ấy một cách chân thành.",
+        "Điểm nhấn: Bài học trung tâm về lòng can đảm thật sự — chiến thắng lớn nhất không phải thắng kẻ thù trên chiến trường, mà là thắng nỗi sợ hãi và định kiến của chính trái tim mình."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-05",
+      "globalNumber": 5,
+      "bookId": "quyen-1",
+      "chapterNumber": 5,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Tiếng Nói Giữa Tường Đổ San Damiano",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-san-damiano.png",
+      "summaryPoints": [
+        "Trong một buổi sáng mùa thu lang thang cầu nguyện, Phanxicô bước vào ngôi nhà thờ nhỏ đổ nát mang tên San Damiano dưới chân đồi Assisi, nơi mái ngói thủng dột và tường đá phủ đầy rêu phong.",
+        "Quỳ dưới cây thánh giá gỗ sơn màu ấm áp phía sau bàn thờ cũ, chàng khẩn thiết xin được soi sáng con đường phải đi.",
+        "Giữa không gian tĩnh lặng, chàng nghe thấy tiếng nói rõ ràng vang từ cây thánh giá: \"Phanxicô, hãy đi và sửa lại ngôi nhà của Ta, vì nó đang đổ nát hết cả rồi!\".",
+        "Hiểu nghĩa đen một cách hồn nhiên, chàng đưa tiền mua dầu thắp đèn cho vị linh mục già rồi chạy về kho nhà cha lấy những cuộn vải đỏ thắm chở bằng ngựa tới chợ Foligno bán sạch lấy tiền.",
+        "Khi chàng mang túi bạc về xin giúp sửa nhà thờ, vị linh mục già sợ cơn giận của ông Pietro nên nhất quyết từ chối nhận tiền; Phanxicô bình thản đặt túi tiền trên bệ cửa sổ phủ bụi.",
+        "Điểm nhấn: Khởi đầu hành động cụ thể bằng đôi tay từ một tiếng gọi nội tâm, đồng thời cho thấy cái giá của sự hiểu lầm và cô độc khi bắt đầu một con đường khác biệt."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-06",
+      "globalNumber": 6,
+      "bookId": "quyen-1",
+      "chapterNumber": 6,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Phiên Tòa Quảng Trường Và Chiếc Áo Choàng Nông Dân",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-san-damiano.png",
+      "summaryPoints": [
+        "Thấy con trai gầy guộc lấm lem ngoài phố, ông Pietro giận dữ lôi chàng về nhà khóa nhốt trong căn phòng tối dưới cầu thang hòng khuất phục ý chí của chàng.",
+        "Khi ông Pietro đi vắng, mẹ Donna Pica thương con đã lặng lẽ mở khóa thả chàng trở về San Damiano.",
+        "Tức giận tột độ, ông Pietro kiện con ra tòa đòi tước quyền thừa kế và lấy lại tiền bán vải; Phanxicô xin được phân xử trước tòa án của Đức Giám mục Guido tại quảng trường Santa Maria Maggiore.",
+        "Trước đông đảo dân chúng Assisi, Đức Giám mục khuyên Phanxicô trả lại số tiền bạc cho cha để giữ sự bình an.",
+        "Phanxicô bước vào phòng trong, cởi trả không chỉ túi tiền mà toàn bộ bộ quần áo sang trọng, bước ra chỉ mặc chiếc áo lót vải gai đặt dưới chân cha và dõng dạc tuyên bố từ nay chỉ gọi Cha trên trời là Cha.",
+        "Điểm nhấn: Hình ảnh biểu tượng mạnh mẽ về sự tự do nội tâm — rũ bỏ mọi ràng buộc của cải bên ngoài để bước vào đời sống mới hoàn toàn thanh thản."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-07",
+      "globalNumber": 7,
+      "bookId": "quyen-1",
+      "chapterNumber": 7,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Đôi Bàn Tay Xách Vữa Xây Lại Ba Ngôi Thánh Đường",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-san-damiano.png",
+      "summaryPoints": [
+        "Khoác áo thô màu nâu, Phanxicô trở lại phố buôn vừa đi xin đá vôi vừa cất tiếng hát tiếng Pháp vang lừng, rao vui rằng ai cho một viên đá sẽ được một phần thưởng từ Trời Cao.",
+        "Mỗi khi chạm mặt ông Pietro ngoài đường bị cha buông lời nguyền rủa, chàng nhờ một người ăn xin già đi bên cạnh giơ tay chúc lành để giữ lòng bình an không oán giận.",
+        "Tự mình gánh đá, trộn vữa, trát tường với đôi bàn tay chai sạn nứt nẻ, Phanxicô dần làm mềm lòng bà con trong phố để họ tự nguyện tặng đá, cát và vôi trắng.",
+        "Một ngày nọ, khi vị linh mục già nấu cơm ngon chia cho, chàng tự nhắc mình về cuộc sống người nghèo nên bỏ bát cơm nóng, tự ra phố cầm chiếc bình đất sứt mẻ xin từng mẩu thức ăn thừa lộn xộn và tập ăn cho đến khi thấy lòng hoàn toàn thanh thản.",
+        "Lần lượt Phanxicô sửa chữa xong San Damiano vững chãi có đèn dầu sáng ấm, sửa tiếp ngôi nhà thờ cổ San Pietro ngoài cổng thành.",
+        "Điểm nhấn: Nhấn mạnh giá trị của lao động chân tay cần mẫn, lòng kiên nhẫn không lời than phiền và sự chuyển hóa từ việc sửa tường đá sang chuẩn bị xây dựng một cộng đồng tình thương."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-08",
+      "globalNumber": 8,
+      "bookId": "quyen-1",
+      "chapterNumber": 8,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Giọng Đọc Phúc Âm Và Chiếc Dây Thừng Quanh Lưng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-san-damiano.png",
+      "summaryPoints": [
+        "Sống trong ngôi đền nhỏ Portiuncula giữa rừng sồi, Phanxicô vẫn mặc áo ẩn sĩ đi dép da và chống gậy, lòng vẫn băn khoăn chưa rõ bước đi tiếp theo của đời mình.",
+        "Một buổi sáng mùa xuân trong trẻo, trong buổi cầu nguyện tại Portiuncula, chàng nghe vị linh mục đọc đoạn Phúc Âm kể về lời sai đi không mang vàng bạc, bao bị, hai áo, giày dép hay gậy chống.",
+        "Sau buổi lễ, chàng xin vị linh mục giải thích kỹ lại từng câu chữ và bỗng bừng sáng nhận ra đó chính xác là con đường sống mà trái tim mình tìm kiếm bấy lâu.",
+        "Ngay lập tức, Phanxicô tháo bỏ đôi dép da, đặt cây gậy sang một bên, cởi dây lưng da có khóa đồng và nhặt một sợi dây thừng gai thô ráp ở góc sân buộc quanh thắt lưng với ba nút thắt đơn giản.",
+        "Với đôi bàn chân trần chạm trực tiếp xuống đất mát lạnh của thung lũng Umbria, chàng bước lên các con phố và làng quê, mở đầu mọi cuộc trò chuyện bằng lời chúc mộc mạc: \"Nguyện xin Chúa ban bình an cho anh chị!\".",
+        "Điểm nhấn: Thời khắc ra đời bộ y phục biểu tượng của dòng Phanxicô — chiếc áo thô chữ thập, dây thừng ba nút và đôi chân trần mang thông điệp hòa bình giản dị."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-09",
+      "globalNumber": 9,
+      "bookId": "quyen-1",
+      "chapterNumber": 9,
+      "section": "Phần I: Chàng Trai Áo Lụa Và Tiếng Gọi Từ Đá Đổ Nát",
+      "title": "Những Người Anh Em Đầu Tiên Dưới Bóng Cây Ô Liu",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/canh-02-san-damiano.png",
+      "summaryPoints": [
+        "Tiếng đồn về người thanh niên chân trần chúc bình an thu hút sự chú ý của Bernard thành Quintavalle, một thương nhân thông thái và giàu có bậc nhất Assisi.",
+        "Bernard mời Phanxicô về ngủ lại nhà và giả vờ ngủ say suốt đêm để quan sát; thấy chàng lặng lẽ đứng dậy quỳ cầu nguyện suốt đêm dưới ánh đèn mờ, ông hoàn toàn cảm phục.",
+        "Bernard cùng luật gia Peter Catani theo Phanxicô vào nhà thờ San Nicolò cầu nguyện và mở sách thánh ba lần liên tiếp, đều gặp lời dạy bán hết tài sản chia cho người nghèo và đi theo con đường khiêm nhường.",
+        "Ngay hôm đó, Bernard bán sạch ruộng đất, nhà cửa rồi đứng giữa quảng trường San Giorgio chia toàn bộ tiền bạc cho các bà góa, người tàn tật và gia đình nghèo khó; ít ngày sau chàng trai Giles cũng xin gia nhập.",
+        "Nhóm bạn dựng vài túp lều đơn sơ bằng cành cây đan bùn quanh Portiuncula, tự gọi mình là Những Người Em Nhỏ để luôn đứng ở vị trí phục vụ.",
+        "Điểm nhấn: Cho thấy một ngọn lửa chân thành có thể đánh thức và quy tụ nhiều tâm hồn khác nhau, biến hành trình đơn độc thành tình huynh đệ chia sẻ khắp bốn phương."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-10",
+      "globalNumber": 10,
+      "bookId": "quyen-1",
+      "chapterNumber": 10,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Phu Nhân Nghèo Khó Và Bữa Cơm Bên Suối Mát",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/canh-03-chim-troi-va-soi-gubbio.png",
+      "summaryPoints": [
+        "Một buổi trưa nắng trên đường bộ hành qua vùng núi, Phanxicô và người anh em cao lớn Masseo đói bụng, ghé vào một ngôi làng bên đồi chia nhau gõ cửa xin ăn.",
+        "Nhờ vẻ ngoài khôi ngô và giọng nói sang sảng, Masseo xin được nửa ổ bánh mì tròn mới nướng ấm sực, còn Phanxicô nhỏ bé mặc áo vá chỉ xin được vài mẩu bánh mì khô cứng và vỏ bánh cháy.",
+        "Hai thầy trò mang số bánh ra bãi cỏ ngoài rừng bên một dòng suối mát, bày hết lên một phiến đá rộng phẳng lì.",
+        "Nhìn bữa ăn đơn sơ không bàn ghế hay bát đĩa, Phanxicô bỗng vỗ tay reo mừng vì được hưởng một \"kho báu lớn lao\" mà họ chẳng hề xứng đáng.",
+        "Trước sự ngơ ngác của Masseo, Phanxicô chỉ vào phiến đá cẩm thạch thiên nhiên, dòng suối pha lê chảy mãi không ngừng và lòng nhân hậu của dân làng qua những mẩu bánh, gọi đó là bữa tiệc do Phu Nhân Nghèo Khó mời.",
+        "Điểm nhấn: Bài học tuyệt đẹp cho trẻ về lòng biết ơn và niềm hạnh phúc đến từ tâm hồn biết đủ, không phụ thuộc vào vật chất xa hoa."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-11",
+      "globalNumber": 11,
+      "bookId": "quyen-1",
+      "chapterNumber": 11,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Chiếc Áo Choàng Mùa Đông Và Đức Giáo Hoàng Innocent III",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/canh-03-chim-troi-va-soi-gubbio.png",
+      "summaryPoints": [
+        "Mùa đông năm 1209, khi nhóm đã có mười hai người, Phanxicô viết bản quy tắc sống ngắn gọn dựa trên tinh thần Phúc Âm rồi dẫn cả mười một anh em đi bộ đường xa lạnh giá tới thành Rome xin Giáo hội chuẩn y.",
+        "Giữa cung điện Lateran lát đá cẩm thạch lộng lẫy và uy nghiêm, vẻ ngoài lấm bụi chân trần với áo thô vá chằng chịt của họ khiến các cận thần nghi ngại, còn Đức Giáo hoàng Innocent III e ngại lối sống ấy quá khắc nghiệt.",
+        "Phanxicô không tranh cãi, chỉ lễ phép kể một dụ ngôn ngắn về người phụ nữ nghèo nơi sa mạc có những người con giống hệt vị vua nhân hậu và được vua đón về cung điện.",
+        "Đêm hôm đó, Đức Giáo hoàng nằm mơ thấy ngôi Đại Thánh Đường Lateran khổng lồ rung chuyển nứt toác và nghiêng sắp sập xuống, bỗng người tu sĩ nhỏ bé áo nâu sậm xuất hiện dùng đôi vai gầy đỡ thẳng lại cả ngôi đền.",
+        "Sáng hôm sau hiểu rõ ý nghĩa giấc mơ, Đức Giáo hoàng triệu tập lại cả mười hai người vào đại sảnh, bước xuống ngai vàng ôm lấy Phanxicô và chính thức chuẩn y bản quy tắc sống đơn sơ của họ giữa mùa đông giá lạnh.",
+        "Điểm nhấn: Kết nối lại hình ảnh \"sửa lại ngôi nhà đang đổ nát\" từ Chương 5 ở tầm vóc rộng lớn hơn — sức mạnh âm thầm của lòng chân thật nâng đỡ cả một truyền thống lớn."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-12",
+      "globalNumber": 12,
+      "bookId": "quyen-1",
+      "chapterNumber": 12,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Chim Rừng Vùng Bevagna Nghe Giảng Đạo",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/canh-03-chim-troi-va-soi-gubbio.png",
+      "summaryPoints": [
+        "Một buổi sáng mùa xuân đi bộ qua cánh đồng gần thị trấn Bevagna, Phanxicô bắt gặp hàng trăm, hàng ngàn chú chim thuộc nhiều loài đậu dày đặc trên cây thấp và bờ ruộng mà không hề bay chạy khi thấy bóng người.",
+        "Bảo các bạn dừng lại chờ bên đường, Phanxicô nhẹ nhàng bước vào giữa đàn chim, cúi chào và cất giọng ấm áp trò chuyện với \"các anh chị chim muông bé nhỏ\".",
+        "Chàng nhắc chúng biết ơn vì được ban cho đôi cánh tự do bay giữa bầu trời, bộ áo lông vũ rực rỡ không cần quay tơ dệt vải, cùng hạt cây, dòng suối và bóng mát núi rừng nuôi sống mỗi ngày.",
+        "Cả đàn chim lặng yên lắng nghe, nhiều con rướn cổ, vỗ nhẹ cánh hay đậu sát gấu áo thô của chàng, rồi chỉ khi chàng giơ tay chúc bình an mới đồng loạt vỗ cánh hót vang bay tỏa ra bốn hướng Đông, Tây, Nam, Bắc.",
+        "Ít ngày sau tại làng Alviano, khi đàn chim én bay lượn ríu rít ầm ĩ át mất tiếng nói chuyện với bà con, Phanxicô lịch sự xin \"các chị chim én\" giữ im lặng một lát để đến lượt mình nói, và cả đàn én đậu im phăng phắc suốt buổi chiều.",
+        "Điểm nhấn: Biểu tượng rực rỡ nhất về tình huynh đệ sinh thái — khi con người không mang tâm thế săn bắt hay thống trị, muôn loài tự nhiên sẽ không còn sợ hãi."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-13",
+      "globalNumber": 13,
+      "bookId": "quyen-1",
+      "chapterNumber": 13,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Con Sói Hung Dữ Vùng Gubbio",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/canh-03-chim-troi-va-soi-gubbio.png",
+      "summaryPoints": [
+        "Đến thị trấn Gubbio giữa mùa đông lạnh giá, Phanxicô thấy cửa nhà đóng kín và người dân mang giáo mác nơm nớp lo sợ vì một con sói khổng lồ hung dữ thường xuyên bắt gia súc và tấn công cả người ngoài cổng thành.",
+        "Bất chấp lời can ngăn hoảng hốt của dân làng, Phanxicô một mình tay không bước ra khỏi cổng thành tiến về phía khu rừng thông nơi con sói ẩn náu.",
+        "Con mãnh thú gầm vang lao thẳng tới với hàm răng sắc nhọn; Phanxicô đứng yên bình tĩnh, giơ tay vẽ dấu bình an và gọi dịu dàng: \"Lại đây, Anh Sói!\", bảo nó đừng làm hại ai nữa.",
+        "Con sói lập tức khựng lại, khép hàm răng, cụp tai và nằm rạp xuống bên đôi chân trần của Phanxicô.",
+        "Phanxicô ngồi xuống vuốt ve nó, nói rằng mình hiểu nó tấn công làng vì cơn đói mùa đông, rồi đề nghị đứng ra làm trung gian hòa giải: nếu Anh Sói hứa không làm hại người hay gia súc nữa, dân làng sẽ tha thứ và nuôi ăn cho nó mỗi ngày.",
+        "Điểm nhấn: Dạy trẻ cách đối diện với sự hung dữ hay cái ác bằng lòng can đảm bình tĩnh, sự thấu cảm với nỗi khổ của kẻ khác và lời hứa công bằng giữ chữ tín."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-14",
+      "globalNumber": 14,
+      "bookId": "quyen-1",
+      "chapterNumber": 14,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Chuyến Thuyền Sang Ai Cập Và Cuộc Gặp Với Sultan Al-Kamil",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-greccio-va-anh-mat-troi.png",
+      "summaryPoints": [
+        "Năm 1219, xót xa trước cuộc chiến tranh đẫm máu giữa quân Thập Tự và thế giới Hồi giáo, Phanxicô quyết định vượt biển Địa Trung Hải sang tận Damietta (Ai Cập) để nói chuyện hòa bình trực tiếp với Sultan Al-Kamil.",
+        "Bất chấp lời cảnh báo chắc chắn sẽ bị chém đầu từ trại quân Thập Tự, sáng sớm hôm sau Phanxicô cùng thầy Illuminato tay không bước qua vùng đất trống giữa hai chiến tuyến.",
+        "Bị lính tuần tra Hồi giáo bắt giữ, xô đẩy và trói tay giải đi, cả hai vẫn bình thản chỉ nói tên \"Sultan!\" cho đến khi được đưa vào trước trướng lụa rực rỡ của Sultan Al-Kamil.",
+        "Ngạc nhiên trước vẻ ung dung thanh cao và lời chào kính cẩn của người sứ giả hòa bình không vũ khí, vị Sultan thông thái phất tay cho họ đứng thẳng rồi mời ngồi lên thảm Ba Tư trò chuyện suốt nhiều ngày.",
+        "Hai con người từ hai thế giới đối nghịch đàm đạo thân tình về lòng thương xót và chân lý mà không hề cãi vã hay khinh miệt nhau.",
+        "Điểm nhấn: Bài học sâu sắc cho lứa tuổi lớn hơn về đối thoại vượt qua ranh giới văn hóa, tôn giáo và chiến tranh — đi tay không bằng sự tôn trọng thực sự vẫn có thể chạm tới trái tim đối phương."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-15",
+      "globalNumber": 15,
+      "bookId": "quyen-1",
+      "chapterNumber": 15,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Máng Cỏ Đêm Đông Tại Thung Lũng Greccio",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-greccio-va-anh-mat-troi.png",
+      "summaryPoints": [
+        "Mùa đông năm 1223, khi sức khỏe đã suy yếu, Phanxicô dừng chân tại thung lũng núi Greccio vùng Rieti và chia sẻ với người bạn quý tộc John ước muốn dựng lại hình ảnh thật của đêm Giáng Sinh đơn sơ năm xưa.",
+        "Trên vách núi đá giữa rừng thông và sồi, ông John và dân làng tìm một hang đá khô ráo, đóng máng gỗ lót rơm vàng thơm mùi cỏ nắng và dắt một con bò nâu cùng một chú lừa xám đứng cạnh.",
+        "Đêm Giáng Sinh trời lạnh giá đầy sao, hàng trăm người dân từ khắp các triền núi cầm đuốc nhựa thông và nến sáp ong leo lên đường rừng, vừa đi vừa hát vang tạo nên dòng sông ánh sáng lung linh giữa rừng tuyết.",
+        "Đứng bên máng cỏ giản dị, Phanxicô mặc áo lễ trắng đọc lại câu chuyện Bethlehem với giọng ngọt ngào ấm áp, nhắc dân làng về tình yêu thương bé nhỏ không nằm trong cung điện vàng son.",
+        "Tan lễ đêm khuya, một người nông dân xin nắm rơm từ máng cỏ về rắc vào chuồng gia súc cầu bình an; từ đêm đó truyền thống dựng hang đá và máng cỏ Giáng Sinh lan rộng khắp thế gian.",
+        "Điểm nhấn: Giúp trẻ cảm nhận vẻ đẹp ấm áp của sự giản dị và nguồn gốc gần gũi, đời thường của truyền thống hang đá Giáng Sinh."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-16",
+      "globalNumber": 16,
+      "bookId": "quyen-1",
+      "chapterNumber": 16,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Đêm Sáng Trên Đỉnh Núi La Verna",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-greccio-va-anh-mat-troi.png",
+      "summaryPoints": [
+        "Mùa thu năm 1224, Phanxicô lúc này đã yếu và mờ mắt tìm lên đỉnh núi đá hiểm trở La Verna cùng vài huynh đệ thân tín, dựng túp lều cành cây tách biệt sau một khe vực sâu chỉ bắc qua bằng thân cây gỗ nhỏ.",
+        "Chàng dặn thầy Leo mỗi ngày chỉ qua cầu mang một ít bánh mì khô và nước suối đúng một lần để giữ sự tĩnh lặng tuyệt đối giữa gió núi và mây mù.",
+        "Một con chim ưng làm tổ gần vách đá trở thành người bạn đánh thức chàng mỗi sáng sớm bằng tiếng kêu dịu dàng và im lặng khi thấy chàng mệt mỏi.",
+        "Giữa những đêm sao lạnh buốt trên đỉnh núi, Phanxicô trăn trở cầu nguyện trước những bất đồng bắt đầu nảy sinh trong cộng đồng anh em ngày một đông đảo dưới thung lũng.",
+        "Một buổi rạng đông tháng Chín, bầu trời phía Đông bỗng bừng sáng rực rỡ với hình ảnh huyền nhiệm mang sáu đôi cánh lửa hạ xuống vách núi, làm cả ngọn núi sáng rực khiến người chăn cừu dưới xa ngỡ mặt trời mọc sớm hai tiếng.",
+        "Điểm nhấn: Miêu tả đỉnh cao chiêm niệm nội tâm của Phanxicô bằng ngôn ngữ ánh sáng trang nghiêm, trong sáng và giàu tình bạn dịu dàng với thầy Leo."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-17",
+      "globalNumber": 17,
+      "bookId": "quyen-1",
+      "chapterNumber": 17,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Bài Ca Anh Mặt Trời Và Chị Nước Trong Lành",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-greccio-va-anh-mat-troi.png",
+      "summaryPoints": [
+        "Mùa hè năm sau, bệnh đau mắt tái phát nặng khiến Phanxicô không chịu nổi ánh sáng mặt trời; Thánh Clara dựng giúp chàng một túp lều cói nhỏ trong vườn ô liu cạnh San Damiano để tiện chăm sóc.",
+        "Nằm trong căn lều tối bưng với cơn đau nhức toàn thân và hàng đàn chuột đồng chạy rào rào qua mặt suốt đêm, Phanxicô đối diện thử thách cuối cùng của nỗi cô đơn và bệnh tật.",
+        "Trước lúc rạng đông hửng sáng, niềm vui trong trẻo bỗng bừng lên trong trái tim người mù; chàng gọi anh em mang giấy bút ra và đọc lên tuyệt tác Bài Ca Anh Mặt Trời bằng tiếng Ý bình dị.",
+        "Trong bài ca, mọi tạo vật đều trở thành người thân ruột thịt: Anh Mặt Trời rực rỡ, Chị Mặt Trăng và sao trời, Anh Gió mọi tiết trời, Chị Nước khiêm nhường trong sạch, Anh Lửa mạnh mẽ vui tươi và Mẹ Đất dưỡng nuôi hoa trái.",
+        "Nghe tin Đức Giám mục Guido và vị Thị trưởng Assisi đang cãi vã gay gắt không nhìn mặt nhau, Phanxicô viết thêm khổ thơ ca ngợi lòng tha thứ và sai hai huynh đệ xuống quảng trường hát vang bài ca ấy, khiến hai người lãnh đạo thành phố cảm động ôm nhau làm hòa.",
+        "Điểm nhấn: Bài học vĩ đại về ánh sáng bên trong mạnh hơn bóng tối bên ngoài — chính trong lúc mù lòa và đau đớn nhất, Phanxicô lại viết nên bài thơ rực rỡ và chữa lành nhất đời mình."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-18",
+      "globalNumber": 18,
+      "bookId": "quyen-1",
+      "chapterNumber": 18,
+      "section": "Phần II: Bài Ca Muôn Loài Và Ánh Nắng Cuối Đời",
+      "title": "Lời Giã Từ Bên Đền Nhỏ Portiuncula",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/canh-04-greccio-va-anh-mat-troi.png",
+      "summaryPoints": [
+        "Mùa thu năm 1226, biết chặng đường trần thế sắp khép lại, Phanxicô xin anh em khiêng mình rời đồi xuống lại ngôi đền nhỏ Portiuncula giữa rừng sồi dưới thung lũng.",
+        "Qua khúc ngoặt trên con đường dốc nhìn về những mái ngói đỏ thân quen, Phanxicô mù lòa nhờ xoay cáng hướng về phía quê hương để giơ tay chúc lành lần cuối cho thành phố Assisi.",
+        "Ngang qua San Damiano, Thánh Clara và các chị em nữ tu lặng lẽ ra cổng đặt tay tiễn biệt trong sự bình yên không nước mắt oán trách.",
+        "Về tới túp lều bên Portiuncula, chàng quây quần cùng các anh em bẻ một ổ bánh mì lớn chia cho từng người, dặn dò giữ gìn tình thương yêu và đọc thêm khổ thơ cuối về Chị Chết Thể Xác vào Bài Ca Anh Mặt Trời.",
+        "Chiều ngày 3 tháng Mười năm 1226, khi mặt trời lặn sau dãy núi Umbria, Phanxicô xin nằm xuống ngay trên nền đất trần tay trắng như ngày bước khỏi quảng trường xưa, thanh thản nhắm mắt giữa tiếng hát nhỏ nhẹ của các huynh đệ.",
+        "Điểm nhấn: Khép lại cuộc đời Thánh Phanxicô bằng một hình ảnh tròn đầy, không bi lụy mà nhẹ nhõm — trở về với Mẹ Đất, với ánh sáng và tiếng chim ca vĩnh cửu."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-01",
+      "globalNumber": 19,
+      "bookId": "quyen-2",
+      "chapterNumber": 1,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Cậu Bé Dưới Bóng Sồi Cổ Xứ Leinster",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-columban-vuot-bien.png",
+      "summaryPoints": [
+        "Tại vùng đất xanh Leinster trên hòn đảo Ireland thế kỷ VI, một người phụ nữ sống trong ngôi nhà tường đá mái rơm dưới tán sồi già đang chờ ngày sinh nở.",
+        "Một đêm bên bếp lửa than bùn, bà mơ thấy một vầng mặt trời rực rỡ tách ra từ lòng mình, bay vọt lên cao tỏa muôn tia sáng vượt qua mặt biển tới những miền đất tối tăm xa xăm, trong đó có mười hai tia nắng lớn chụm thành hào quang dẫn đường.",
+        "Cậu bé chào đời được đặt tên là Columban (tiếng Latin nghĩa là \"Chú Bồ Câu Nhỏ\"). Lớn lên dưới bóng sồi cổ, cậu phụ cha mẹ cắt cỏ, gom than bùn, lùa cừu, nhưng say mê nhất là nghe tiếng sáo gỗ và những trang da cừu của các tu sĩ lữ hành.",
+        "Một chiều thu, thầy giáo già đi ngang qua bắt gặp cậu bé tám tuổi đang ngồi dưới gốc sồi, lấy cành cây khô vạch từng chữ Thánh Vịnh lên nền đất ẩm để giữ lại tiếng hát kẻo gió thổi bay.",
+        "Thầy giáo cảm động lấy bảng gỗ sáp và bút trâm bằng xương dạy cậu khắc chữ Latin. Suốt mùa đông bên bếp lửa kéo sợi, mẹ lặng lẽ ngắm con trai đọc thơ cổ mà chợt hiểu đôi cánh chú bồ câu nhỏ này sẽ bay đi rất xa.",
+        "Điểm nhấn: Gieo hình ảnh khởi nguyên giàu ánh sáng của vầng mặt trời và lòng yêu chữ nghĩa tự nhiên ngay từ tuổi thơ."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-02",
+      "globalNumber": 20,
+      "bookId": "quyen-2",
+      "chapterNumber": 2,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Bước Chân Qua Ngưỡng Cửa Mẹ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-columban-vuot-bien.png",
+      "summaryPoints": [
+        "Columban lớn thành chàng trai khôi ngô, vai rộng, trán cao, lòng ngày càng thôi thúc lên đường tìm thầy học đạo và sống cuộc đời hành hương.",
+        "Người mẹ góa chồng chỉ còn trông cậy vào cậu con trai duy nhất để sưởi ấm ngôi nhà đá mỗi mùa đông, nên mỗi lần con nhắc chuyện ra đi bà lại lặng lẽ khóc.",
+        "Một sáng đầu xuân sương trắng, Columban buộc túi hành trang gồm bánh yến mạch, sách Thánh Vịnh và cây gậy gỗ tần bì, quỳ xuống xin phép mẹ lên đường.",
+        "Người mẹ hoảng hốt khóc nức nở, chạy tới nằm sấp chắn ngang ngay bậc ngưỡng cửa đá xám, tuyên bố nếu con đi thì phải bước qua thân xác mẹ.",
+        "Giằng xé giữa tình mẫu tử và tiếng gọi thiêng liêng (\"Ai yêu cha mẹ hơn Ta...\"), Columban nghẹn ngào hứa sẽ cầu nguyện cho mẹ mỗi ngày nơi phương xa, rồi nén nước mắt bước nhẹ qua ngưỡng cửa, đi thẳng về phía bắc không quay đầu lại.",
+        "Điểm nhấn: Khắc họa sự dứt khoát đầy đau đớn nhưng cần thiết của người mang lý tưởng lớn khi rời khỏi vòng tay êm ấm đầu đời."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-03",
+      "globalNumber": 21,
+      "bookId": "quyen-2",
+      "chapterNumber": 3,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Hòn Đảo Tu Viện Trên Hồ Lough Erne",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-columban-vuot-bien.png",
+      "summaryPoints": [
+        "Columban đi bộ nhiều ngày về miền tây bắc Ireland tới bờ hồ Lough Erne phẳng lặng như gương bạc và được tu sĩ chèo thuyền đón sang đảo nhỏ Cleenish.",
+        "Thầy Sinell tóc bạc tinh anh đón chàng vào ở trong túp lều đá mái lau, bắt đầu nhịp sống vừa lao động chân tay vừa học sâu Kinh Thánh và văn chương cổ.",
+        "Sáng sớm các tu sĩ nhổ cỏ vườn, đánh lưới cá rô hồ, bổ củi; trưa và chiều ngồi dưới hiên gỗ học tiếng Latin, luật thơ và kỹ thuật cạo nhẵn da bê để chép sách.",
+        "Ban đêm dưới ngọn đèn mỡ cừu, Columban miệt mài viết thơ ca ngợi ánh sáng và biên soạn sách giảng giải Thánh Vịnh bằng mực bồ hóng nhựa sồi khiến thầy Sinell khâm phục.",
+        "Một đêm mưa, thầy Sinell đặt tay lên vai nhắc chàng rằng chữ nghĩa đẹp nếu chỉ giấu trên trang da thì như thóc cất trong chum kín — một ngày nào đó phải mang ra gieo giữa gió lạnh đất cằn.",
+        "Điểm nhấn: Cho thấy đời sống học tập kiên trì và lời tiên tri về sứ mệnh mang tri thức ra ngoài biên giới đảo quê hương."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-04",
+      "globalNumber": 22,
+      "bookId": "quyen-2",
+      "chapterNumber": 4,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Tiếng Sóng Bắc Hải Tại Tu Viện Bangor",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-columban-vuot-bien.png",
+      "summaryPoints": [
+        "Rời đảo hồ êm ả, Columban tìm tới đại tu viện Bangor bên bờ Biển Bắc lạnh giá, nơi Viện phụ Comgall nổi tiếng vừa nhân hậu sâu sắc vừa giữ kỷ luật sắt đá.",
+        "Suốt nhiều năm tại đây, chàng nhổ gai trên đồng sỏi đá đến rớm máu tay, chịu rét buốt mùa đông bên giếng nước đóng băng và dạy học cho các chú tiểu nhỏ tuổi.",
+        "Ngoài bốn mươi tuổi, đứng trên mỏm đá nhìn qua làn sóng xám bạc phía đông, Columban khao khát bước vào \"cuộc hành hương trắng\" — rời bỏ quê hương vĩnh viễn sang lục địa châu Âu hoang tàn sau chiến tranh.",
+        "Trong phòng nhỏ của Viện phụ, Comgall thoáng buồn vì muốn giữ chàng làm người kế vị ở Bangor, hỏi chàng có chắc muốn đổi mái nhà ấm lấy rừng sâu đầy sói dữ và triều đình xa lạ.",
+        "Columban đáp rằng con tàu gỗ không sinh ra để nằm mãi trên bến cạn; Comgall xúc động ôm lấy học trò, đồng ý và cho phép chàng chọn mười hai bạn đồng hành cùng lên đường.",
+        "Điểm nhấn: Đề cao sự rèn luyện bền bỉ làm nền tảng cho lòng can đảm rời bỏ vùng an toàn."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-05",
+      "globalNumber": 23,
+      "bookId": "quyen-2",
+      "chapterNumber": 5,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Mười Hai Người Bạn Trên Chiếc Thuyền Da Bò",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/canh-05-columban-vuot-bien.png",
+      "summaryPoints": [
+        "Columban chọn mười hai anh em tin cậy nhất, trong đó có Attala điềm đạm, Sigisbert kiên nghị, Donatus trầm lặng và chàng Gall cao lớn giỏi ngôn ngữ và đan lưới.",
+        "Hành trang cả đoàn không có tiền bạc hay vũ khí, chỉ có bánh mì khô, ít muối, rìu chặt gỗ, sách chép tay bọc da và mười ba cây gậy gỗ tần bì.",
+        "Trong sương mù vịnh Bangor, toàn thể tu viện hát Thánh Vịnh tiễn đưa họ bước lên hai chiếc thuyền curragh khung gỗ liễu bọc da bò phết hắc ín.",
+        "Ra khơi gặp sóng dữ cao bằng mái nhà hất tung thuyền mỏng manh; giữa nỗi sợ hãi của các tu sĩ trẻ, Columban đứng vững ở lái thuyền cất tiếng hát Latin át tiếng gió để giữ nhịp chèo cho cả đoàn.",
+        "Sau nhiều ngày đêm lênh đênh trong sương mù lạnh giá, họ nghe tiếng hải âu và cập bến bờ cát trắng bán đảo Brittany (xứ Gaul), quỳ chạm trán tạ ơn trên đất liền châu Âu.",
+        "Điểm nhấn: Biểu tượng con thuyền da bò nhỏ bé nhưng vững chãi nhờ niềm tin, tình huynh đệ và nhịp hát hòa hợp."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-06",
+      "globalNumber": 24,
+      "bookId": "quyen-2",
+      "chapterNumber": 6,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Khu Rừng Hoang Tàn Quanh Phế Tích Annegray",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-annegray-va-con-gau.png",
+      "summaryPoints": [
+        "Mười ba tu sĩ tóc cạo nửa vầng trán, mặc áo len nâu thô chống gậy đi bộ xuyên qua các cánh rừng nguyên sinh xứ Gaul.",
+        "Nhà vua vùng đông bắc trọng tài đức mời Columban ở lại triều đình hưởng bổng lộc, nhưng ông từ chối và chỉ xin một vùng đất hoang vu nhất để tự tay vỡ đất cầu nguyện.",
+        "Họ leo lên chân núi Vosges tới phế tích pháo đài La Mã cổ Annegray — nơi tường đá đổ nát, gai mâm xôi và tầm ma mọc cao quá đầu, không có một luống cày hay xóm làng gần kề.",
+        "Những tuần đầu lương thực cạn sạch, cả đoàn phải hái rau dại đắng và luộc vỏ non cây dẻ, cây sồi cầm hơi; một tu sĩ kiệt sức sốt cao nằm trên ổ rơm.",
+        "Columban cùng anh em nhịn ăn cầu nguyện suốt ba ngày; tới ngày thứ ba, một người lạ bỗng thồ ngựa chở đầy bánh mì ấm và đậu khô tìm lên phế tích vì đêm qua nghe lòng thôi thúc có người thiện lành đang đói.",
+        "Điểm nhấn: Khởi đầu gian khổ không làm nản lòng người mở đường; chia sẻ niềm tin giữa cơn cùng quẫn luôn mở ra cánh cửa bất ngờ."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-07",
+      "globalNumber": 25,
+      "bookId": "quyen-2",
+      "chapterNumber": 7,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Con Gấu Trong Hang Đá Và Bầy Sói Rừng Sâu",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-annegray-va-con-gau.png",
+      "summaryPoints": [
+        "Columban giữ thói quen mỗi tuần vào sâu trong rừng núi tĩnh tâm một mình, chỉ mang ít bánh mì khô.",
+        "Một chiều mưa phùn lạnh buốt, ông tìm thấy một hang đá khô ráo nhưng vừa bước vào thì chạm trán một con gấu nâu khổng lồ gầm vang bước ra.",
+        "Không lùi bước hay giơ gậy dọa nạt, Columban điềm tĩnh chào \"anh Gấu\", nhẹ nhàng xin nhường lại hang nhỏ làm nơi cầu nguyện và hứa anh em không bao giờ hại dòng dõi gấu; con gấu lặng lẽ cụp tai rời hang đi vào rừng.",
+        "Mùa đông khác, khi tuyết phủ trắng rừng, Columban đang đi bộ trở về Annegray thì bị mười hai con sói đói gầy trơ xương vây tròn giữa lối mòn.",
+        "Ông bình thản đứng yên, gọi chúng là \"những người anh em của rừng tuyết\" và bảo nếu không được phép làm hại thì hãy quay về rừng; cả bầy sói khịt mũi chạm gấu áo ông rồi lặng lẽ rút lui vào màn tuyết.",
+        "Điểm nhấn: Sức mạnh thật sự của sự bình an nội tâm: không sợ hãi và không thù địch khiến ngay cả thú dữ cũng lùi bước."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-08",
+      "globalNumber": 26,
+      "bookId": "quyen-2",
+      "chapterNumber": 8,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Nguồn Suối Luxeuil Và Tu Viện Giữa Ngàn Thông",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-annegray-va-con-gau.png",
+      "summaryPoints": [
+        "Danh tiếng về đời sống thanh sạch ở Annegray thu hút hàng chục thanh niên quý tộc, nông dân và cựu binh tới xin nhập học khiến phế tích cũ chật chội.",
+        "Columban dẫn anh em đi xuôi về phía tây nam qua rừng thông, tìm thấy thung lũng rộng đẹp tên Luxeuil với những mạch suối nước nóng La Mã cổ không đóng băng mùa đông.",
+        "Giữa khu rừng rậm quanh suối ngổn ngang các pho tượng đá cổ xưa nơi dân vùng lén tới cúng tế trong sợ hãi.",
+        "Dưới sự dẫn dắt của Columban, Gall và anh em dọn sạch bệ thờ hoang tàn, dùng đá cũ xây nền thánh đường, dựng nhà gỗ sồi, đào mương dẫn nước và khai khẩn đồng lúa mì.",
+        "Columban chia việc công bằng (làm ruộng, đóng cối xay nước, rèn cuốc liềm, chép sách) và chính ông cũng cầm liềm, vác gỗ cùng anh em; dân làng xung quanh dần hết sợ hãi, tới học chữ và chữa bệnh bằng thảo dược.",
+        "Điểm nhấn: Biến nơi hoang tàn sợ hãi thành cộng đồng lao động, học tập và chữa lành ấm áp."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-09",
+      "globalNumber": 27,
+      "bookId": "quyen-2",
+      "chapterNumber": 9,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Phép Lạ Lúa Mì Mùa Mất Mùa Và Chú Quạ Đen",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-annegray-va-con-gau.png",
+      "summaryPoints": [
+        "Năm hạn hán và mưa đá làm mất mùa khắp vùng Vosges, kho lúa nuôi hàng trăm miệng ăn ở Luxeuil cạn sạch chỉ còn đúng một bao bột mạch cuối cùng.",
+        "Columban không giữ lại phòng thân mà bảo người giữ kho nhào hết bột làm bánh chia phần ngon nhất cho người nghèo và khách lỡ đường gõ cửa.",
+        "Sáng hôm sau, một đoàn xe bò chất đầy lúa mì vàng óng từ một vị bá tước vùng xuôi bất ngờ tiến vào cổng, cứu cả tu viện và dân nghèo vượt qua nạn đói.",
+        "Trong một buổi trưa khác ở sân Luxeuil, Columban tháo đôi găng tay da cừu đặt trên tảng đá để vào cầu nguyện thì bị một chú quạ đen sà xuống quắp mất một chiếc bay lên ngọn thông cao.",
+        "Thay vì để học trò ném đá đuổi chim, Columban chắp tay gọi to bảo chú quạ trả lại găng để chiều còn cuốc đất kẻo mất phần vụn bánh mì; chú quạ lập tức bay xuống đặt trả chiếc găng vào đúng chỗ cũ.",
+        "Điểm nhấn: Kết hợp bài học về lòng hào phóng không tính toán với nét hài hước thân thương giữa con người và chim muông."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-10",
+      "globalNumber": 28,
+      "bookId": "quyen-2",
+      "chapterNumber": 10,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Con Nai Rừng Và Thợ Săn Lạc Lối",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/canh-06-annegray-va-con-gau.png",
+      "summaryPoints": [
+        "Mùa thu lá vàng rực rỡ ở rừng Vosges, tiếng tù và săn bắn của các quý tộc thường làm muôn thú rừng hoảng loạn.",
+        "Một buổi sáng, khi các tu sĩ đang quét lá trước sân, một con nai rừng tuyệt đẹp thở hổn hển lao ra từ bụi rậm, chạy thẳng tới rạp mình nằm nép sát vào vạt áo nâu của Columban.",
+        "Columban cúi xuống vuốt ve trấn an con vật, ngay lúc cả đàn chó săn hung dữ cùng viên quý tộc giương cung lao ầm ầm từ bìa rừng tới.",
+        "Columban chỉ giơ nhẹ bàn tay nói \"Dừng lại!\" — lập tức cả bầy chó phanh gấp trượt dài trên lá khô, đứng run rẩy trước một ranh giới vô hình không dám bước tới.",
+        "Viên quý tộc kinh ngạc quất roi vô ích, rồi bỗng nguội cơn hăng máu, buông cung tháo mũ sắt cúi chào vị viện phụ và thề từ nay không bao giờ săn bắn trong rừng quanh tu viện nữa; con nai dụi mũi cảm ơn rồi phóng về đại ngàn.",
+        "Điểm nhấn: Lòng nhân hậu che chở kẻ yếu thế có sức mạnh cảm hóa cả bạo lực săn đuổi."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-11",
+      "globalNumber": 29,
+      "bookId": "quyen-2",
+      "chapterNumber": 11,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Tiếng Chuông Lao Động Ở Fontaines",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-luxeuil-va-besancon.png",
+      "summaryPoints": [
+        "Khi số tu sĩ vượt quá hai trăm người, Columban đi thêm về phía bắc lập tu viện thứ ba tại thung lũng nhiều mạch nước ngọt đặt tên là Fontaines (\"Những Nguồn Suối\").",
+        "Ông dạy nếp sống cân bằng mỗi ngày giữa cầu nguyện, đọc sách chép thư và lao động chân tay tại xưởng mộc, xưởng rèn, đồng ruộng.",
+        "Một mùa thu, lúa mạch đã chín vàng ngoài đồng nhưng hầu hết tu sĩ ở Fontaines bất ngờ ngã bệnh sốt nặng nằm liệt giường đúng lúc mây bão đen kịt kéo tới.",
+        "Columban từ Luxeuil sang kêu gọi \"các chiến sĩ đồng ruộng\" hãy đứng dậy cầm liềm theo ông ra đồng cứu vụ mùa cho người nghèo mùa đông tới.",
+        "Noi gương thầy tóc bạc đi đầu, từ Theudegisil tới các tu sĩ ốm nặng đều gượng dậy cầm liềm, các chú tiểu chạy theo bó lúa; hơi ấm lao động chung vai khiến cơn sốt tan biến dần và toàn bộ mùa lúa được thu hoạch an toàn trước khi mưa ập xuống.",
+        "Điểm nhấn: Ý chí tập thể và mục đích phục vụ cộng đồng có sức mạnh đánh thức sinh lực vượt qua bệnh tật."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-12",
+      "globalNumber": 30,
+      "bookId": "quyen-2",
+      "chapterNumber": 12,
+      "section": "Phần I: Từ Đảo Xanh Leinster Tới Rừng Già Vosges",
+      "title": "Lời Dạy Giữa Đêm Gió Núi",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-luxeuil-va-besancon.png",
+      "summaryPoints": [
+        "Sau khi ba tu viện Annegray, Luxeuil và Fontaines đứng vững, Columban soạn bản quy tắc sống chắt lọc từ trải nghiệm thực tế.",
+        "Một đêm tuyết rơi dày ngoài sân, trong gian phòng họp ấm ánh lửa lò sưởi và nến sáp ong, ông giảng cho các học trò trẻ về ba sức mạnh lớn nhất của người hành hương: lời nói thật, đôi tay sạch và trái tim không sợ hãi.",
+        "Chú tiểu Donatus rụt rè hỏi vì sao không thể nói khéo một chút để tránh phiền toái với kẻ mạnh.",
+        "Columban giải thích bằng ẩn dụ: một lời nói dối nhỏ giống như vết nứt mảnh bằng sợi tóc trên thân thuyền da bò — trên cạn chẳng ai thấy, nhưng ra giữa biển động sẽ làm chìm cả con thuyền.",
+        "Ông dặn học trò sau này dù đứng trước vua chúa đội vương miện vàng cũng phải giữ lòng khiêm nhường như đất dưới chân nhưng cột sống ngay thẳng như cây thông trên đỉnh núi.",
+        "Điểm nhấn: Trang bị bản lĩnh đạo đức cốt lõi cho các tu sĩ trẻ và chuẩn bị tâm thế cho xung đột sắp tới với triều đình Burgundy."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-13",
+      "globalNumber": 31,
+      "bookId": "quyen-2",
+      "chapterNumber": 13,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Thái Hậu Brunhilda Và Lâu Đài Burgundy",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-luxeuil-va-besancon.png",
+      "summaryPoints": [
+        "Vương quốc Burgundy do vua trẻ Theuderic đệ Nhị trị vì, nhưng quyền lực thực sự nằm trong tay bà nội tham vọng là Thái hậu Brunhilda.",
+        "Khác với các cận thần nịnh bợ, Columban nhiều lần thẳng thắn khuyên vua Theuderic sống thủy chung, cưới hoàng hậu chính danh và cai trị công bằng khiến Brunhilda căm ghét.",
+        "Khi Columban ghé qua trang viên hoàng gia ở Bourcheresse, Brunhilda mặc gấm đỏ đội trâm vàng dắt bốn đứa con ngoài giá thú của nhà vua ra, ép ông đặt tay chúc phúc cho chúng kế vị ngai vàng.",
+        "Đứng giữa đại sảnh lộng lẫy trong chiếc áo len nâu thô, Columban thương cảm bốn đứa trẻ vô tội nhưng thẳng thắn từ chối ban lời chúc giả dối và nói rõ chúng sẽ không lên ngôi vì sinh ra trái luật ngay thẳng.",
+        "Thái hậu tím mặt gầm gừ đe dọa; ngay khi Columban bước qua thềm đá ra về, cả lâu đài rung chuyển làm cốc bạc rơi loảng xoảng xuống sàn, mở đầu cuộc trả thù của hoàng gia.",
+        "Điểm nhấn: Cuộc đối đầu trực diện giữa quyền lực cung đình kiêu ngạo và tiếng nói lương tri không thỏa hiệp."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-14",
+      "globalNumber": 32,
+      "bookId": "quyen-2",
+      "chapterNumber": 14,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Bữa Tiệc Bị Đổ Vỡ Và Chiếc Đèn Tắt Trong Đêm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-luxeuil-va-besancon.png",
+      "summaryPoints": [
+        "Thái hậu Brunhilda cắt đứt nguồn tiếp tế của dân chúng lên Luxeuil và xúi vua Theuderic kéo quân lên tu viện hạch sách.",
+        "Nhà vua sai bày bàn tiệc sang trọng với bình rượu bạc và thịt quay giữa sân tu viện để mua chuộc hoặc ép Columban khuất phục, nhưng ông từ chối lễ vật từ bàn tay bất công.",
+        "Ngay sau lời từ chối, các vò rượu và đĩa tiệc bỗng tự vỡ tung đổ tràn xuống nền đá khiến vua Theuderic hoảng sợ rút lui, nhưng ít tuần sau vẫn nghe lời bà nội sai sĩ quan Baudulf dẫn lính lên bắt giữ ông.",
+        "Đêm tối đen như mực, Columban bảo các tu sĩ vào nhà thờ cầu nguyện còn mình ngồi đọc sách ngay giữa sân trước nhà nguyện.",
+        "Toán lính cầm đuốc chạy sầm sập ngang qua đầu gối ông mà mắt như bị mù không hề nhìn thấy; thương học trò có thể bị vạ lây đổ máu, Columban tự đứng dậy bước ra vòng ánh đuốc nhận diện để bị bắt giữ.",
+        "Điểm nhấn: Làm nổi bật phẩm chất hy sinh của người thầy: bị bắt giữ không vì bất lực mà vì tự nguyện che chở cộng đồng."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-15",
+      "globalNumber": 33,
+      "bookId": "quyen-2",
+      "chapterNumber": 15,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Đêm Ngục Tù Tại Thành Besançon",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/canh-07-luxeuil-va-besancon.png",
+      "summaryPoints": [
+        "Toán lính giải Columban tới pháo đài cổ Besançon bên sông Doubs và nhốt xuống căn hầm đá lạnh lẽo tối tăm.",
+        "Nghe tiếng xiềng xích va chạm từ góc tối, Columban tiến lại gần làm quen, chia mẩu bánh mì khô cuối cùng và hát Thánh Vịnh sưởi ấm cho hàng chục tù nhân tuyệt vọng.",
+        "Nghe ông lắng nghe và khuyên nhủ buông bỏ hận thù làm lại cuộc đời lương thiện, nhiều người tù bật khóc ăn năn.",
+        "Lúc bình minh, khi Columban chạm tay cầu nguyện vào các vòng cùm sắt, xiềng xích bỗng tự bật mở rơi xuống nền đá; thay vì bỏ trốn, cả đoàn tù nhân lặng lẽ theo ông lên nhà thờ lớn trên đồi xin tha thứ.",
+        "Viên cai ngục hốt hoảng chạy theo tưởng có bạo loạn, nhưng chứng kiến cảnh hòa bình ấy và việc Columban tự nguyện quay lại hầm đá giữ chữ tín chờ sắc lệnh chính thức, cả thành Besançon đều kính phục.",
+        "Điểm nhấn: Ánh sáng cảm hóa từ bên trong ngục tối và bài học về lòng tự trọng, giữ chữ tín ngay cả với lính gác."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-16",
+      "globalNumber": 34,
+      "bookId": "quyen-2",
+      "chapterNumber": 16,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Cuộc Chia Tay Đẫm Nước Mắt Ở Cổng Tu Viện",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-nantes-va-song-rhine.png",
+      "summaryPoints": [
+        "Lo ngại ảnh hưởng của Columban ngày càng lớn, Thái hậu Brunhilda ra lệnh trục xuất vĩnh viễn ông ra hải cảng phía tây để đẩy về Ireland.",
+        "Triều đình cho phép ông ghé lại Luxeuil từ biệt lần cuối, nhưng ra lệnh chỉ người Ireland và vùng Brittany được đi theo, còn toàn bộ môn đệ sinh trên đất Gaul buộc phải ở lại.",
+        "Hơn hai trăm tu sĩ từ Annegray, Luxeuil và Fontaines tụ họp chật sân, ôm gấu áo và cây gậy của thầy khóc nức nở vì sợ mất ngọn đèn giữa rừng sâu.",
+        "Columban ôm chặt Attala — người được giao trọng trách ở lại dìu dắt anh em — dặn các con đừng khóc như người hết hy vọng, hứa sẽ luôn ở lại trong từng luống cày và tiếng chuông chiều.",
+        "Gall và hơn chục anh em đồng hương Ireland khoác túi đứng sau thầy bước qua cổng gỗ; hàng trăm cánh tay vẫy chào qua màn sương trắng xóa khi tiếng hát cầu bình an vang vọng núi rừng.",
+        "Điểm nhấn: Khoảnh khắc chia ly xúc động và sự trao truyền trách nhiệm cho thế hệ kế tiếp tại xứ Gaul."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-17",
+      "globalNumber": 35,
+      "bookId": "quyen-2",
+      "chapterNumber": 17,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Dọc Sông Loire Đến Cảng Biển Nantes",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-nantes-va-song-rhine.png",
+      "summaryPoints": [
+        "Đoàn áp giải dẫn Columban và các bạn đi bộ hàng trăm dặm đường thu dọc theo dòng sông Loire hiền hòa về phía Đại Tây Dương.",
+        "Dù bị canh chừng gắt gao và bị cấm tiếp xúc, dọc đường ở Orléans các bà mẹ vẫn lén gửi bánh mì táo chín qua lính gác, còn một người phụ nữ Syria chạy ra mời nước mát và nhắn nhủ \"cả đất trời là nhà của người ngay thẳng\".",
+        "Tới Tours, Columban xin phép ghé cầu nguyện tại thánh đường cổ bên mộ Thánh Martin — vị thánh từng cắt đôi áo choàng đỏ trong bão tuyết — cảm thấy như được tiếp thêm ngọn lửa ấm.",
+        "Đáp lời mỉa mai của một viên quan địa phương, Columban ví mình như chiếc bình sứ bị làm vỡ vì ganh ghét nhưng nước trong lành bên trong sẽ chảy ra tưới mát những cánh đồng xa xôi hơn.",
+        "Đoàn tới hải cảng Nantes bên cửa biển mặn nồng gió muối, nơi một chiếc thuyền buôn đã thuê sẵn chờ đưa họ rời lục địa châu Âu; trước khi lên tàu, ông viết thư dặn Attala giữ hòa thuận ở Luxeuil.",
+        "Điểm nhấn: Giữ vững phẩm cách bình thản trong cảnh lưu đày và kết nối mạch ngầm với Thánh Martin thành Tours."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-18",
+      "globalNumber": 36,
+      "bookId": "quyen-2",
+      "chapterNumber": 18,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Cơn Bão Biển Trả Thuyền Về Bờ Đất Liền",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-nantes-va-song-rhine.png",
+      "summaryPoints": [
+        "Columban và nhóm tu sĩ bước lên con tàu buôn chở đầy lương thực rời bến Nantes hướng về biển tây; viên sĩ quan hộ tống quay về báo công.",
+        "Đứng nơi đuôi tàu, Columban lặng lẽ cầu xin nếu công việc trên lục địa chưa xong thì chính gió biển hãy tự nói lên ý muốn của mình.",
+        "Chưa đầy nửa ngày ra khơi, một cơn bão dữ dội bất ngờ nổi lên suốt ba ngày ba đêm với những luồng gió ngược thổi thốc từ ngoài khơi đẩy lùi con tàu về lại đất liền.",
+        "Rạng sáng ngày thứ tư, một con sóng khổng lồ nhấc bổng con tàu đặt êm ru vào bãi cát cạn bên cửa sông Loire rồi thủy triều rút nhanh để tàu mắc cạn nguyên vẹn trên cát khô.",
+        "Viên thuyền trưởng kinh hãi van xin Columban bước xuống bờ vì không dám chống ý Trời; ngay khi các tu sĩ vừa chạm chân xuống cát, biển bỗng êm ả và thủy triều nâng tàu ra khơi bình yên, mở lại cánh cửa hướng đông cho đoàn hành hương.",
+        "Điểm nhấn: Bước ngoặt kỳ diệu khẳng định sứ mệnh của Columban gắn liền với lục địa châu Âu chứ không phải quay về nghỉ ngơi trên đảo cũ."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-19",
+      "globalNumber": 37,
+      "bookId": "quyen-2",
+      "chapterNumber": 19,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Đón Tiếp Ở Triều Đình Phương Bắc",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-nantes-va-song-rhine.png",
+      "summaryPoints": [
+        "Thoát khỏi tàu lưu đày, Columban công khai chống gậy đi lên phương bắc tới triều đình Neustria của vua Clothar đệ Nhị.",
+        "Nhà vua trọng thị tiếp đãi ông như thượng khách, ngỏ ý cấp đất dựng một tu viện lớn hơn cả Luxeuil nếu ông chịu ở lại Neustria.",
+        "Columban cảm ơn nhưng từ chối vì lòng vẫn hướng về vùng đất bên sông Rhine, đồng thời tiên tri rằng nếu nhà vua giữ công bằng thì chẳng bao lâu cả ba vương quốc người Frank sẽ quy về một mối hòa bình dưới tay ông.",
+        "Được cấp ngựa thồ, lương thực và giấy thông hành, đoàn tiến sang thành Metz thuộc Austrasia — nơi một số môn đệ cũ từ vùng Vosges bất ngờ lặn lội tìm tới đoàn tụ trong đêm lửa trại mừng rỡ.",
+        "Vua Theodebert đệ Nhị tặng đoàn một chiếc thuyền gỗ vững chắc và bản đồ da cừu; Columban đặt tay lên dòng sông Rhine, quyết định đi ngược dòng lên tận đầu nguồn núi cao.",
+        "Điểm nhấn: Phần thưởng tinh thần sau bão tố: sự trân trọng của các minh quân phương Bắc và niềm vui hội ngộ thầy trò."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-20",
+      "globalNumber": 38,
+      "bookId": "quyen-2",
+      "chapterNumber": 20,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Ngược Dòng Sông Rhine Bằng Thuyền Độc Mộc",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/canh-08-nantes-va-song-rhine.png",
+      "summaryPoints": [
+        "Khởi hành từ thành cổ Mainz, Columban, Gall và anh em xuống chiếc thuyền gỗ dài đục từ thân sồi, buộc vải dầu che cho những quyển sách quý rồi chèo ngược dòng sông Rhine chảy xiết.",
+        "Hai bên bờ là vách đá dựng đứng phủ rừng rậm và tháp canh La Mã đổ nát; dòng nước xoáy lạnh buốt khiến vai các tu sĩ bỏng rát và lòng bàn tay phồng rộp rớm máu.",
+        "Tới những đoạn thác ghềnh hiểm trở, cả đoàn nhảy xuống nước lạnh tới thắt lưng quàng dây kéo thuyền; một lần dây đứt, Gall nhanh nhẹn giữ thăng bằng giúp thuyền thoát va đá ngầm.",
+        "Giữa lúc kiệt sức, Columban cất cao giọng hát vang bài Khúc Ca Người Chèo Thuyền bằng tiếng Latin dội vào vách đá, cổ vũ cả đoàn giữ nhịp tay chèo đều đặn khiến dân làng trên đồi chạy ra nhìn kinh ngạc.",
+        "Đêm xuống họ kéo thuyền lên bãi cát nướng cá sông Gall đánh được, nghe thơ cổ dưới trời sao trước khi ngủ, tiến dần từ Mainz qua Strassburg, Basel tới vùng thượng nguồn núi tuyết.",
+        "Điểm nhấn: Vẻ đẹp hào sảng của lao động bền bỉ và sức mạnh nâng đỡ tinh thần của âm nhạc khi đi ngược dòng đời."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-21",
+      "globalNumber": 39,
+      "bookId": "quyen-2",
+      "chapterNumber": 21,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Ngôi Làng Tuggen Và Cuộc Rửa Tội Cho Hồ Nước",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/canh-09-ho-constance-va-gall.png",
+      "summaryPoints": [
+        "Rẽ theo nhánh sông Limmat vào hồ Zurich, đoàn cập bến gỗ của làng Tuggen nơi người Alemanni sinh sống giữa lau sậy và đầm lầy.",
+        "Nhờ tài học ngôn ngữ nhanh nhạy, chỉ sau vài ngày Gall đã nói trôi chảy tiếng Alemanni và tối tối ngồi bên bếp lửa kể chuyện hòa bình cho dân làng nghe.",
+        "Cuối tuần, dân làng tụ tập bên bãi cỏ đốt lửa rực rỡ, đặt một thùng gỗ sồi khổng lồ chứa bia lúa mạch và đầu thú rừng làm lễ tế thần chiến tranh Wodan trong tiếng hò hét hung dữ.",
+        "Bức xúc trước nghi lễ mê tín làm trẻ nhỏ sợ hãi, Columban thổi tắt lửa lễ cầu bình an cho mặt hồ, còn Gall vung gậy đập vỡ toang thùng bia gỗ khiến rượu đổ tràn ra đất.",
+        "Dân làng nổi giận vớ gậy gộc giáo mác đòi đánh chết nhóm khách lạ; Columban ngăn môn đệ chống trả, nhắc Gall rằng trái tim con người không mở ra bằng cách đập vỡ thùng gỗ của họ, rồi lặng lẽ chèo thuyền rút lui trong đêm trăng.",
+        "Điểm nhấn: Bài học đắt giá về sự nóng vội: nhiệt thành thiếu kiên nhẫn có thể đóng sập cánh cửa đối thoại."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-22",
+      "globalNumber": 40,
+      "bookId": "quyen-2",
+      "chapterNumber": 22,
+      "section": "Phần II: Cuộc Lưu Đày Giữa Giông Bão Và Dòng Sông Rhine",
+      "title": "Đêm Đốt Đuốc Tại Arbon Và Bờ Hồ Constance",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/canh-09-ho-constance-va-gall.png",
+      "summaryPoints": [
+        "Rời hồ Zurich đi bộ nhiều ngày về phía đông bắc, đoàn hành hương tới trước mặt hồ mênh mông xanh ngắt mang tên Hồ Constance (Bodensee) phản chiếu đỉnh núi tuyết xa xa.",
+        "Tại thị trấn tường đá cổ Arbon trên bờ tây nam hồ, vị linh mục hiền hậu tên Willimar mở cửa đón tiếp nồng nhiệt, nấu nước thảo dược cho họ ngâm chân và dọn bánh mì ấm, phô mai, cá hồi nướng.",
+        "Sau giấc ngủ bình yên hiếm hoi, sáng hôm sau cha Willimar chỉ tay qua mặt hồ sang bờ đông nam giới thiệu thị trấn cổ Bregenz — nơi có ngôi nhà nguyện Thánh Aurelia bỏ hoang và ba pho tượng đồng mạ vàng.",
+        "Columban quyết định sang Bregenz, bảo anh em sửa mái chèo và đan lưới mới.",
+        "Cha Willimar chuẩn bị lương khô, dầu đèn và cử hai tay chèo giỏi ở Arbon đưa đoàn vượt hồ; đêm xuống, những ngọn đuốc nhựa thông cắm trên mũi thuyền soi sáng mặt nước Bodensee đầy sao.",
+        "Điểm nhấn: Khoảng nghỉ ấm áp của tình hiếu khách trước khi bước vào chặng đường mới bên Hồ Constance."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-23",
+      "globalNumber": 41,
+      "bookId": "quyen-2",
+      "chapterNumber": 23,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Ba Tượng Đồng Vàng Bên Hồ Bregenz",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/canh-09-ho-constance-va-gall.png",
+      "summaryPoints": [
+        "Tới phế tích La Mã Bregenz, Columban và Gall thấy trong nhà nguyện Thánh Aurelia đổ nát dựng ba pho tượng đồng mạ vàng mà dân làng sợ hãi tôn thờ.",
+        "Rút kinh nghiệm từ Tuggen, lần này hai thầy trò không đập phá vội mà dành nhiều ngày giúp dân chài sửa thuyền, vá lưới, chữa vết thương cho trẻ nhỏ và trò chuyện bằng tiếng Alemanni thân thuộc.",
+        "Khi cả làng đã tin mến và tụ tập đông đủ, Columban nhẹ nhàng giải thích rằng tượng kim loại có mắt không thấy, có chân không tự bước, chẳng thể tạo ra đàn cá hay bầu trời sao.",
+        "Được dân làng đồng thuận, Gall gỡ ba pho tượng đồng rỗng khỏi tường đá, đập tan rồi mang ra mũi đất ném sâu xuống lòng hồ Bodensee.",
+        "Hôm sau, tu sĩ và thanh niên làng cùng lợp lại mái gỗ thông cho nhà nguyện; Gall đan lưới đánh đầy giỏ cá hồi bạc chia cho mọi nhà, còn Columban trồng vườn cây táo lê và kể chuyện cổ tích cho trẻ em.",
+        "Điểm nhấn: Minh họa sự trưởng thành trong cách ứng xử: dùng tình bạn và lý lẽ hiền hòa thay vì nóng nảy cưỡng ép."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-24",
+      "globalNumber": 42,
+      "bookId": "quyen-2",
+      "chapterNumber": 24,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Giọng Gọi Trong Đêm Gió Lạnh Trên Hồ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/canh-09-ho-constance-va-gall.png",
+      "summaryPoints": [
+        "Gần ba năm sống yên bình tại Bregenz với tiếng chuông nhà nguyện, vườn táo non và lớp học chữ cho trẻ con Alemanni trôi qua nhanh chóng.",
+        "Mùa đông thứ ba, gió lạnh từ núi tuyết Alps mang sương mù trắng đục phủ kín mặt hồ Bodensee.",
+        "Một đêm khuya khi Gall ra bờ hồ trông lưới cá bên ánh đèn dầu, từ đỉnh núi và mặt nước tối đen bỗng vang lên hai giọng hú rờn rợn bàn cách xua đuổi \"lão già cầu nguyện trên bờ và gã giữ lưới dưới nước\".",
+        "Gall chạy về báo tin; Columban bình tĩnh cho gióng chuông nửa đêm và dẫn toàn thể anh em đứng vòng tròn hát bài ca ánh sáng tới tận bình minh hồng rực.",
+        "Ít lâu sau có tin vua Theodebert đệ Nhị bị vua Theuderic và Thái hậu Brunhilda đánh bại; kẻ xấu quanh vùng bắt đầu trộm bò và đánh tu sĩ, khiến Columban nhận ra đã tới lúc phải vượt dãy Alps sang Ý.",
+        "Điểm nhấn: Kết hợp truyền thuyết sương gió hồ Bodensee với biến cố lịch sử thúc đẩy bước ngoặt cuối cùng vượt rặng Alps."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-25",
+      "globalNumber": 43,
+      "bookId": "quyen-2",
+      "chapterNumber": 25,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Cuộc Chia Tay Giữa Thầy Và Trò Gall",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/canh-09-ho-constance-va-gall.png",
+      "summaryPoints": [
+        "Khi cả đoàn sửa soạn hành lý rời Bregenz vượt núi tuyết, Gall bất ngờ ngã bệnh sốt rét rừng dữ dội, nằm run rẩy trên giường gỗ.",
+        "Columban vừa chăm sóc khăn ấm cháo nóng vừa nhận ra trong lòng Gall còn có tiếng gọi gắn bó sâu sắc với núi rừng và người dân Alemanni phương Bắc.",
+        "Có chút giận nhẹ của người thầy nghiêm khắc sợ trò ngại gian khổ, Columban hỏi thẳng xem cơn sốt có nằm ở nỗi luyến tiếc không muốn theo thầy nữa hay không.",
+        "Gall nghẹn ngào xin tha thứ, thưa chân không đứng dậy nổi và trái tim nghe tiếng gọi ở lại với dòng suối phương Bắc.",
+        "Gương mặt người thầy già dịu lại đầy xót xa; ông đặt tay chúc lành cho Gall ở lại nhưng nghiêm dặn chừng nào thầy còn sống thì đừng vội tự nhận làm thầy giảng lớn. Sau khi khỏi bệnh, Gall vào rừng dựng túp lều bên suối Steinach — khởi nguồn Tu viện St. Gall lừng danh.",
+        "Điểm nhấn: Khắc họa nét tâm lý rất thật giữa hai thầy trò: vừa thương yêu sâu nặng vừa có nỗi nghiêm khắc, giận hờn thoáng qua chờ ngày hóa giải."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-26",
+      "globalNumber": 44,
+      "bookId": "quyen-2",
+      "chapterNumber": 26,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Vượt Đèo Tuyết Trắng Trên Dãy Alps",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/canh-10-deo-alps-va-bobbio.png",
+      "summaryPoints": [
+        "Ngoài sáu mươi tuổi, Columban dẫn đầu đoàn người đi dọc thượng nguồn sông Rhine thu nhỏ dần vào các hẻm núi đá sâu hun hút.",
+        "Càng lên cao, rừng cây biến mất chỉ còn đá xám và biển tuyết trắng xóa trên lối mòn hẹp vắt bên vực thẳm của đèo Septimer; bão tuyết khiến người đi cách vài bước cũng mất dấu nhau.",
+        "Con lừa thồ những hòm sách da quý giá suýt trượt xuống vực đá trơn, cả đoàn phải níu dây thừng hò hét kéo lên giữa giá rét cắt thịt.",
+        "Những chiều không tìm nổi mái đá trú chân, họ đào hố trong tuyết nép sau tảng đá, chia nhau mẩu bánh mì cứng và ôm túi sách vào ngực giữ khỏi ướt băng tan.",
+        "Mỗi bình minh tím, Columban dậy sớm nhất gõ cây gậy tần bì lên băng làm nhịp động viên anh em tiến bước, cho tới sáng sương tan mở ra trước mắt đồng bằng Lombardy xanh mướt đầy cây ô liu và nắng ấm sông Po.",
+        "Điểm nhấn: Biểu tượng vượt ngưỡng giới hạn: đi qua mùa đông băng giá khắc nghiệt để bước vào mùa xuân nắng ấm đất Ý."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-27",
+      "globalNumber": 45,
+      "bookId": "quyen-2",
+      "chapterNumber": 27,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Triều Đình Thành Milan Và Nữ Hoàng Theodelinda",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/canh-10-deo-alps-va-bobbio.png",
+      "summaryPoints": [
+        "Đặt chân tới kinh thành Milan, Columban và đoàn môn đệ được vua Agilulf và Hoàng hậu Theodelinda — những bậc minh quân yêu chuộng tri thức và hòa bình — đích thân đón vào cung điện cẩm thạch.",
+        "Giữ nguyên chiếc áo len nâu cũ và cây gậy tần bì, Columban không xin vàng bạc tước vị mà chỉ trao tặng những bài thơ Latin và lời chúc bình an.",
+        "Hoàng hậu Theodelinda kính trọng mời ông ở lại Milan viết những bức thư sáng suốt gửi tới thành Rome giúp hàn gắn bất đồng và gìn giữ sự hiệp nhất.",
+        "Sau vài tháng ngồi trong thư viện hoàng cung đầy sách cổ và khu vườn cam hoa hồng, vị hành hương già lại nhớ tiếng suối reo và rừng tĩnh lặng.",
+        "Khi ông xin phép rời kinh thành tìm nơi ẩn dật cuối đời, vua Agilulf nghe lời cận vệ Jocundus bèn dâng tặng toàn bộ thung lũng rừng hạt dẻ Bobbio bên dòng sông Trebbia trong vắt thuộc dãy núi Apennines.",
+        "Điểm nhấn: Sự đền đáp xứng đáng ở chặng cuối đời khi bậc trí giả gặp được minh quân biết lắng nghe và trân trọng tri thức."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-28",
+      "globalNumber": 46,
+      "bookId": "quyen-2",
+      "chapterNumber": 28,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Dòng Suối Trong Thung Lũng Bobbio",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/canh-10-deo-alps-va-bobbio.png",
+      "summaryPoints": [
+        "Men theo dòng sông Trebbia trong thấy từng viên cuội đáy nước đi sâu vào dãy Apennines, đoàn người tới khúc quanh thung lũng Bobbio nơi có nhà thờ cổ Thánh Phêrô đổ nát giữa rừng hạt dẻ và hoa oải hương dại.",
+        "Dù đã ngoài sáu mươi lăm tuổi, Columban hăng hái như thời trẻ, cùng người học trò thân tín Attala vừa tìm đường sang đoàn tụ bắt tay đo móng đá và dựng lại mái ngói.",
+        "Một buổi sáng khi bốn tu sĩ lực lưỡng không khiêng nổi cây cột gỗ thông khổng lồ xuống dốc đá, Columban bước tới ghé vai chạm tay vào thân gỗ thì cây cột bỗng nhẹ tênh như cành liễu khô.",
+        "Người dân xóm núi cảm phục mang hạt dẻ rang, bánh mì và phô mai tới tiếp sức dựng cầu đá nhỏ qua suối, xưởng rèn và đặc biệt là một phòng chép sách rộng sáng nhất tu viện.",
+        "Thanh niên từ Milan, Pavia, Genoa kéo về theo học khiến Tu viện Bobbio trở thành ngọn hải đăng gìn giữ hàng trăm cuốn sách cổ quý giá của châu Âu thời Trung Cổ.",
+        "Điểm nhấn: Di sản trí tuệ bất tử của Columban: xây dựng thư viện và trường học giữa núi rừng để bảo tồn ánh sáng văn minh."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-29",
+      "globalNumber": 47,
+      "bookId": "quyen-2",
+      "chapterNumber": 29,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Hang Đá San Michele Và Ngọn Đèn Giữa Rừng Dẻ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/canh-10-deo-alps-va-bobbio.png",
+      "summaryPoints": [
+        "Khi Tu viện Bobbio đã vững vàng dưới sự điều hành hằng ngày của Attala, Columban rút lui lên ở tĩnh tâm tại một hang đá tự nhiên trên sườn núi rừng hạt dẻ mang tên San Michele.",
+        "Cửa hang quay mặt về phía mặt trời mọc, trước cửa có tảng đá phẳng như chiếc bàn và tiếng suối nhỏ róc rách qua khe rêu.",
+        "Mùa thu lá dẻ vàng rực rỡ, Columban sống giản dị với giường rơm mỏng, quyển Thánh Vịnh sờn gáy và cây đèn dầu ô liu nhỏ, sớm mai rửa mặt nước suối và khẽ hát bài ca cũ từ thuở đảo Lough Erne.",
+        "Một chú tiểu trèo núi mang bánh mì và quả sung lên thăm, thấy chim sẻ, chim cổ đỏ và sóc nâu quây quần nhặt vụn bánh bên gấu áo thầy liền lặng lẽ hỏi thầy sống một mình có cô đơn không.",
+        "Columban mỉm cười đáp rằng xưa tưởng phải vượt biển cả mới tìm thấy ánh sáng, nay tóc bạc mới hiểu cả thế giới rộng lớn nằm gọn trong một trái tim biết bình an và tha thứ — ánh nắng chiều nhuộm vàng mái tóc trắng như giấc mơ thuở Leinster.",
+        "Điểm nhấn: Khép lại vòng đời hành động sôi nổi bằng sự tĩnh tại sâu thẳm, nối liền chặng cuối với buổi ban đầu."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-30",
+      "globalNumber": 48,
+      "bookId": "quyen-2",
+      "chapterNumber": 30,
+      "section": "Phần III: Tiếng Gọi Của Núi Tuyết Và Tu Viện Bobbio",
+      "title": "Tiếng Chuông Chiều Cuối Thu Năm 615",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/canh-10-deo-alps-va-bobbio.png",
+      "summaryPoints": [
+        "Mùa thu năm 615, ở tuổi bảy mươi hai, sức lực của Columban cạn dần nên ông trở về nằm trên chiếc giường gỗ đơn sơ trong phòng bệnh Tu viện Bobbio giữa vòng tay học trò.",
+        "Trước khi nhắm mắt, ông gọi Attala tới gần dặn một lời trăn trối đặc biệt: hãy cử người mang cây gậy hành hương bằng gỗ tần bì theo ông suốt đời vượt ngược dãy Alps trao tận tay cho Gall bên suối Steinach.",
+        "Cây gậy ấy là dấu hiệu tha thứ trọn vẹn, lời chúc bình an và sự trao truyền ngọn đèn tiếp nối cho người học trò vẫn giữ lời dặn khiêm nhường suốt bao năm xa cách.",
+        "Ngày 21 tháng 11 năm 615, khi ánh nắng hoàng hôn vừa khuất sau đỉnh Apennines và tiếng chuông chiều Bobbio ngân vang, Thánh Columban thanh thản khép mắt rời cõi tạm.",
+        "Ít ngày sau, nhận cây gậy tần bì từ tay sứ giả vượt tuyết, Gall quỳ khóc bên bờ suối Steinach trong niềm hạnh phúc hòa giải và bắt đầu cất tiếng giảng dạy dựng nên ngọn đèn sáng ở phương Bắc, tiếp nối dấu chân \"Chú Bồ Câu Trắng\" suốt muôn đời.",
+        "Điểm nhấn: Cái kết viên mãn của sự tha thứ, tình thầy trò vượt thời gian và sự tiếp nối ánh sáng từ Ireland qua lục địa châu Âu."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-01",
+      "globalNumber": 49,
+      "bookId": "quyen-3",
+      "chapterNumber": 1,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Lâu Đài Đá Trên Đỉnh Núi Hohenburg",
+      "isEpilogue": false,
+      "illustrationId": "tranh-11",
+      "image": "assets/images/canh-11-odilia-tuoi-tho.png",
+      "summaryPoints": [
+        "Giới thiệu lâu đài pháo đài Hohenburg sừng sững trên mỏm đá sa thạch đỏ của dãy Vosges vùng Alsace, nhìn xuống cánh đồng rộng lớn và dòng sông Rhine uốn lượn.",
+        "Khắc họa Công tước Adalrich cao lớn, uy nghiêm, quen dùng gươm giáo và luôn khao khát một người con trai thừa kế cường tráng; đối lập với Công nương Bereswinda dịu dàng, hay giúp đỡ người nghèo và thêu hoa cúc trắng bên khung cửi.",
+        "Nhiều năm sau ngày thành hôn, chiếc nôi gỗ trong phòng vẫn trống không khiến lòng Adalrich nặng trĩu. Khi mùa đông qua đi và băng tuyết bắt đầu tan vào đầu xuân, tin vui Bereswinda sắp sinh con lan khắp pháo đài trong sự chờ đợi nín thở của mọi người.",
+        "Điểm nhấn: Đặt nền tương phản giữa pháo đài đá lạnh lẽo đầy khát vọng quyền lực của người cha và tâm hồn hiền hậu, bình an của người mẹ."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-02",
+      "globalNumber": 50,
+      "bookId": "quyen-3",
+      "chapterNumber": 2,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Đêm Ra Đời Trong Nỗi Giận Của Cha",
+      "isEpilogue": false,
+      "illustrationId": "tranh-11",
+      "image": "assets/images/canh-11-odilia-tuoi-tho.png",
+      "summaryPoints": [
+        "Giữa đêm gió lớn quất vào cửa chớp gỗ sồi, Công nương Bereswinda sinh hạ một bé gái lành lặn, tiếng khóc trong trẻo.",
+        "Khi đưa ngọn nến sáp ong lại gần, mọi người bàng hoàng nhận ra đồng tử của đứa trẻ mờ đục, không chớp trước ánh sáng: cô bé bị mù từ khi mới lọt lòng.",
+        "Công tước Adalrich coi khiếm khuyết ấy là nỗi ô nhục giáng xuống dòng họ kiêu hùng của mình. Bất chấp nước mắt và lời van xin của Bereswinda, ông gầm lên ra lệnh phải mang đứa trẻ đi thật xa khỏi Hohenburg ngay trước bình minh.",
+        "Điểm nhấn: Khắc họa bi kịch ruồng bỏ đầu đời xuất phát từ nỗi sợ mất thể diện và cái nhìn khắc nghiệt của lãnh chúa phong kiến."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-03",
+      "globalNumber": 51,
+      "bookId": "quyen-3",
+      "chapterNumber": 3,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Chuyến Xe Đêm Qua Rừng Tới Nhà Bà Vú",
+      "isEpilogue": false,
+      "illustrationId": "tranh-11",
+      "image": "assets/images/canh-11-odilia-tuoi-tho.png",
+      "summaryPoints": [
+        "Trước nguy cơ cơn giận của Adalrich lúc rạng sáng, Bereswinda cài một chiếc trâm bạc lên tã lanh, hôn con và đặt tên con là Odilia (ánh sáng nhỏ bé của trời cao), rồi giao con cho người thị nữ tin cẩn nhất.",
+        "Trước sao mai, cỗ xe gỗ lén rời cổng sau lâu đài, lăn bánh chậm rãi qua rừng thông tối đen dưới ánh đèn lồng nhỏ hắt trên rêu đá. Bé Odilia nằm yên ấm trong lòng thị nữ, bàn tay nhỏ chạm vào chiếc trâm bạc lạnh rồi nắm chặt ngón tay người bế mình.",
+        "Sớm mai tới làng Scherwiller, bà vú tóc hoa râm đón nhận Odilia vào lòng giữa mùi cháo yến mạch và khói bếp ấm nồng, hứa che chở em suốt bốn mùa.",
+        "Điểm nhấn: Sự chuyển tiếp đầy xúc giác từ không khí đe dọa trên núi đá xuống vòng tay bình yên của làng nhỏ dưới thung lũng."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-04",
+      "globalNumber": 52,
+      "bookId": "quyen-3",
+      "chapterNumber": 4,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Tuổi Thơ Nghe Gió Và Tiếng Chuông Trong Làng Nhỏ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-11",
+      "image": "assets/images/canh-11-odilia-tuoi-tho.png",
+      "summaryPoints": [
+        "Odilia lớn lên tại Scherwiller mà không ai biết thân thế quý tộc của em. Dù đôi mắt chỉ thấy màn đêm, thính giác, khứu giác và xúc giác của em vô cùng tinh nhạy: nhận biết hướng gió qua tiếng lá thông reo hay lá sồi xào xạc, phân biệt bước chân người qua ngõ và say mê tiếng chuông nhà nguyện buổi chiều.",
+        "Bà vú dạy em tự đan giỏ lau, nâng niu từng cánh hoa cúc dại mỏng manh, áp tai vào thân cây táo nghe nhựa sống và cảm nhận khu vườn đẹp đẽ trong trái tim.",
+        "Khi Odilia ngày càng giống mẹ và tin đồn về cô bé mù bí ẩn lan ra khắp vùng, những người bảo vệ em lo ngại tai mắt của Adalrich sẽ tìm thấy tung tích em.",
+        "Điểm nhấn: Mở ra thế giới nội tâm giàu ánh sáng của Odilia — nơi cái đẹp được cảm nhận bằng sự lắng nghe và đôi tay biết nâng niu."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-05",
+      "globalNumber": 53,
+      "bookId": "quyen-3",
+      "chapterNumber": 5,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Cổng Tu Viện Palma Và Những Ngón Tay Chạm Chữ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-12",
+      "image": "assets/images/canh-12-odilia-mo-mat.png",
+      "summaryPoints": [
+        "Nhận mật thư của Bereswinda báo lính tuần sắp qua vùng Scherwiller, bà vú nén nước mắt nhét túi cỏ xạ hương khô vào áo Odilia rồi gửi em vượt biên giới sang tu viện Palma bên dòng sông Doubs ở Burgundy.",
+        "Tại tu viện mái vòm đá vôi thoảng mùi sáp ong và thảo dược, Sơ viện trưởng ân cần dắt Odilia đếm bậc đá. Em học dệt vải lanh bằng đầu ngón tay, nhặt lá thảo mộc và trở thành giọng hát Thánh vịnh trong trẻo nhất nhà nguyện.",
+        "Bác thợ mộc đẽo hai mươi bốn chữ cái nổi bằng gỗ sồi nhẵn bóng. Nhờ Sơ viện trưởng cầm tay dẫn dắt, Odilia học đọc vanh vách qua xúc giác, rồi chiều thu vẫn thường hướng mặt về phía đông tự hỏi về cha mẹ và vẻ đẹp thật sự của ánh sáng.",
+        "Điểm nhấn: Tôn vinh nghị lực học hỏi qua đôi tay và nuôi dưỡng khát vọng cội nguồn của cô bé khiếm thị."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-06",
+      "globalNumber": 54,
+      "bookId": "quyen-3",
+      "chapterNumber": 6,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Giấc Mơ Của Giám Mục Erhard Nơi Miền Đông Xa",
+      "isEpilogue": false,
+      "illustrationId": "tranh-12",
+      "image": "assets/images/canh-12-odilia-mo-mat.png",
+      "summaryPoints": [
+        "Trong khi Odilia lớn lên ở Burgundy, tại thành Regensburg miền đông xa xôi, vị Giám mục lớn tuổi Erhard sống thanh bạch bỗng nhận một giấc mơ sáng rõ ba đêm liền.",
+        "Tiếng gọi trong mộng truyền bảo ngài vượt sông Rhine về hướng tây tới tu viện Palma, tìm thiếu nữ mù dòng dõi cao quý chưa được rửa tội, đặt tên là Odilia và rửa tội để đôi mắt em mở ra đón ánh sáng.",
+        "Không quản tuổi cao và mùa đông tuyết giá, Giám mục Erhard cùng người đồng hành chống gậy tần bì rời Regensburg, băng qua rừng sâu, ngủ bên lửa thợ đốt than và vượt phà qua dòng sông Rhine đầy băng trôi suốt nhiều tuần lễ.",
+        "Điểm nhấn: Hành trình vượt hàng trăm dặm giữa bão tuyết chỉ để đáp lại tiếng gọi cứu độ một tâm hồn đơn lẻ."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-07",
+      "globalNumber": 55,
+      "bookId": "quyen-3",
+      "chapterNumber": 7,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Giọt Nước Trong Lành Và Khoảnh Khắc Mở Mắt",
+      "isEpilogue": false,
+      "illustrationId": "tranh-12",
+      "image": "assets/images/canh-12-odilia-mo-mat.png",
+      "summaryPoints": [
+        "Đầu xuân hoa lê nở trắng, Giám mục Erhard áo choàng đầy bụi đường gõ cổng tu viện Palma. Sơ viện trưởng sững sờ nhận ra lời tiên báo ứng nghiệm và dẫn ngài vào nhà nguyện đá xám.",
+        "Odilia trong chiếc áo lanh trắng quỳ lặng lẽ. Giám mục Erhard đặt tay cầu nguyện rồi rảy dòng nước mát lành lên trán và làm dấu trên đôi mắt em, nhân danh Đấng tạo dựng ánh sáng.",
+        "Sau khoảng lặng thiêng liêng, mi mắt Odilia rung nhẹ và từ từ mở ra lần đầu tiên sau mười hai năm: thấy quầng sáng vàng lung linh của hai ngọn nến sáp ong, tấm vải lanh trắng, gương mặt hiền từ của hai ân nhân, đôi bàn tay mình và bầu trời xanh cùng cành hoa lê ngoài cửa sổ. Cả tu viện vang bài ca tạ ơn tới hoàng hôn.",
+        "Điểm nhấn: Cao trào ánh sáng của Phần I — sự vỡ òa trong trẻo trước vẻ đẹp đầu tiên của thế giới hữu hình."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-08",
+      "globalNumber": 56,
+      "bookId": "quyen-3",
+      "chapterNumber": 8,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Lá Thư Thầm Lặng Từ Người Em Trai Chưa Từng Gặp",
+      "isEpilogue": false,
+      "illustrationId": "tranh-12",
+      "image": "assets/images/canh-12-odilia-mo-mat.png",
+      "summaryPoints": [
+        "Tin về phép lạ tại Palma lan theo đường thương buôn và khách hành hương trở về Alsace. Trên đỉnh Hohenburg, người em trai trẻ trung ngay thẳng tên là Hugh thấy mẹ khóc thầm bên cửa sổ mới gặng hỏi và biết bí mật về người chị cả.",
+        "Sợ cơn giận của cha, Hugh bí mật viết thư gửi kèm một chiếc trâm bạc khắc hoa rừng giống kỷ vật năm xưa, sai người kỵ sĩ tin cẩn nhất cưỡi ngựa đêm sang Burgundy mời chị trở về.",
+        "Đọc từng dòng chữ mực đen bằng chính đôi mắt sáng của mình và áp chiếc trâm bạc lên ngực, Odilia vượt qua nỗi sợ người cha nghiêm khắc để quyết định lên đường đoàn tụ cùng mẹ và em.",
+        "Điểm nhấn: Tình thân vượt qua chia cách địa lý và quá khứ bí mật, nối liền Palma với đỉnh Hohenburg."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-09",
+      "globalNumber": 57,
+      "bookId": "quyen-3",
+      "chapterNumber": 9,
+      "section": "Phần I: Đứa Trẻ Không Thấy Ánh Sáng Và Phép Lạ Dòng Suối Rửa Tội",
+      "title": "Chiếc Xe Ngựa Lên Núi Khi Cha Vẫn Chưa Hay",
+      "isEpilogue": false,
+      "illustrationId": "tranh-12",
+      "image": "assets/images/canh-12-odilia-mo-mat.png",
+      "summaryPoints": [
+        "Odilia thưa chuyện với Sơ viện trưởng: không muốn giữ riêng ánh sáng cho bản thân ở chốn bình yên mà quên người thân vẫn sống trong bóng tối giận dữ. Sơ viện trưởng trao em tấm bảng chữ gỗ thuở nhỏ làm kỷ niệm và chúc phúc lên đường.",
+        "Ngồi trên xe ngựa ngược hướng đông bắc dưới nắng mai, Odilia say sưa ngắm rừng thông Vosges, đàn cò trắng, những viên sỏi suối lấp lánh và làn khói bếp thoáng qua vùng Scherwiller với lòng biết ơn bà vú.",
+        "Chiều muộn, cỗ xe leo lên con dốc đá sa thạch đỏ cheo leo dẫn tới pháo đài Hohenburg uy nghi giữa hoàng hôn, đi theo lối kín phía sườn nam nơi Hugh đang chờ đợi.",
+        "Điểm nhấn: Khép lại Phần I bằng hành trình trở về đầy ánh sáng nhưng cũng dồn nén dự cảm căng thẳng trước cuộc đối mặt ở chương sau."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-10",
+      "globalNumber": 58,
+      "bookId": "quyen-3",
+      "chapterNumber": 10,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Cơn Thịnh Nộ Trên Sân Đá Và Cái Chết Của Hugh",
+      "isEpilogue": false,
+      "illustrationId": "tranh-13",
+      "image": "assets/images/canh-13-vach-da-mo-loi.png",
+      "summaryPoints": [
+        "Hugh chạy xuống cổng nam ôm chầm lấy chị gái trong niềm vui vỡ òa. Đúng lúc ấy, Adalrich đi săn về trên bao lơn đá thấy cảnh xôn xao liền bước xuống quát hỏi.",
+        "Hugh dũng cảm đứng che trước chị, giới thiệu Odilia đã được rửa tội sáng mắt và trở về đoàn tụ. Cơn giận mù quáng cùng nỗi tự ái lâu năm bùng phát khiến Adalrich mất kiểm soát, vung gậy gỗ nạm sắt giáng mạnh xuống khiến Hugh ngã gục lên sân đá lạnh.",
+        "Bereswinda gào khóc thảm thiết, cây gậy rơi lạch cạch khỏi tay người cha kinh hoàng nhận ra lỗi lầm không thể cứu vãn. Odilia ôm đầu em, đặt chiếc trâm bạc vào tay em và lặng lẽ cầu nguyện tiễn biệt giữa tiếng chuông chiều thung lũng.",
+        "Điểm nhấn: Bi kịch tột cùng của cơn nóng giận mù quáng, nhưng đồng thời gieo hạt giống thức tỉnh đầu tiên vào trái tim sắt đá của Adalrich."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-11",
+      "globalNumber": 59,
+      "bookId": "quyen-3",
+      "chapterNumber": 11,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Túp Lều Cuối Vườn Và Giấc Ngủ Trong Tro Bếp",
+      "isEpilogue": false,
+      "illustrationId": "tranh-13",
+      "image": "assets/images/canh-13-vach-da-mo-loi.png",
+      "summaryPoints": [
+        "Sau cái chết của Hugh, Adalrich đau đớn đóng cửa phòng, tóc bạc trắng sau một mùa đông. Vì lời cầu xin của vợ, ông cho Odilia ở lại nhưng đẩy ra căn chái gỗ lùa gió sát chuồng ngựa làm việc như gia nhân.",
+        "Odilia mặc tạp dề vải bố thô, gánh nước giếng giá rét, hát thánh vịnh sưởi ấm gian bếp, đêm cuộn mình ngủ bên tro bếp còn hơi ấm gợi nhớ nhà bà vú ở Scherwiller. Cô tận tụy chăm người ốm, băng bó cho thợ rừng, nhường nửa phần bánh cho kẻ ăn xin.",
+        "Khi Bereswinda xót xa rơi nước mắt, Odilia dịu dàng an ủi mẹ. Từ tháp cao, Adalrich nhiều lần lặng nhìn con gái cúi xuống rửa chân đầy bùn đất cho một ông lão mù, lòng vừa bực bội vừa kính sợ.",
+        "Điểm nhấn: Sự khiêm nhường thầm lặng và tình thương phục vụ trở thành ngôn ngữ mạnh mẽ hơn mọi lời trách móc."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-12",
+      "globalNumber": 60,
+      "bookId": "quyen-3",
+      "chapterNumber": 12,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Chiếc Khăn Bột Mì Của Công Tước",
+      "isEpilogue": false,
+      "illustrationId": "tranh-13",
+      "image": "assets/images/canh-13-vach-da-mo-loi.png",
+      "summaryPoints": [
+        "Mùa đông rét cắt da, người nghèo dưới thung lũng đói rét kéo lên chân dốc xin ăn. Odilia nhịn phần bánh và gom chút bột mì đáy thùng vào chiếc bát gỗ bọc trong khăn vải lanh sạch để lén mang ra cổng sau.",
+        "Một sáng sương muối, Adalrich đi tuần chặn đường, nghi ngờ con gái ăn cắp đĩa bạc của pháo đài đem bố thí nên quát bắt mở khăn kiểm tra trước mặt lính gác.",
+        "Odilia điềm tĩnh mở nút khăn: bên trong chỉ là bát bột mì trắng mịn tinh khiết. Hạt bột bay nhẹ phủ lên áo lông thú sẫm màu của Công tước. Adalrich sững sờ hổ thẹn bỏ đi; từ hôm ấy trong bếp lâu đài luôn lặng lẽ xuất hiện thêm những bao bột mì đầy đặn.",
+        "Điểm nhấn: Biểu tượng hạt bột trắng rơi trên áo lông thú đen mở ra vết nứt đầu tiên trong sự nghi kỵ của người cha."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-13",
+      "globalNumber": 61,
+      "bookId": "quyen-3",
+      "chapterNumber": 13,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Cuộc Chạy Trốn Giữa Rừng Thông Và Vách Đá Nứt",
+      "isEpilogue": false,
+      "illustrationId": "tranh-13",
+      "image": "assets/images/canh-13-vach-da-mo-loi.png",
+      "summaryPoints": [
+        "Tiếng lành về Odilia khiến một lãnh chúa kiêu căng tìm đến cầu hôn. Adalrich tự ý nhận lời và ép cưới bất chấp Odilia quỳ xin giữ trọn lời thề phụng sự ánh sáng và người nghèo.",
+        "Đêm ấy, Odilia thay áo hành hương nâu rời chái bếp, chạy xuyên rừng thông tối đen dãy Vosges hướng về sông Rhine. Sáng ra hay tin, Adalrich dẫn đoàn kỵ mã ráo riết đuổi theo.",
+        "Bị dồn tới khúc ngoặt Felsenweg trước bức tường đá sa thạch đỏ dựng đứng và vực sâu sương mù, Odilia áp tay lên đá lạnh cầu nguyện. Một tiếng rắc trầm vang lên từ lòng núi: vách đá cứng tự tách làm đôi mở ra khe trú ẩn mát dịu che khuất em ngay trước khi ngựa truy đuổi ập tới.",
+        "Điểm nhấn: Khi con người hết đường lùi vì giữ trọn lòng ngay thẳng, ngay cả đá núi vô tri cũng biết mở lòng che chở."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-14",
+      "globalNumber": 62,
+      "bookId": "quyen-3",
+      "chapterNumber": 14,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Cuộc Hoán Cải Của Công Tước Già Trên Đỉnh Hohenburg",
+      "isEpilogue": false,
+      "illustrationId": "tranh-14",
+      "image": "assets/images/canh-14-suoi-chua-lanh.png",
+      "summaryPoints": [
+        "Chiến mã đen của Adalrich chùn bước trước vách đá mới tách. Nhìn thấy tà áo nâu của con gái đứng bình an trong lòng đá, vị Công tước chợt bàng hoàng nhìn thấu toàn bộ cuộc đời giận dữ và tàn nhẫn của mình.",
+        "Ông ra lệnh lính rút xuống chân núi, tháo thanh kiếm nặng đặt xuống cỏ, rồi quỳ sụp trên sỏi đá bật khóc nức nở: nhận ra mình đã để cơn giận làm mù lòa trái tim cả một đời người, gấp trăm lần mười hai năm mù lòa của con.",
+        "Odilia bước ra quỳ ngang bằng, nắm bàn tay thô ráp của cha nói lời tha thứ vô điều kiện. Chiều ấy tại đại sảnh Hohenburg, Adalrich chính thức trao toàn bộ pháo đài cho con gái và quỳ xin vợ con cho mình chuộc lỗi suốt phần đời còn lại.",
+        "Điểm nhấn: Đỉnh cao cảm xúc của toàn quyển — \"phép lạ mở mắt thứ hai\" diễn ra trong trái tim người cha kiêu hãnh."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-15",
+      "globalNumber": 63,
+      "bookId": "quyen-3",
+      "chapterNumber": 15,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Lâu Đài Chiến Tranh Hóa Tu Viện Của Ánh Sáng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-14",
+      "image": "assets/images/canh-14-suoi-chua-lanh.png",
+      "summaryPoints": [
+        "Mùa xuân mới, Odilia biến pháo đài quân sự thành tu viện bình an: hạ thấp tường bắn tên thành cửa sổ vòm đón nắng, dọn sạch tháp canh giáo mác thành lớp học chữ gỗ cho trẻ mù, phòng dệt và bệnh xá; thợ rèn chuyển từ đúc mũi tên sang đúc chuông đồng.",
+        "Kho vũ khí biến thành nhà nguyện đá trắng; cổng chính mở rộng cả ngày đêm, treo đèn sáng và đặt sẵn bánh mì, nước mát cho khách lỡ đường.",
+        "Nhiều thiếu nữ mồ côi và khiếm thị tìm về sống cùng Odilia trong sự bình đẳng giản dị. Cha mẹ già ngồi sưởi nắng bên hiên phủ hoa hồng trắng, thấu hiểu lòng thương mới là thành lũy vững chắc nhất.",
+        "Điểm nhấn: Biểu tượng chuyển hóa mạnh mẽ: mọi công cụ bạo lực đều có thể được rèn lại thành mái nhà phục vụ sự sống."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-16",
+      "globalNumber": 64,
+      "bookId": "quyen-3",
+      "chapterNumber": 16,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Dòng Suối Bật Ra Từ Tảng Đá Khô",
+      "isEpilogue": false,
+      "illustrationId": "tranh-14",
+      "image": "assets/images/canh-14-suoi-chua-lanh.png",
+      "summaryPoints": [
+        "Đường lên đỉnh Hohenburg dốc đá và thiếu nước ngọt khiến khách già yếu thường kiệt sức giữa đèo. Trưa hè nắng gắt, khi bình da đeo hông đã cạn sạch, Odilia gặp một ông lão mù ngồi gục khát khô bên vệ đường.",
+        "Thương cảm hoàn cảnh đồng bệnh tương liên, Odilia hướng về tảng đá sa thạch khô khốc bên vách núi, ngước nhìn trời cầu nguyện rồi gõ ba tiếng bằng cây gậy gỗ tần bì.",
+        "Từ vết gõ, dòng nước trong vắt tuôn trào mát rượi. Ông lão uống nước hồi sức, và khi Odilia vốc nước rửa bụi trên mắt ông, ông lão kinh ngạc nhìn thấy lờ mờ ánh nắng và gương mặt người ân nhân. Suối nước từ đó chảy mãi không cạn, gọi là Suối Thánh Odilia.",
+        "Điểm nhấn: Ánh sáng từng nhận được ở Palma nay được Odilia trao truyền lại thành dòng suối chữa lành giữa núi rừng."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-17",
+      "globalNumber": 65,
+      "bookId": "quyen-3",
+      "chapterNumber": 17,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Bệnh Xá Dưới Chân Núi Niedermünster",
+      "isEpilogue": false,
+      "illustrationId": "tranh-14",
+      "image": "assets/images/canh-14-suoi-chua-lanh.png",
+      "summaryPoints": [
+        "Một đêm tuyết dày, nghe tiếng kêu cứu từ chân núi, Odilia cùng các chị em đốt đuốc chạy xuống cứu hai lữ khách kiệt sức không leo nổi con dốc băng giá lên đỉnh núi.",
+        "Sau đêm thức trắng suy nghĩ, bà quyết định lập thêm tu viện và bệnh xá thứ hai ngay dưới thung lũng bằng phẳng bên chân núi — gọi là Niedermünster — để người già yếu và bệnh tật không còn phải vượt đèo tuyết lạnh.",
+        "Dân làng quanh vùng cùng góp gỗ đá dựng nhà thờ và dãy giường ấm cùng vườn thuốc oải hương, cúc La Mã, ngải cứu, bạc hà. Mỗi ngày Odilia xuống núi tự tay chăm sóc người bệnh không phân biệt giàu nghèo hay thân phận.",
+        "Điểm nhấn: Bài học về tình thương chủ động: ánh sáng trên đỉnh cao phải tự bước xuống thung lũng để đón những bàn chân mệt mỏi nhất."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-18",
+      "globalNumber": 66,
+      "bookId": "quyen-3",
+      "chapterNumber": 18,
+      "section": "Phần II: Vách Đá Mở Đường Và Ngọn Hải Đăng Trên Đỉnh Núi",
+      "title": "Đêm Sao Rừng Alsace Và Ngọn Đèn Không Tắt",
+      "isEpilogue": false,
+      "illustrationId": "tranh-14",
+      "image": "assets/images/canh-14-suoi-chua-lanh.png",
+      "summaryPoints": [
+        "Sau khi Adalrich và Bereswinda qua đời trong bình an, Odilia tóc bạc phơ vẫn giữ thói quen mỗi đêm quỳ bên ngọn đèn dầu trong nhà nguyện nhỏ cầu nguyện cho linh hồn cha được hoàn toàn giải thoát khỏi bóng tối năm xưa.",
+        "Một đêm cuối thu năm 720 dưới bầu trời sao sáng trên dãy Vosges, hương hoa lê thoảng qua và tiếng nói êm ái báo tin Adalrich đã bước vào chốn bình yên, còn ngày nghỉ ngơi của bà đã đến.",
+        "Sáng hôm sau, Odilia dặn các chị em giữ ngọn đèn cổng núi luôn sáng và đừng bao giờ đóng cửa trước người khốn khổ, rồi thanh thản qua đời vào lúc chuông chiều ngân vang. Ngọn núi Hohenburg từ đó mang tên Odilienberg — ngọn hải đăng vĩnh cửu của lòng tha thứ soi xuống thung lũng sông Rhine.",
+        "Điểm nhấn: Khép trọn hành trình cuộc đời từ bóng tối mù lòa thành ngọn đèn không tắt cho cả vùng Alsace."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-01",
+      "globalNumber": 67,
+      "bookId": "quyen-4",
+      "chapterNumber": 1,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Cậu Bé Con Người Lính Ở Xứ Pannonia",
+      "isEpilogue": false,
+      "illustrationId": "tranh-15",
+      "image": "assets/images/canh-15-martin-ao-choang.png",
+      "summaryPoints": [
+        "Vào thế kỷ IV tại thị trấn Sabaria vùng biên thùy Pannonia, một viên sĩ quan La Mã nghiêm khắc đặt tên con trai là Martin (theo tên thần chiến tranh Mars), mong con trở thành dũng sĩ trên lưng chiến mã.",
+        "Đơn vị chuyển về thành phố Pavia miền bắc Ý; từ nhỏ Martin quen tiếng kèn đồng, tiếng khiên va chạm và mùi da ngựa, nhưng trái tim lại không hướng về cảnh diễu binh ồn ào.",
+        "Chiều nào rảnh việc, Martin cũng lặng lẽ tìm đến ngôi nhà cầu nguyện khiêm tốn ở rìa thành phố, lắng nghe ông lão tóc bạc đọc sách thánh giảng về lòng thương xót, chia bánh và tha thứ.",
+        "Khi bị cha chất vấn bên lò sưởi và nhắc nhở vinh dự người lính La Mã nằm ở kỷ luật và thanh gươm, Martin lễ phép nhưng thẳng thắn đáp mình tìm thấy sự bình yên nơi lời dạy yêu thương.",
+        "Năm lên 10 tuổi, cậu tự nguyện xin ghi tên học đạo dù gia đình ngăn cản, đồng thời vẫn chu toàn việc nhà và lau bóng bộ giáp cho cha. Đến năm 15 tuổi, theo luật bắt buộc con trai cựu binh phải nhập ngũ, Martin lên đường nhưng âm thầm giữ lời hứa giữ trái tim thuộc về lòng nhân ái.",
+        "Điểm nhấn: Đặt nền cho sự giằng co giữa bổn phận kỷ luật bên ngoài và tiếng gọi từ bi bên trong tâm hồn thiếu niên."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-02",
+      "globalNumber": 68,
+      "bookId": "quyen-4",
+      "chapterNumber": 2,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Cơn Bão Tuyết Và Cánh Cổng Thành Amiens",
+      "isEpilogue": false,
+      "illustrationId": "tranh-15",
+      "image": "assets/images/canh-15-martin-ao-choang.png",
+      "summaryPoints": [
+        "Ba năm sau ngày nhập ngũ, Martin trở thành kỵ binh đội cận vệ hoàng gia đóng tại xứ Gaul. Khác hẳn bạn lính thích cờ bạc và quát mắng kẻ dưới, chàng sống giản dị, dành phần lớn tiền lương giúp bà góa, trẻ nhỏ ốm đau và tự tay lau ủng, sưởi giày cho người hầu đi theo.",
+        "Mùa đông năm ấy ập đến sớm và khắc nghiệt: sông Somme đóng băng xám xịt, rồi một cơn bão tuyết dữ dội tràn về thành Amiens.",
+        "Trong phiên tuần tra chiều tối bên ngoài cổng thành đá xám, Martin khoác giáp sắt và chiếc áo choàng len đỏ dày, tay cầm cương tê buốt trên lưng chiến mã.",
+        "Ngay sát vòm cổng thành lạnh giá, một ông lão hành khất gầy gò mặc vải rách tươm ngồi co ro trên nền tuyết, chân trần tím tái, giơ tay cầu xin hơi ấm nhưng lính gác và thương nhân đi qua đều hờ hững xua đuổi hoặc làm ngơ.",
+        "Martin dừng ngựa trước mặt ông lão; trong túi yên không còn đồng xu nào (đã biếu hết cho gia đình thợ rèn cháy nhà hôm trước), trên người chỉ còn duy nhất chiếc áo choàng len đỏ giữ mạng sống qua đêm trực.",
+        "Điểm nhấn: Khắc họa tình thế ngặt nghèo: lòng thương thật sự bắt đầu khi người ta không còn thứ dư thừa để cho đi, mà phải sẻ chia chính phần cần thiết cho mình."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-03",
+      "globalNumber": 69,
+      "bookId": "quyen-4",
+      "chapterNumber": 3,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Nhát Kiếm Cắt Đôi Chiếc Áo Choàng Đỏ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-15",
+      "image": "assets/images/canh-15-martin-ao-choang.png",
+      "summaryPoints": [
+        "Giữa tiếng gió tuyết gầm rít, Martin nhảy xuống ngựa quỳ bên ông lão đang thở yếu ớt.",
+        "Tháo chiếc khuy đồng nơi cổ áo, chàng trải tấm áo choàng len đỏ lên cánh tay trái — món quân trang mà theo quân luật La Mã một nửa thuộc nhà nước, nửa kia thuộc phần công sức người lính.",
+        "Martin rút thanh đoản kiếm thép (vốn đúc ra để chém giết) khiến ông lão hoảng sợ khép mắt lại; nhưng chàng kéo căng tấm áo rồi lia một đường dứt khoát cắt đôi chiếc áo choàng gọn ghẽ.",
+        "Chàng dịu dàng quấn nửa tấm áo ấm lên vai và cổ ông lão, đỡ ông tựa vào hốc đá khuất gió và xoa ấm hai bàn tay tím tái cho ông.",
+        "Đám lính trên vọng lâu và dân trú bão bật cười chế giễu bộ dạng cụt ngủn kỳ cục của chàng kỵ binh; Martin không giận dữ, lặng lẽ khoác nửa tấm áo còn lại dẫn ngựa vào doanh trại, cảm thấy một hơi ấm kỳ lạ tỏa ra từ lồng ngực giữa tuyết bay.",
+        "Điểm nhấn: Biểu tượng trung tâm của Thánh Martin: thanh gươm chiến trận hóa thành công cụ chia sẻ, và sự chê cười của đám đông không làm lu mờ niềm ấm áp nội tâm."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-04",
+      "globalNumber": 70,
+      "bookId": "quyen-4",
+      "chapterNumber": 4,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Giấc Mơ Đêm Đông Và Lời Khước Từ Thanh Gươm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-15",
+      "image": "assets/images/canh-15-martin-ao-choang.png",
+      "summaryPoints": [
+        "Đêm đó trong phòng lạnh, Martin chìm vào giấc ngủ với nửa tấm áo choàng đặt đầu giường và mơ thấy khoảng không rực sáng đầy thiên thần áo trắng.",
+        "Chính giữa vầng sáng, một Đấng hiền từ bước tới, trên vai khoác đúng nửa tấm áo choàng len đỏ cắt dở còn nguyên đường kiếm cắt, nói vang với các thiên thần: \"Martin mới chỉ là người đang học đạo, chưa hề chịu phép rửa tội, vậy mà anh ấy đã khoác cho Ta chính chiếc áo này đây!\"",
+        "Tỉnh giấc, Martin quyết định chịu phép rửa tội khi mùa xuân tới. Hai năm sau, khi quân Alemanni vượt sông Rhine đánh phá và Caesar Julian dẫn quân tới thành Worms phát tiền thưởng xuất trận, Martin bước ra khước từ thanh gươm: \"Một chiến sĩ của lòng hòa bình không thể cầm gươm chém giết đồng loại được nữa!\"",
+        "Bị Julian mắng là kẻ hèn nhát, Martin bình tĩnh thách thức: sáng mai chàng sẽ đi ở hàng đầu tiên trước quân địch mà không mũ sắt, không khiên, không vũ khí.",
+        "Chàng bị tống giam qua đêm; nhưng đúng bình minh hôm sau, đoàn sứ giả quân Alemanni bất ngờ cưỡi ngựa giơ nhành cây hòa bình sang xin quy hàng không đổ một giọt máu. Julian kinh ngạc đành ký giấy cho Martin giải ngũ trong danh dự.",
+        "Điểm nhấn: Giải mã ý nghĩa thiêng liêng của hành động sẻ áo ngoài cổng thành, đồng thời cho thấy lòng dũng cảm phi bạo lực có sức nặng hơn cả vũ khí."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-05",
+      "globalNumber": 71,
+      "bookId": "quyen-4",
+      "chapterNumber": 5,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Chiếc Thuyền Nhỏ Tới Túp Lều Ligugé",
+      "isEpilogue": false,
+      "illustrationId": "tranh-16",
+      "image": "assets/images/canh-16-martin-song-loire.png",
+      "summaryPoints": [
+        "Rời quân ngũ với chiếc áo vải nâu, Martin đi thuyền xuôi dòng sông êm ả đến thành phố Poitiers, tìm gặp Giám mục Hilary nổi tiếng thông thái và ngay thẳng.",
+        "Được thầy Hilary đón tiếp ân cần và chỉ cho thung lũng hoang vắng Ligugé bên nhánh sông nhỏ có tàn tích đá cổ và rừng sồi rậm rạp, Martin dựng một túp lều cành cây trát đất sét.",
+        "Chàng khai hoang trồng đậu, cải, thảo mộc chữa bệnh và nuôi ong; ban ngày lao động, chăm sóc người yếu, ban đêm thắp đèn đọc sách cầu nguyện.",
+        "Nhiều thanh niên và người dân yêu mến sự bình yên lần lượt tìm tới dựng lều quây quần xung quanh, hình thành tu viện đầu tiên trên đất Pháp (Ligugé) sống bằng lao động, gõ chuông gỗ và giúp đỡ làng xóm.",
+        "Một buổi chiều, Martin cứu chữa một người thợ săn đạp gai độc đi lạc vào rừng, nhường giường rơm cho khách nằm và từ chối tiền tạ ơn, chỉ dặn người thợ săn hãy đối xử dịu dàng với người gặp nạn trên đường về.",
+        "Điểm nhấn: Khắc họa nhịp sống tu viện đầu tiên gần gũi thiên nhiên, lấy lao động và lòng hiếu khách làm nền tảng."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-06",
+      "globalNumber": 72,
+      "bookId": "quyen-4",
+      "chapterNumber": 6,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Đàn Ngỗng Trắng Và Ngôi Giám Mục Thành Tours",
+      "isEpilogue": false,
+      "illustrationId": "tranh-16",
+      "image": "assets/images/canh-16-martin-song-loire.png",
+      "summaryPoints": [
+        "Khi giám mục cũ của thành Tours qua đời, toàn thể dân chúng đồng lòng muốn chọn Martin ở Ligugé làm người kế vị, nhưng chàng khiêm nhường kiên quyết từ chối.",
+        "Người đàn ông khéo ăn nói tên Rusticius giả vờ vợ hấp hối chạy đến cầu cứu; Martin vội khoác áo vải thô đi theo thì bị dân chúng mai phục hai bên đường ùa ra rước về thành.",
+        "Một số chức sắc giàu có chê bai vẻ ngoài quê mùa, áo vá của Martin, nhưng dân chúng càng quyết tâm giữ chàng lại.",
+        "Đêm trước lễ tấn phong, Martin lén trèo rào trốn vào một chuồng gỗ tối om ở rìa thành mong sáng sớm lẻn về rừng. Không ngờ đó là chuồng ngỗng: cả đàn ngỗng trắng bừng tỉnh kêu \"Cạp! Cạp! Cạp!\" vang trời, gọi người cầm đuốc tới phát hiện vị ẩn sĩ ngồi giữa rơm với lông ngỗng dính trên áo.",
+        "Nhận chức Giám mục thành Tours, Martin vẫn không ở dinh thự lộng lẫy mà chèo thuyền qua sông Loire, cùng huynh đệ lập tu viện hang đá Marmoutier giản dị dưới vách đá vôi.",
+        "Điểm nhấn: Mẩu chuyện dân gian duyên dáng, hài hước về đức khiêm nhường và nguồn gốc truyền thuyết đàn ngỗng Thánh Martin."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-07",
+      "globalNumber": 73,
+      "bookId": "quyen-4",
+      "chapterNumber": 7,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Ngọn Lửa Trong Đêm Giông Và Quyền Đòi Công Bằng Cho Người Nghèo",
+      "isEpilogue": false,
+      "illustrationId": "tranh-16",
+      "image": "assets/images/canh-16-martin-song-loire.png",
+      "summaryPoints": [
+        "Tuy tuổi đã cao, Martin vẫn đi bộ hàng tuần lễ giữa mùa đông giá rét tới thành Trier để bênh vực những tù nhân vô tội sắp bị Hoàng đế Maximus xử chém.",
+        "Trong đại sảnh rực rỡ ánh đuốc, khi Hoàng đế ban chén rượu vàng thử lòng, Martin không kính cẩn uống rồi dâng trả ngay mà bước qua hàng quan lại để trao chén rượu ấy cho một linh mục nghèo ở góc phòng uống trước.",
+        "Không khuất phục trước uy quyền ngai vàng, Martin thẳng thắn khuyên Maximus dùng gươm giữ công lý chứ đừng đổ máu người oan; vị Hoàng đế kiêu ngạo cuối cùng nể phục và ra lệnh ân xá các tù nhân.",
+        "Trên đường về trong một đêm mưa đá dữ dội, thấy một người đàn ông nghèo run rẩy trước cửa nhà nguyện gỗ, Martin cởi luôn chiếc áo lót ấm nhất của mình đưa cho ông, còn mình chỉ mặc độc tấm áo sờn rách cử hành lễ.",
+        "Khi người trợ tá hốt hoảng hỏi lý do, Martin bảo nếu mình mặc ấm mà anh em vẫn run rẩy trước mắt thì ngọn lửa trong tim đã tắt; dân gian truyền tụng vầng sáng ấm áp vô hình tỏa quanh ông xua tan gió lạnh đêm giông.",
+        "Điểm nhấn: Khẳng định lòng nhân ái chân thật đi liền với dũng khí đối diện quyền lực bất công và hành động sẻ chia không giữ lại cho riêng mình."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-08",
+      "globalNumber": 74,
+      "bookId": "quyen-4",
+      "chapterNumber": 8,
+      "section": "Phần I: Thánh Martin Thành Tours",
+      "title": "Mùa Thu Cuối Trên Dòng Sông Loire",
+      "isEpilogue": false,
+      "illustrationId": "tranh-16",
+      "image": "assets/images/canh-16-martin-song-loire.png",
+      "summaryPoints": [
+        "Mùa thu năm 397, ở tuổi hơn tám mươi, hay tin hai giáo xứ ở làng Candes nơi hợp lưu sông Loire và Vienne bất hòa gay gắt, Martin bất chấp sức yếu và lời can ngăn vẫn chống gậy lên đường hòa giải.",
+        "Nhờ sự lắng nghe công bằng và nhẫn nại của ông, hai nhóm người chịu ngồi lại nắm tay làm lành dưới mái hiên nhà thờ nhỏ.",
+        "Vừa xong việc, Martin lên cơn sốt cao; trước lời khóc xin ở lại của các môn đệ, ông thầm thì nguyện không từ chối lao nhọc nếu còn cần cho dân chúng, tùy theo ý Thiên Chúa.",
+        "Những ngày cuối đời, ông xin nằm trên lớp tro lạnh và vải gai thô dưới nền đất như một người hành hương khiêm nhường. Ngày 8 tháng 11 năm ấy, ông ra đi thanh thản giữa tiếng chim hót rộn ràng quanh làng Candes.",
+        "Truyền thuyết kể suốt những ngày rước linh cữu xuôi dòng Loire về Tours, cây cối hai bên bờ nở hoa trái mùa giữa tiết thu lạnh — từ đó sinh ra tên gọi \"Mùa Hè Của Thánh Martin\" và tục rước đèn lồng giấy của trẻ em châu Âu mỗi đêm hội tưởng nhớ ngọn lửa lòng nhân ái.",
+        "Điểm nhấn: Khép lại cuộc đời Thánh Martin bằng hình ảnh ấm áp về hòa giải, khiêm nhường và ngọn đèn lồng trẻ thơ tiếp nối ánh sáng từ trái tim ông."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-09",
+      "globalNumber": 75,
+      "bookId": "quyen-4",
+      "chapterNumber": 9,
+      "section": "Phần II: Thánh Beatus Bên Hồ Thun",
+      "title": "Người Khách Hành Hương Từ Đảo Sương Mù",
+      "isEpilogue": false,
+      "illustrationId": "tranh-17",
+      "image": "assets/images/canh-17-beatus-ho-thun.png",
+      "summaryPoints": [
+        "Trên hòn đảo sương mù Hibernia (Ireland cổ), chàng trai Suetonius lớn lên cùng tiếng sóng Đại Tây Dương và niềm say mê chép sách trong tu viện cổ.",
+        "Rời đảo đi hành hương về phương Nam và học ở Rome, chàng nhận tên mới là Beatus (Người Được Phúc / Người Mang Bình An), rồi cùng bạn đồng hành trung thành Achates quay lên phía bắc vượt dãy núi tuyết Alps.",
+        "Mặc áo len nâu sờn, chống gậy gỗ tần bì, mang sách Phúc Âm bọc da và bình dầu olive nhỏ, hai người đi qua nhiều thung lũng, vừa đi vừa giúp dân làng gặt lúa, sửa giếng, chữa vết thương.",
+        "Một chiều cuối xuân ở xứ Helvetia (Thụy Sĩ), họ bước ra trước cảnh sắc tráng lệ của Hồ Thun xanh ngọc bích bên dòng sông Aare soi bóng đỉnh tuyết hồng rực.",
+        "Nhưng ngay bên bờ bắc trên vách đá dựng đứng Beatenberg, Beatus nhận ra một miệng hang đen ngòm lơ lửng làn sương khét không chim nào dám bay qua, còn xóm chài dưới chân núi thì đóng kín cửa đầy âu lo.",
+        "Điểm nhấn: Mở ra không gian núi hồ hùng vĩ tương phản với bóng tối bất thường trên vách đá, khơi dậy sự tò mò và đồng cảm."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-10",
+      "globalNumber": 76,
+      "bookId": "quyen-4",
+      "chapterNumber": 10,
+      "section": "Phần II: Thánh Beatus Bên Hồ Thun",
+      "title": "Mặt Hồ Xanh Lặng Và Vách Đá Beatenberg",
+      "isEpilogue": false,
+      "illustrationId": "tranh-17",
+      "image": "assets/images/canh-17-beatus-ho-thun.png",
+      "summaryPoints": [
+        "Một ông lão đánh cá vội kéo hai vị khách lạ vào nhà tránh tối, giữa lúc một tiếng gầm trầm đục như đá lở dội xuống từ vách Beatenberg làm mặt hồ gợn sóng và đàn vịt trời bay tán loạn.",
+        "Bên bếp than tối, ông lão và người phụ nữ bế con kể nỗi kinh hoàng về con rồng khổng lồ có màng cánh dơi chiếm giữ hang đá: ban ngày hơi nóng làm khô rừng thông, ban đêm nó sà xuống đốt thuyền chài, bắt cừu và làm nước giếng nồng mùi lưu huỳnh.",
+        "Nhóm thanh niên khỏe nhất làng từng cầm giáo cung leo lên xua đuổi nhưng bị luồng khói lửa phụt ra làm bỏng mặt phải lăn xuống dốc thoát thân; nhiều nhà đã bỏ làng ra đi.",
+        "Trước nỗi sợ hãi của cả vùng, Beatus đứng bên cửa sổ ngắm miệng hang tím thẫm lúc hoàng hôn và xin ông lão sáng mai chỉ đường mòn lên vách núi.",
+        "Ông lão sửng sốt vì hai vị khách không có gươm giáp, chỉ mang gậy gỗ và ngọn đèn con; Beatus ôn tồn đáp: gươm giáo chỉ khiến thú dữ thêm điên cuồng, còn bóng tối lại sợ ánh sáng của một ngọn đèn bình yên. Đêm ấy cả làng thức trắng lo âu, chỉ hai người hành hương ngủ yên bình.",
+        "Điểm nhấn: Đặt câu hỏi sâu sắc về sự khác biệt giữa bạo lực đối đầu và ánh sáng bình an nội tâm."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-11",
+      "globalNumber": 77,
+      "bookId": "quyen-4",
+      "chapterNumber": 11,
+      "section": "Phần II: Thánh Beatus Bên Hồ Thun",
+      "title": "Hang Đá Của Con Rồng Giữa Vách Núi",
+      "isEpilogue": false,
+      "illustrationId": "tranh-17",
+      "image": "assets/images/canh-17-beatus-ho-thun.png",
+      "summaryPoints": [
+        "Sáng sớm sương mù giăng trắng mặt Hồ Thun, ông lão chèo thuyền đưa hai thầy trò tới chân vách Beatenberg cạnh bụi thanh lương quả chín đỏ, chỉ lối mòn rêu trơn rồi neo thuyền chờ ngoài lau sậy.",
+        "Beatus mang theo bình dầu olive và chiếc đèn đồng có nắp chắn gió, dẫn Achates leo lên bậc đá dựng đứng một bên là vách lạnh, một bên là vực sâu hun hút.",
+        "Càng lên gần miệng hang, chim rừng im bặt, thông khô cháy xém đen sì, tro xám và xương vụn vương vãi dưới luồng hơi nóng khét lẹt mùi lưu huỳnh; Achates suýt trượt chân và nghe rõ tiếng thở khò khè như ống bễ lò rèn từ trong hang.",
+        "Khi Achates ngỏ ý xin lên dò xét trước, Beatus điềm tĩnh từ chối: \"Người thầy phải bước trước khi con đường trở nên tối tăm nhất\", rồi đánh đá châm sáng ngọn đèn dầu olive nhỏ xíu giữa màn tối.",
+        "Beatus ung dung tiến tới cửa hang; chỉ còn cách vài sải tay, hai đốm mắt đỏ rực như than hồng bừng mở trong bóng tối và cái đầu đầy vảy sừng màu xám thép của con rồng lửa trườn ra khỏi hang.",
+        "Điểm nhấn: Khắc họa hình ảnh người thầy đi trước trong bóng tối, lấy ngọn lửa nhỏ ấm áp đối diện với khối bóng tối khổng lồ."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-12",
+      "globalNumber": 78,
+      "bookId": "quyen-4",
+      "chapterNumber": 12,
+      "section": "Phần II: Thánh Beatus Bên Hồ Thun",
+      "title": "Lời Bình An Trước Hơi Thở Lửa Đỏ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-18",
+      "image": "assets/images/canh-18-beatus-hang-rong.png",
+      "summaryPoints": [
+        "Con rồng bung đôi cánh da rộng chạm hai bên vách đá, làm bụi vôi rơi rào rào, há hàm răng lởm chởm lộ cuống họng đỏ rực sắp phun cột lửa thiêu rụi kẻ xâm phạm.",
+        "Achates nín thở sau bậc đá, tà áo nâu của Beatus bay phần phật trong gió khét, nhưng ông không lùi nửa bước, giơ cao ngọn đèn dầu ngang tầm mắt và nâng gậy tần bì ngăn cơn giận mù quáng.",
+        "Giữa tiếng rít xé gió, Beatus cất giọng trong trẻo vang dội lòng hang: nhân danh Đấng Tạo Hóa dựng nên ánh sáng và dòng nước trong, truyền lời \"Bình an cho nơi đây!\" và lệnh cho sinh linh lạc lối hạ lửa rời đi.",
+        "Trước ánh nhìn không hề khiếp sợ hay thù ghét của Beatus — hoàn toàn trái ngược với những chiến binh run rẩy hoặc hận thù trước đây — luồng lửa trong cổ họng con rồng khựng lại, chỉ còn phụt ra khói đen yếu ớt dù đuôi nó đập nứt tảng đá.",
+        "Khi Beatus bước thêm một bước khẳng định nơi đây thuộc về bình an, con rồng thu cánh rít lên khuất phục, xoay mình lao thẳng xuống khe vực sâu khiến đá lở ầm ầm rồi chìm mất tăm giữa cột nước trắng xóa trên mặt Hồ Thun, vĩnh viễn không quay lại.",
+        "Điểm nhấn: Con rồng tượng trưng cho nỗi sợ và cơn giận được nuôi bằng chính sự hận thù; khi đối diện với lòng bình an tuyệt đối, bóng tối tự sụp đổ."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-13",
+      "globalNumber": 79,
+      "bookId": "quyen-4",
+      "chapterNumber": 13,
+      "section": "Phần II: Thánh Beatus Bên Hồ Thun",
+      "title": "Ngọn Đèn Sáng Bên Vách Đá Rửa Tội",
+      "isEpilogue": false,
+      "illustrationId": "tranh-18",
+      "image": "assets/images/canh-18-beatus-hang-rong.png",
+      "summaryPoints": [
+        "Sau khi cột nước lặng xuống, Achates chạy vào hang cùng thầy; ít giờ sau dân làng cầm cuốc xẻng, bó đuốc leo lên trong lo âu thì sững sờ thấy hai thầy trò đang dùng cành thông quét sạch tro tàn và xương vụn.",
+        "Dân làng bật khóc quỳ xuống cảm tạ nhưng Beatus đỡ mọi người đứng dậy, bảo chính lòng dũng cảm và niềm tin vào ánh sáng đã xua đuổi bóng tối.",
+        "Với sự giúp sức của dân chài và người chăn cừu, hang đá được dọn sạch, xếp tường đá chắn gió, kê ghế gỗ và đặt bàn thờ đơn sơ với quyển sách Phúc Âm cùng ngọn đèn dầu luôn thắp sáng.",
+        "Tin lành lan khắp thung lũng Alps; dân núi và ngư dân thường xuyên leo lên thăm hang, được Beatus chỉ cách hái thảo mộc vách đá (cúc núi, lá xô thơm, cỏ xạ hương) chữa bệnh, giữ sạch nguồn nước và đan lưới bền hơn.",
+        "Mỗi chiều vàng nắng trên đỉnh tuyết, mọi người quây quần chia bánh mì lúa mạch, pho mát núi, sữa dê và nghe Beatus kể chuyện về lòng nhân từ và sự tha thứ; nhiều người xin chịu phép rửa tội bên suối nhỏ, còn thuyền đánh cá đêm trên hồ luôn trông thấy đốm đèn vàng bình yên trên vách đá cao.",
+        "Điểm nhấn: Biến nơi từng là ổ sợ hãi thành mái nhà cộng đồng ấm áp, gắn bó tri thức đời sống thường ngày với ánh sáng tâm linh."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-14",
+      "globalNumber": 80,
+      "bookId": "quyen-4",
+      "chapterNumber": 14,
+      "section": "Phần II: Thánh Beatus Bên Hồ Thun",
+      "title": "Dòng Suối Trong Hang Và Giấc Ngủ Cuối Đời",
+      "isEpilogue": false,
+      "illustrationId": "tranh-18",
+      "image": "assets/images/canh-18-beatus-hang-rong.png",
+      "summaryPoints": [
+        "Sau khi hang đá sạch bóng khói bụi, mạch nước ngầm bị sập tắc năm xưa bỗng khơi thông mạnh mẽ, chảy thành dòng suối trong veo ngọt lành và thác nước trắng xóa đổ xuống Hồ Thun; dân làng coi đó là dòng nước thanh sạch chữa lành.",
+        "Năm tháng trôi qua, Beatus trở thành cụ già râu tóc trắng phau ngoài chín mươi tuổi, ngày ngày ngồi bên cửa hang nghe tiếng thác reo và ngắm Hồ Thun đổi sắc suốt bốn mùa xuân, hạ, thu, đông.",
+        "Chiều nắng đẹp, trẻ con xóm chài mang táo rừng và hạt dẻ nướng leo lên ngồi quanh chân cụ, nghe kể về hòn đảo xanh Hibernia bên kia trời Tây.",
+        "Khi một cậu bé chăn cừu hỏi bao giờ cụ trở về đảo quê hương, Beatus xoa đầu em đáp: \"Ở đâu có những trái tim biết thương yêu, chia sẻ và sống bình an với nhau, nơi đó chính là quê hương của ông rồi.\"",
+        "Một hoàng hôn cuối hạ đỏ rực mặt hồ, giữa tiếng chuông bò núi cao, Beatus trao lại chiếc đèn dầu olive cũ và quyển sách Phúc Âm cho Achates, dặn giữ đèn luôn sáng và lòng người luôn ấm rồi nhắm mắt an nghỉ bên tiếng thác hát; dân vùng hồ an táng ông ngay trong lòng hang đá Beatenberg.",
+        "Điểm nhấn: Khép lại phần II với bài học về quê hương nằm ở tình thương và di sản ánh sáng được trao truyền bền bỉ."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-15",
+      "globalNumber": 81,
+      "bookId": "quyen-4",
+      "chapterNumber": 15,
+      "section": "Phần III: Thánh George Và Con Rồng Lửa",
+      "title": "Thành Silene Bên Đầm Lầy Khói Độc",
+      "isEpilogue": false,
+      "illustrationId": "tranh-19",
+      "image": "assets/images/canh-19-thanh-george.png",
+      "summaryPoints": [
+        "Thành phố Silene ở phương Nam có tường đá màu mật ong vững chãi, chợ búa sầm uất quế hồi, vải lụa và thợ bạc, được cai trị bởi vị vua hiền từ và công chúa duy nhất Sabra dịu dàng.",
+        "Tai họa ập xuống khi một con rồng khổng lồ phủ vảy đồng thau và mắt vàng rực lén vào ẩn dưới đáy đầm lầy phía đông — nơi vốn từng là tổ chim hạc trắng.",
+        "Mặt nước trở nên đục ngầu sủi bọt, từng làn khói xanh khét lẹt thổi vào phố chợ làm cây cối héo úa và dân chúng ngã bệnh mê man.",
+        "Đội kỵ binh dũng cảm nhiều lần kéo ra đánh đuổi nhưng ngựa chiến hoảng loạn lồng lên trước thân hình khổng lồ và hơi thở lửa độc, buộc quân lính phải rút chạy đóng sầm cổng thành.",
+        "Để cứu thành phố, nhà vua và hội đồng trưởng lão đành ký thỏa thuận mỗi ngày nộp hai con cừu béo ngoài tảng đá rìa đầm lầy. Khi đàn cừu cạn sạch và rồng gầm giận dữ đập cổng thành phun khói độc, thành Silene buộc phải lập bình gốm rút thăm công bằng mỗi ngày một mạng người dân — kể cả hoàng gia — khiến tiếng hát trong thành tắt lịm.",
+        "Điểm nhấn: Khắc họa cái giá của sự nhượng bộ trước nỗi sợ: từ hiến cừu đến hiến sinh con người, bóng tối luôn đòi hỏi thêm nếu không ai dám đứng lên chấm dứt."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-16",
+      "globalNumber": 82,
+      "bookId": "quyen-4",
+      "chapterNumber": 16,
+      "section": "Phần III: Thánh George Và Con Rồng Lửa",
+      "title": "Lá Thăm Định Mệnh Của Nàng Công Chúa Trẻ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-19",
+      "image": "assets/images/canh-19-thanh-george.png",
+      "summaryPoints": [
+        "Sang tuần thứ ba đầy khăn tang, buổi sáng định mệnh lá thăm gỗ gọi đúng tên công chúa Sabra, con gái duy nhất của nhà vua.",
+        "Đức vua già khuỵu xuống thềm đá khóc nức nở, xin đem hết vàng bạc và nửa vương quốc đổi lấy mạng con gái; nhưng một người thợ mộc thay mặt dân chúng nghẹn ngào nhắc lại lời hứa công bằng rằng bao gia đình thường dân đã phải tiễn con ra đầm lầy.",
+        "Giữa khoảng sân im lặng xót xa, công chúa Sabra nhẹ nhàng gỡ tay cha, giữ phong thái đoan trang can đảm xin được gánh vác bổn phận công bằng cùng trăm họ, chỉ xin mặc bộ váy cưới lụa trắng thêu chỉ vàng, vòng hoa cam và dải thắt lưng lụa đỏ thẫm.",
+        "Sáng hôm sau, hàng ngàn dân chúng gạt nước mắt đứng trên tường thành tiễn nàng bước qua cổng đồng đóng sầm lại phía sau.",
+        "Sabra một mình bước qua con đường đất phủ tro xám và cây ô liu cháy khô tới phiến đá rìa đầm lầy đang sôi bọt khí hôi tanh, ngồi xuống úp mặt khóc thầm trong nỗi cô độc trước giờ phút chia lìa cuộc sống.",
+        "Điểm nhấn: Nêu bật lòng dũng cảm và tinh thần công bằng cao quý của nàng công chúa trẻ trước khi người hiệp sĩ xuất hiện."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-17",
+      "globalNumber": 83,
+      "bookId": "quyen-4",
+      "chapterNumber": 17,
+      "section": "Phần III: Thánh George Và Con Rồng Lửa",
+      "title": "Chàng Hiệp Sĩ Áo Trắng Bên Bờ Nước Đục",
+      "isEpilogue": false,
+      "illustrationId": "tranh-19",
+      "image": "assets/images/canh-19-thanh-george.png",
+      "summaryPoints": [
+        "Giữa lúc mặt đầm lầy bắt đầu dậy sóng, tiếng vó ngựa dồn dập vang lên từ triền đồi xa: hiệp sĩ George từ vùng Cappadocia phương Đông cưỡi chiến mã trắng như tuyết, mặc giáp bạc và áo choàng trắng thêu chữ thập đỏ tiến tới.",
+        "Thấy thiếu nữ mặc lễ phục lộng lẫy ngồi khóc một mình bên vùng đất chết có cổng thành đóng kín, George ghìm cương tháo mũ sắt lịch thiệp hỏi thăm nguyên do.",
+        "Sabra lo sợ cho tính mạng chàng, vội giục chàng hiệp sĩ xa lạ quay ngựa bỏ chạy kẻo cùng bỏ mạng; nhưng George bình thản từ chối vì chưa từng quen quay lưng bỏ mặc người gặp nạn.",
+        "Sau khi nghe trọn câu chuyện thảm họa thành Silene và lá thăm sáng nay, George đặt tay lên chuôi kiếm, thề nhân danh lòng nhân ái và công lý sẽ ở lại đối đầu với con rồng để giải thoát cho nàng và thành phố.",
+        "Vừa dứt lời thề, mặt nước đầm lầy cuộn trào như vạc sôi, bùn đen bắn tung tóe và con rồng lửa vảy đồng thau khổng lồ trồi lên giữa khói xanh khét lẹt, khóa chặt đôi mắt vàng rực vào hai người trên bờ đá.",
+        "Điểm nhấn: Khắc họa bản chất hào hiệp chân chính: dừng lại lắng nghe và đứng về phía người yếu thế đúng vào khoảnh khắc nguy nan nhất."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-18",
+      "globalNumber": 84,
+      "bookId": "quyen-4",
+      "chapterNumber": 18,
+      "section": "Phần III: Thánh George Và Con Rồng Lửa",
+      "title": "Ngọn Giáo Thép Và Sức Mạnh Không Mang Hận Thù",
+      "isEpilogue": false,
+      "illustrationId": "tranh-19",
+      "image": "assets/images/canh-19-thanh-george.png",
+      "summaryPoints": [
+        "Con rồng dài bằng ba chiếc xe ngựa trườn lên bãi bùn, đập đuôi gai văng đá cuội và phun khói đen pha tàn lửa đỏ rực. George hô Sabra lùi sau tảng đá lớn, đội mũ sắt và nâng cao trường thương thép trên lưng ngựa bạch không hề biết sợ.",
+        "George thúc ngựa tiến lên với trái tim hoàn toàn tỉnh táo và bình lặng, không mang cơn giận mù quáng hay ham muốn giết chóc — chàng hiểu chính sự sợ hãi và hận thù rối loạn mới khiến binh lính thành Silene thảm bại trước đây.",
+        "Khi con rồng lao tới định vồ xé, George điều khiển chiến mã lách gọn sang phải trong gang tấc tránh luồng lửa sượt qua vai áo choàng.",
+        "Chớp đúng khoảnh khắc con rồng chúi đầu lỡ đà để lộ khoảng hở mềm dưới khớp vai trái nơi vảy đồng chưa khép kín, George lao trường thương chuẩn xác như tia chớp đâm xuyên điểm yếu.",
+        "Cán giáo gỗ tần bì gãy đôi, con quái vật rống vang ngã vật xuống lớp tro xám, ngọn lửa trong họng tắt lụi; khi George nhảy xuống rút kiếm đề phòng, con rồng không vùng vẫy nữa mà nhìn vào ánh mắt không hận thù của chàng rồi cụp mắt khuất phục hoàn toàn trước sự kinh ngạc của Sabra.",
+        "Điểm nhấn: Bài học cốt lõi về sức mạnh hiệp sĩ: chiến thắng bền vững đến từ sự sáng suốt, điềm tĩnh và lòng quả cảm không nhuốm hận thù."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-19",
+      "globalNumber": 85,
+      "bookId": "quyen-4",
+      "chapterNumber": 19,
+      "section": "Phần III: Thánh George Và Con Rồng Lửa",
+      "title": "Sợi Thắt Lưng Buộc Con Rồng Về Thành",
+      "isEpilogue": false,
+      "illustrationId": "tranh-19",
+      "image": "assets/images/canh-19-thanh-george.png",
+      "summaryPoints": [
+        "Từ trên tường thành, lính gác và dân chúng reo hò khi thấy quái vật gục ngã, nhưng càng kinh ngạc khi George tra kiếm vào vỏ chứ không giết nó ngay bên bờ đầm lầy.",
+        "Để xóa tan tận gốc nỗi sợ hãi trong lòng người dân, George xin công chúa Sabra tháo sợi thắt lưng lụa đỏ mềm mại ngang hông.",
+        "Chàng nhẹ nhàng luồn dải lụa mỏng ấy vòng qua cổ con thú dữ và thắt nút lỏng; lạ thay, con rồng vảy thép lập tức ngoan ngoãn đứng dậy, cụp cánh đi theo sau như một con vật đã tìm thấy chủ nhân.",
+        "Khi cổng thành mở toang và thấy cả hai dẫn con rồng khổng lồ tiến vào phố, dân chúng ban đầu hoảng loạn chạy trốn, đóng sập cửa sổ và leo lên mái nhà.",
+        "George dẫn con thú vào giữa quảng trường lát đá hoa, vỗ nhẹ gáy cho nó nằm phục im lặng trước đài phun nước rồi cất tiếng gọi bà con bước ra chứng kiến: khi lòng người giữ được sự can đảm và tỉnh táo, ngay cả con rồng dữ tợn nhất cũng phải cúi đầu trước lẽ phải. Cả thành Silene vỡ òa nước mắt hạnh phúc.",
+        "Điểm nhấn: Hình ảnh sợi thắt lưng lụa mềm dẫn con rồng thép là ẩn dụ tuyệt đẹp cho việc thuần hóa cái ác và nỗi sợ bằng sự dịu dàng tỉnh thức."
+      ]
+    },
+    {
+      "id": "quyen-4-chuong-20",
+      "globalNumber": 86,
+      "bookId": "quyen-4",
+      "chapterNumber": 20,
+      "section": "Phần III: Thánh George Và Con Rồng Lửa",
+      "title": "Đống Vàng Trả Lại Cho Người Nghèo Khổ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-19",
+      "image": "assets/images/canh-19-thanh-george.png",
+      "summaryPoints": [
+        "Cả thành Silene đổ chuông đồng mở hội tưng bừng, treo lụa màu khắp ban công đá mật ong. Đức vua ôm con gái hạnh phúc và truyền khiêng ra mười rương gỗ nạm đồng đầy ắp tiền vàng, ngọc trai, đá quý, dâng tặng chàng hiệp sĩ cùng nửa vương quốc.",
+        "George lặng lẽ khép nắp rương lại, cảm ơn lòng hào phóng của nhà vua nhưng từ chối phần thưởng giàu sang: chàng khẳng định người hiệp sĩ không đổi lòng can đảm lấy vàng bạc, chỉ mong từ nay thành phố sống bằng sự thật, công bằng và lòng nhân hậu, không để kẻ yếu chịu thiệt trước kẻ mạnh.",
+        "Chàng xin phép đức vua tự tay phân phát toàn bộ số vàng trong mười chiếc rương cho từng bà góa, cụ già neo đơn và gia đình thợ thủ công mất người thân trong những tuần tang thương, giúp họ dựng lại nhà cửa và mua lại đàn cừu.",
+        "Không giữ lấy một đồng xu nào trong túi yên ngựa, khi hoàng hôn nhuộm tím vùng đầm lầy đã tan khói độc, George từ biệt nhà vua và Sabra lên đường tiếp tục hành trình tới những nơi còn tiếng khóc của người vô tội.",
+        "Khép lại Quyển IV bằng hình ảnh ba ngọn đuốc sáng bất diệt của lòng nhân ái: chiếc áo choàng sẻ đôi của Thánh Martin, ngọn đèn nhỏ bình an của Thánh Beatus và mũi giáo không mang hận thù cùng đôi tay trả lại vàng của Thánh George.",
+        "Điểm nhấn: Hoàn thiện chân dung người hiệp sĩ lý tưởng: không màng danh lợi, dùng sức mạnh để giải phóng và dùng chiến lợi phẩm để chữa lành cộng đồng, đồng thời kết nối trọn vẹn tinh thần cả ba phần Quyển IV."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-01",
+      "globalNumber": 87,
+      "bookId": "quyen-5",
+      "chapterNumber": 1,
+      "section": "Phần I: Hiệp Sĩ Henry Người Khốn Khổ",
+      "title": "Lãnh Chúa Kiêu Hãnh Thành Swabia",
+      "isEpilogue": false,
+      "illustrationId": "tranh-20",
+      "image": "assets/images/canh-20-henry-swabia.png",
+      "summaryPoints": [
+        "Tại vùng đất Swabia trù phú miền nam nước Đức, chàng lãnh chúa trẻ Henry sở hữu lâu đài đá, bảy trang trại lớn, vườn nho và danh tiếng hiệp sĩ vô địch trên sân đấu thương.",
+        "Chàng hào hoa, biết chơi đàn hạc, làm thơ và rộng rãi với người hành hương, nhưng thầm nuôi niềm tự mãn sâu kín khi nghĩ mọi tài hoa và vinh quang đều do sức riêng của mình tạo nên.",
+        "Một buổi chiều mùa gặt, vị linh mục già dưới gốc sồi nhắc khéo Henry đừng quên rằng mọi ánh sáng đẹp nhất trên mặt đất đều là món quà từ Trời cao.",
+        "Henry cười sảng khoái khẳng định tất cả nhờ mười năm rèn luyện của đôi tay mình rồi thúc ngựa phi đi trong màn bụi vàng hoàng hôn.",
+        "Điểm nhấn: Khắc họa đỉnh cao vinh quang và hạt giống kiêu hãnh kín đáo trong trái tim vị hiệp sĩ trẻ trước biến cố bất ngờ."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-02",
+      "globalNumber": 88,
+      "bookId": "quyen-5",
+      "chapterNumber": 2,
+      "section": "Phần I: Hiệp Sĩ Henry Người Khốn Khổ",
+      "title": "Căn Bệnh Tách Lìa Cả Thế Giới",
+      "isEpilogue": false,
+      "illustrationId": "tranh-20",
+      "image": "assets/images/canh-20-henry-swabia.png",
+      "summaryPoints": [
+        "Mùa đông lạnh giá ở Swabia, Henry phát hiện những đốm trắng xám tê dại trên cánh tay trái rồi lan nhanh ra mặt và bàn tay, giọng hát trong trẻo hóa khàn đặc.",
+        "Vị danh y địa phương khám dưới ánh nến và tái mặt kết luận chàng mắc bệnh phong dữ. Theo luật Trung Cổ, người bệnh phong bị tách khỏi nhà thờ, bàn tiệc và cộng đồng.",
+        "Đại sảnh lâu đài nhanh chóng vắng lặng; bạn bè quý tộc chỉ gửi lời thăm từ xa. Trong nỗi cô đơn tuyệt vọng, Henry đập vỡ cốc vàng và quyết định đi tìm thầy thuốc cứu chữa.",
+        "Quấn khăn kín mặt với hai gia nhân trung thành, Henry vượt núi tuyết sang thành phố Montpellier (miền nam nước Pháp), nhưng các giáo sư trường y lắc đầu bảo thảo dược không chữa nổi; chỉ một bác sĩ già gợi ý xuống thành Salerno ở nước Ý.",
+        "Điểm nhấn: Sự sụp đổ hoàn toàn của danh vọng bên ngoài và nỗi cô độc khắc nghiệt buộc Henry bước vào cuộc tìm kiếm tận cùng."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-03",
+      "globalNumber": 89,
+      "bookId": "quyen-5",
+      "chapterNumber": 3,
+      "section": "Phần I: Hiệp Sĩ Henry Người Khốn Khổ",
+      "title": "Lời Phán Kỳ Lạ Ở Thành Y Học Salerno",
+      "isEpilogue": false,
+      "illustrationId": "tranh-20",
+      "image": "assets/images/canh-20-henry-swabia.png",
+      "summaryPoints": [
+        "Xuôi bán đảo Ý tới thành cảng Salerno bên vịnh Địa Trung Hải, Henry tìm gặp vị danh y có chòm râu bạc và đôi mắt thấu suốt lòng người.",
+        "Vị thầy thuốc lắng nghe câu chuyện rồi chậm rãi nói bệnh của Henry vừa có thể chữa, vừa vô phương cứu chữa: vàng bạc và rễ cây chỉ rửa vết thương ngoài da, không tẩy được căn bệnh đã ngấm vào huyết mạch.",
+        "Theo cổ thư, phương thuốc duy nhất là máu nơi trái tim của một thiếu nữ trong sáng, hoàn toàn tự nguyện hiến dâng mạng sống mình mà không bị mua chuộc hay ép buộc.",
+        "Henry sững sờ nhận ra chẳng ai trên đời tự nguyện chết thay cho một kẻ xa lạ tàn phế, đành trả tiền vàng rồi lặng lẽ quay ngựa về bắc trong nỗi tuyệt vọng lạnh lẽo.",
+        "Điểm nhấn: Đặt ra nghịch lý tâm linh cốt lõi: sự sống không thể mua bằng tiền bạc hay quyền uy, chỉ có thể chạm tới qua tình yêu thương thuần khiết vô điều kiện."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-04",
+      "globalNumber": 90,
+      "bookId": "quyen-5",
+      "chapterNumber": 4,
+      "section": "Phần I: Hiệp Sĩ Henry Người Khốn Khổ",
+      "title": "Túp Lều Nông Dân Bên Bìa Rừng Thông",
+      "isEpilogue": false,
+      "illustrationId": "tranh-20",
+      "image": "assets/images/canh-20-henry-swabia.png",
+      "summaryPoints": [
+        "Trở về Swabia, Henry từ bỏ lâu đài đá, đem toàn bộ gia sản chia cho người nghèo, tu viện và họ hàng; chàng chỉ giữ lại một trang trại nhỏ bên bìa rừng thông nơi gia đình tá điền trung hậu sinh sống.",
+        "Gia đình nông dân đón vị chủ nhân cũ tiều tụy bằng sự ấm áp chân thành, dọn căn buồng rơm sạch sẽ và ngày ngày mang súp nóng, sữa dê tươi cho chàng.",
+        "Cô con gái út trong nhà gắn bó với Henry nhất: em không sợ hãi mà ngày ngày ngồi bên bậu cửa kể chuyện rừng thông và hái hoa chuông xanh cho chàng. Henry âu yếm gọi em là \"Cô vợ bé nhỏ của ta\" và tặng những món quà nhỏ như gương đồng, ruy băng lam, nhẫn bạc mảnh.",
+        "Suốt ba năm bình yên nơi túp lều gỗ, bệnh thể xác của Henry ngày càng nặng hơn, nhưng trái tim kiêu hãnh xưa đã mềm dịu lại nhờ tình người mộc mạc.",
+        "Điểm nhấn: Khung cảnh chữa lành đầu tiên diễn ra trong tâm hồn qua lòng hiếu khách chân chất và tình bạn trong sáng của cô bé nông dân."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-05",
+      "globalNumber": 91,
+      "bookId": "quyen-5",
+      "chapterNumber": 5,
+      "section": "Phần I: Hiệp Sĩ Henry Người Khốn Khổ",
+      "title": "Quyết Định Trong Đêm Thầm Lặng Của Cô Gái Nhỏ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-21",
+      "image": "assets/images/canh-21-henry-salerno.png",
+      "summaryPoints": [
+        "Một chiều thu, Henry nghe bác nông dân lo lắng cho số phận của mình nếu chàng qua đời, bèn bước ra kể thật cho cả nhà nghe lời phán kỳ lạ của vị thầy thuốc thành Salerno.",
+        "Cả nhà lặng đi vì thương xót, riêng cô bé nhìn sâu vào ngọn lửa với ánh mắt suy tư khác thường. Đêm khuya, em khóc ướt gối khiến cha mẹ thức giấc gặng hỏi.",
+        "Cô bé bình tĩnh thưa với cha mẹ rằng em không sợ cái chết, và xin được đi Salerno để hiến dâng mạng sống cứu Henry — vừa cứu người chủ nhân từ, vừa bảo vệ mái ấm cho cả gia đình.",
+        "Sau hai đêm thuyết phục bằng sự chín chắn và ánh sáng bình an vượt xa tuổi tác, cha mẹ em gạt nước mắt ưng thuận. Henry ban đầu kinh ngạc gạt đi, nhưng rồi một tia hy vọng ích kỷ chợt lóe lên khiến chàng bán nốt đồ đạc cuối cùng để đưa em lên đường về phương nam.",
+        "Điểm nhấn: Sự dũng cảm tinh khiết của cô gái nhỏ tương phản sắc nét với nỗi yếu lòng rất người của Henry khi đứng trước cơ hội sống sót."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-06",
+      "globalNumber": 92,
+      "bookId": "quyen-5",
+      "chapterNumber": 6,
+      "section": "Phần I: Hiệp Sĩ Henry Người Khốn Khổ",
+      "title": "Ngưỡng Cửa Thành Salerno Và Giây Phút Thức Tỉnh",
+      "isEpilogue": false,
+      "illustrationId": "tranh-21",
+      "image": "assets/images/canh-21-henry-salerno.png",
+      "summaryPoints": [
+        "Tới Salerno, vị danh y kinh ngạc gặp lại Henry cùng cô thiếu nữ thanh tú. Ông hỏi thử lòng em ba lần sau cánh cửa đóng kín, nhưng em vẫn mỉm cười kiên định, giục ông sớm hành động.",
+        "Trong căn phòng khóa chặt phía trong, vị thầy thuốc đặt cô bé lên bàn vải trắng rồi mài lưỡi dao thép trên đá. Tiếng xoẹt... xoẹt... lạnh lẽo vang ra hành lang nơi Henry đứng chờ.",
+        "Nhìn qua khe hở giữa hai tấm ván gỗ, Henry thấy cô bé nằm bình thản, sáng ngời vẻ thanh cao như thiên thần đang sẵn sàng chết thay cho mình.",
+        "Một tia sáng bừng tỉnh đánh tan bức tường ích kỷ trong Henry: chàng nhận ra sinh mạng mình không đáng giá bằng một sợi tóc của em, và nếu đánh đổi em để sống thì linh hồn chàng mới thực sự thối rữa. Chàng đập cửa hét lớn \"Dừng lại!\", chọn giữ bệnh tật suốt đời để cứu em. Cô bé bật khóc tiếc nuối vì thương chàng, còn Henry dịu dàng an ủi em và rủ em quay về nhà.",
+        "Điểm nhấn: Đỉnh điểm chuyển hóa nội tâm của cả câu chuyện — chiến thắng của lòng thương xót và sự từ bỏ cái tôi ích kỷ."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-07",
+      "globalNumber": 93,
+      "bookId": "quyen-5",
+      "chapterNumber": 7,
+      "section": "Phần I: Hiệp Sĩ Henry Người Khốn Khổ",
+      "title": "Con Đường Về Xanh Mướt Và Phép Lạ Lòng Nhân",
+      "isEpilogue": false,
+      "illustrationId": "tranh-21",
+      "image": "assets/images/canh-21-henry-salerno.png",
+      "summaryPoints": [
+        "Rời Salerno với túi tiền vơi cạn và thân thể vẫn đầy vết sẹo, nhưng Henry cảm thấy tự do và nhẹ nhõm lạ thường; chàng nhường ngựa êm cho cô bé và đi bộ chăm sóc em suốt đường dài về bắc.",
+        "Một buổi sáng tinh mơ khi sắp về tới rừng thông Swabia, Henry cúi xuống dòng suối trong vắt rửa mặt và cô gái nhỏ kinh ngạc phát hiện toàn bộ đốm trắng, vết sẹo phong trên mặt và tay chàng đã biến mất hoàn toàn — làn da chàng sáng khỏe như phép màu.",
+        "Đấng Tạo Hóa đã chữa lành cả thân xác lẫn tâm hồn chàng sau giây phút chọn lòng nhân ở Salerno.",
+        "Về tới quê hương, cha mẹ nông dân và bạn bè cũ vỡ òa đón mừng. Henry tặng trang trại trù phú nhất cho gia đình tá điền, và ít lâu sau, khi cô gái nhỏ trưởng thành, chàng làm lễ cưới nàng trong sự chúc phúc của toàn xứ Swabia, sống đời khiêm nhường và bác ái.",
+        "Điểm nhấn: Phép màu thực sự đến từ sự đầu hàng của lòng kiêu hãnh; tình yêu bình đẳng và lòng biết ơn trở thành nền tảng cho cuộc đời mới của Henry."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-08",
+      "globalNumber": 94,
+      "bookId": "quyen-5",
+      "chapterNumber": 8,
+      "section": "Phần II: Thương Nhân Gerald Hiền Lành",
+      "title": "Niềm Kiêu Hãnh Của Hoàng Đế Otto",
+      "isEpilogue": false,
+      "illustrationId": "tranh-22",
+      "image": "assets/images/canh-22-gerald-cologne.png",
+      "summaryPoints": [
+        "Hoàng đế Otto cai trị hùng mạnh, xây giáo đường đá trắng lộng lẫy ở Magdeburg và hằng năm ban phát nhiều vàng bạc cho tu viện cùng dân nghèo.",
+        "Một buổi sáng xuân sau lễ dâng hương, đứng ngắm công trình nguy nga và đoàn người nhận bố thí, Otto thầm cầu nguyện hỏi Trời cao xem trên đời có ai làm nhiều việc thiện hơn mình và ngai vàng nào trên thiên đàng dành cho mình.",
+        "Không gian nhà thờ lặng phắc; một giọng nói trong trẻo từ luồng ánh sáng cất lên nhắc Otto rằng ngài cho đi vẫn còn ghi sổ công trạng trong lòng, và bảo ngài hãy sang phía tây tới thành Cologne tìm gặp thương nhân Gerald Hiền Lành.",
+        "Vừa kinh ngạc vừa tự ái vì phải học từ một lái buôn áo vải, sáng hôm sau Otto đổi áo choàng xám bình dị lên đường về bờ sông Rhine.",
+        "Điểm nhấn: Mở đầu câu chuyện thứ hai bằng sự đối lập giữa \"làm thiện để được khen thưởng\" và \"làm thiện vô danh\"."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-09",
+      "globalNumber": 95,
+      "bookId": "quyen-5",
+      "chapterNumber": 9,
+      "section": "Phần II: Thương Nhân Gerald Hiền Lành",
+      "title": "Người Thương Nhân Khiêm Tốn Thành Cologne",
+      "isEpilogue": false,
+      "illustrationId": "tranh-22",
+      "image": "assets/images/canh-22-gerald-cologne.png",
+      "summaryPoints": [
+        "Otto tới thương cảng Cologne sầm uất bên bờ sông Rhine, nơi người dân ai cũng chỉ ngay tới ngôi nhà đá giản dị có băng ghế gỗ, bình nước mát và rổ bánh mì trước cửa dành cho khách lỡ đường.",
+        "Gặp ông Gerald tóc hoa râm bình dị bên bàn sổ sách, Otto xưng danh Hoàng đế và kể lại lời phán ở Magdeburg.",
+        "Gerald khiêm nhường quỳ xuống thưa mình chỉ là kẻ lái buôn giữ chữ tín, nộp đủ thuế và không có công đức gì sánh với quân vương.",
+        "Trước mệnh lệnh của Hoàng đế buộc phải kể lại đầu đuôi vì sao mang tên Gerald Hiền Lành, ông thở dài mời nhà vua ngồi bên bếp lửa và bắt đầu hồi tưởng một chuyến hải hành nhiều năm trước.",
+        "Điểm nhấn: Sự khiêm tốn chân thật của Gerald khiến uy quyền hoàng đế trở nên nhỏ bé, mở ra phần hồi ức trung tâm của câu chuyện."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-10",
+      "globalNumber": 96,
+      "bookId": "quyen-5",
+      "chapterNumber": 10,
+      "section": "Phần II: Thương Nhân Gerald Hiền Lành",
+      "title": "Chuyến Thuyền Bão Tố Tới Bờ Biển Ma-rốc",
+      "isEpilogue": false,
+      "illustrationId": "tranh-22",
+      "image": "assets/images/canh-22-gerald-cologne.png",
+      "summaryPoints": [
+        "Thời trẻ, Gerald dốc toàn bộ gia sản và bạc vay của bạn hàng chất lên ba con tàu lớn để đi buôn từ sông Rhine tới Địa Trung Hải, nước Nga và Cận Đông.",
+        "Thương vụ thắng lớn giúp khoang tàu chất đầy vàng bạc, gấm vóc và đá quý. Nhưng trên đường về gần eo biển Gibraltar, một cơn bão biển kéo dài bảy ngày đêm xé toạc buồm và bẻ gãy cột tàu.",
+        "Sáng ngày thứ tám, đoàn tàu trôi dạt vào vịnh biển cát vàng rực dưới chân núi đá đỏ bên bờ Bắc Phi — xứ Ma-rốc.",
+        "Tiểu vương Stranmur mặc áo lụa xanh ngọc chèo thuyền ra tiếp đón lịch thiệp theo phong tục hiệp sĩ, cho thợ mộc sửa tàu và mở tiệc trái cây chiêu đãi thủy thủ đoàn phương Bắc.",
+        "Điểm nhấn: Hành trình phiêu lưu biển cả sống động, đồng thời khắc họa sự gặp gỡ tôn trọng giữa thương nhân châu Âu và tiểu vương Bắc Phi."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-11",
+      "globalNumber": 97,
+      "bookId": "quyen-5",
+      "chapterNumber": 11,
+      "section": "Phần II: Thương Nhân Gerald Hiền Lành",
+      "title": "Những Người Tù Áo Rách Sau Song Sắt",
+      "isEpilogue": false,
+      "illustrationId": "tranh-22",
+      "image": "assets/images/canh-22-gerald-cologne.png",
+      "summaryPoints": [
+        "Thấy Gerald trung thực và hào sảng, Stranmur mở cánh cổng sắt sau vườn cam cho chàng xem \"một thứ hàng hóa đặc biệt\": hai mươi bốn tù nhân đắm tàu bị giam giữ hơn một năm.",
+        "Trong sân đá lạnh là mười hai hiệp sĩ Anh, mười hai phụ nữ quý tộc áo rách tả tơi và nàng Công chúa Irene xứ Na Uy tóc vàng óng giữ dáng đứng kiêu hãnh bình tĩnh.",
+        "Một hiệp sĩ già kể họ theo Hoàng tử William nước Anh đi đón Công chúa Irene làm lễ cưới nhưng gặp bão đắm tàu; Hoàng tử mất tích, còn họ chờ tiền chuộc mãi chẳng thấy tin từ quê nhà.",
+        "Tiểu vương Stranmur đề nghị đổi cả hai mươi bốn con người ấy lấy toàn bộ hàng hóa trên ba con tàu của Gerald. Chàng thương nhân rơi vào thế tiến thoái lưỡng nan vì đó là cả gia tài lẫn nợ bạn hàng ở Cologne.",
+        "Điểm nhấn: Đặt nhân vật vào lựa chọn đạo đức thực tế giữa an toàn tài chính cá nhân và tự do của hai mươi bốn sinh mạng vô tội."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-12",
+      "globalNumber": 98,
+      "bookId": "quyen-5",
+      "chapterNumber": 12,
+      "section": "Phần II: Thương Nhân Gerald Hiền Lành",
+      "title": "Toàn Bộ Kho Hàng Đổi Lấy Tự Do",
+      "isEpilogue": false,
+      "illustrationId": "tranh-23",
+      "image": "assets/images/canh-23-gerald-chuoc-tu.png",
+      "summaryPoints": [
+        "Suốt đêm mất ngủ bên ô cửa sổ nhìn ra biển Ma-rốc, Gerald đấu tranh giữa nỗi lo phá sản ở Cologne và ánh mắt của những tù nhân sau song sắt, để rồi nhận ra Đấng Tạo Hóa đưa mình tới đây để cứu người chứ không chỉ chở lụa.",
+        "Bình minh lên, Gerald dõng dạc đồng ý trao toàn bộ lụa là, hương liệu và vàng bạc trên ba tàu để chuộc tất cả hai mươi bốn người.",
+        "Tiểu vương Stranmur cảm động đến rơi chén trà bạc, thề không lấy thêm đồng nào và tặng miễn phí lương thực, nước ngọt cùng buồm mới cho tàu về bắc.",
+        "Gerald từ chối chiếc vòng ngọc bích của Irene và không bắt các hiệp sĩ Anh ký giấy nợ khi họ hồi hương. Riêng Irene chưa có đường về Na Uy vì chiến tranh, nên Gerald cùng vợ đón nàng về Cologne chăm sóc như con ruột.",
+        "Điểm nhấn: Hành động quảng đại tuyệt đối không tính toán lợi ích tương lai, làm sáng bừng tinh thần hiệp sĩ trong dáng vóc một thương nhân."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-13",
+      "globalNumber": 99,
+      "bookId": "quyen-5",
+      "chapterNumber": 13,
+      "section": "Phần II: Thương Nhân Gerald Hiền Lành",
+      "title": "Tháng Ngày Chờ Đợi Bên Dòng Sông Rhine",
+      "isEpilogue": false,
+      "illustrationId": "tranh-23",
+      "image": "assets/images/canh-23-gerald-chuoc-tu.png",
+      "summaryPoints": [
+        "Trở về Cologne trắng tay, Gerald trả nợ bạn hàng và cần mẫn làm lại từ cửa hàng nhỏ ven sông, nhưng mái nhà dưới giàn thường xuân luôn tràn đầy tình yêu thương dành cho Irene.",
+        "Hai năm ròng dò hỏi khắp các cảng từ London tới Oslo không thấy tung tích Hoàng tử William, vợ chồng Gerald bàn với Irene kết hôn cùng người con trai hiền lành của họ để nàng có chốn nương thân. Irene rơi lệ đồng ý vì lòng biết ơn.",
+        "Đúng sáng ngày cưới rộn ràng chuông lễ, một người hành hương rách rưới, chân trần rướm máu gõ cửa bước vào sân tiệc — Irene nhận ra ngay đó chính là Hoàng tử William sống sót sau vụ đắm tàu!",
+        "Dù con trai mình đau lòng thầm lặng, Gerald lập tức ôm chầm lấy chàng hoàng tử, khuyên con nhường lại áo lễ cho William và biến tiệc cưới thành ngày đoàn tụ cho đôi uyên ương hoàng tộc.",
+        "Điểm nhấn: Thử thách thứ hai còn sâu hơn cả mất tiền bạc: buông bỏ cả hạnh phúc riêng của gia đình để trả lại người thương cho đúng chủ nhân."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-14",
+      "globalNumber": 100,
+      "bookId": "quyen-5",
+      "chapterNumber": 14,
+      "section": "Phần II: Thương Nhân Gerald Hiền Lành",
+      "title": "Bài Học Khiêm Nhường Giữa Cung Vàng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-23",
+      "image": "assets/images/canh-23-gerald-chuoc-tu.png",
+      "summaryPoints": [
+        "Sau lễ cưới rực rỡ tại Cologne, William chuẩn bị đưa Irene về Westminster đăng quang; chàng tha thiết mời Gerald sang London nhận tước Công tước và kho báu gấp trăm lần đã mất.",
+        "Gerald từ chối mọi tước hiệu và lãnh địa, chỉ xin nhận lại chiếc trâm cài áo bằng bạc giản dị của Irene làm kỷ niệm tặng vợ, rồi trở về bàn sổ sách tiếp tục đời sống thầm lặng.",
+        "Nghe xong câu chuyện bên bếp lửa tàn, Hoàng đế Otto bật khóc, đứng dậy cúi mình thật thấp trước ông lái buôn áo len nâu vì nhận ra trẫm luôn ghi sổ công đức, còn Gerald cho đi trọn vẹn rồi quên sạch.",
+        "Trở về Magdeburg, Otto học theo Gerald, dựng những ngôi nhà thương không khắc tên mình lên cổng đá và sống phần đời còn lại trong sự khiêm nhường.",
+        "Điểm nhấn: Chiếc trâm bạc nhỏ bé chiến thắng ngai vàng kiêu hãnh, khép lại bài học sâu sắc về lòng nhân ái không phô trương."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-15",
+      "globalNumber": 101,
+      "bookId": "quyen-5",
+      "chapterNumber": 15,
+      "section": "Phần III: Hiệp Sĩ Peter Và Công Nương Magelone",
+      "title": "Chàng Hiệp Sĩ Đeo Chìa Khóa Bạc Xứ Provence",
+      "isEpilogue": false,
+      "illustrationId": "tranh-24",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "summaryPoints": [
+        "Tại miền Provence ngập tràn hoa oải hương và gió biển Địa Trung Hải, chàng hiệp sĩ trẻ Peter tinh thông cưỡi ngựa, đấu thương và gảy đàn luýt xin phép cha mẹ lên đường tới hội đấu thương lớn tại Naples (miền nam nước Ý).",
+        "Bá tước cha đồng ý cho con sải cánh; người mẹ trao cho Peter bọc lụa đỏ đựng ba chiếc nhẫn vàng nạm hồng ngọc và ngọc bích, dặn chỉ trao cho người con gái xứng đáng gắn bó trọn đời.",
+        "Peter cho khắc hình hai chiếc chìa khóa bằng bạc bắt chéo lên khiên và mũ giáp làm biểu tượng lòng trung tín giữ gìn bí mật cao quý.",
+        "Chàng cưỡi con bạch mã lên đường hướng về vịnh Naples, giấu kín tên tuổi thật giữa những thị trấn cổ nước Ý.",
+        "Điểm nhấn: Giới thiệu hình tượng hiệp sĩ trẻ mang lý tưởng tinh khôi cùng hai kỷ vật dẫn đường: huy hiệu chìa khóa bạc và ba chiếc nhẫn vàng."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-16",
+      "globalNumber": 102,
+      "bookId": "quyen-5",
+      "chapterNumber": 16,
+      "section": "Phần III: Hiệp Sĩ Peter Và Công Nương Magelone",
+      "title": "Đấu Trường Thành Naples Và Ánh Mắt Công Nương",
+      "isEpilogue": false,
+      "illustrationId": "tranh-24",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "summaryPoints": [
+        "Kinh thành Naples rực rỡ cờ hoa mở hội đấu thương quy tụ kỵ sĩ khắp châu Âu. Giấu danh tính, Peter ghi danh với tên Hiệp sĩ Chìa Khóa Bạc.",
+        "Trong ba ngày thi đấu, Peter toàn thắng bằng kỹ nghệ điêu luyện và phong thái cao thượng — luôn nhảy xuống ngựa đỡ đối thủ bại trận đứng dậy thay vì kiêu ngạo.",
+        "Từ lễ đài, Công chúa Magelone đem lòng cảm mến đức hạnh của chàng hiệp sĩ vô danh. Bà nhũ mẫu nhân hậu nhận ra tấm lòng chân thành của cả hai nên kín đáo sắp xếp cuộc gặp nơi vườn cam dưới ánh trăng.",
+        "Peter gửi tặng Magelone chiếc nhẫn vàng thứ nhất của mẹ mình; nàng đáp lễ bằng chiếc dây chuyền mặt ngọc và cùng chàng trao lời thề thủy chung bên giếng nước cổ.",
+        "Điểm nhấn: Khắc họa tình cảm chớm nở trong sáng, trọng danh dự và giàu chất thơ của thời đại hiệp sĩ Trung Cổ."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-17",
+      "globalNumber": 103,
+      "bookId": "quyen-5",
+      "chapterNumber": 17,
+      "section": "Phần III: Hiệp Sĩ Peter Và Công Nương Magelone",
+      "title": "Con Quạ Đen Và Ba Chiếc Nhẫn Vàng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-24",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "summaryPoints": [
+        "Vua cha ép Magelone kết hôn với một công tước già quyền thế để củng cố liên minh. Không muốn phá vỡ lời thề, nàng gửi toàn bộ bọc lụa đỏ ba chiếc nhẫn cho Peter và xin chàng đưa mình trốn về Provence.",
+        "Đêm khuya, cả hai lẻn qua cổng sau thành Naples, phi ngựa dọc bờ biển hướng về phương bắc. Trưa ngày thứ hai, họ dừng nghỉ dưới gốc sồi nhìn ra biển cả.",
+        "Trong lúc Magelone ngủ say, Peter mở bọc lụa đỏ ngắm ba chiếc nhẫn rồi đặt tạm lên phiến đá phẳng để chỉnh lại yên ngựa cho nàng.",
+        "Một con quạ đen trên cành cao sà xuống quắp gọn bọc lụa đỏ sáng rực bay ra phía bờ biển. Sợ đánh thức nàng, Peter ném sỏi đuổi theo tới mỏm đá rồi nhảy lên một chiếc thuyền đánh cá nhỏ chèo đuổi ra tận hòn đảo đá ngoài khơi.",
+        "Điểm nhấn: Biến cố bất ngờ xoay quanh một vật rất nhỏ (bọc lụa đỏ) dẫn tới cuộc chia lìa dài nhiều năm giữa đôi bạn trẻ."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-18",
+      "globalNumber": 104,
+      "bookId": "quyen-5",
+      "chapterNumber": 18,
+      "section": "Phần III: Hiệp Sĩ Peter Và Công Nương Magelone",
+      "title": "Giông Biển Và Những Năm Tháng Xa Xăm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-24",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "summaryPoints": [
+        "Ngoài khơi, con quạ đen giật mình trước gió mạnh đánh rơi bọc lụa đỏ chứa ba chiếc nhẫn chìm xuống đáy biển sâu. Khi Peter định quay thuyền về bờ tìm Magelone, một cơn bão lốc bất ngờ thổi dạt chiếc thuyền nhỏ ra xa đất liền suốt đêm.",
+        "Hôm sau, quá kiệt sức giữa biển vắng, Peter bị hải tặc bắt giữ, đưa sang bờ biển châu Phi bán làm nô lệ tại cảng Alexandria (Ai Cập).",
+        "Quan tổng quản vườn hoàng gia nhận thấy đức tính trung thực và cần mẫn của chàng nên giao cho chàng chăm sóc khu vườn chà là, lựu đỏ và hoa nhài bên đài phun nước.",
+        "Suốt nhiều năm, Peter chăm chút mảnh vườn rực rỡ đến mức được Quốc vương Ai Cập tin yêu quý mến, nhưng đêm nào dưới ánh trăng Alexandria chàng cũng đau đáu hướng về phương bắc nhớ Magelone.",
+        "Điểm nhấn: Dù rơi vào cảnh nô lệ xa quê hương, phẩm chất hiệp sĩ của Peter vẫn tỏa sáng qua sự trung tín và bàn tay chăm sóc sự sống."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-19",
+      "globalNumber": 105,
+      "bookId": "quyen-5",
+      "chapterNumber": 19,
+      "section": "Phần III: Hiệp Sĩ Peter Và Công Nương Magelone",
+      "title": "Ngôi Nhà Thương Bên Vịnh Biển Yên Bình",
+      "isEpilogue": false,
+      "illustrationId": "tranh-24",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "summaryPoints": [
+        "Tỉnh dậy dưới tán sồi không thấy Peter đâu, Magelone tìm kiếm dọc bờ biển trong tuyệt vọng nhưng chỉ còn ba con ngựa và tiếng sóng vỗ.",
+        "Nhớ lời hẹn năm xưa, nàng lau khô nước mắt đi tiếp về phía bắc hướng tới Provence. Dọc đường, nàng đổi bộ váy lụa công chúa lấy áo vải nâu thô và khăn trùm đầu của một bà lão hành hương để tránh bị quân lính truy đuổi.",
+        "Tới một vịnh biển yên tĩnh tại Provence gần tòa thành của cha mẹ Peter, nàng dùng số vàng còn lại dựng Ngôi Nhà Thương Bình An và một nhà nguyện trắng đón thủy thủ đắm tàu cùng người bệnh nghèo.",
+        "Suốt nhiều năm, dưới danh nghĩa nữ y sĩ trùm khăn trắng, Magelone cần mẫn chăm sóc bao người khốn cùng — được cả cha mẹ Peter kính trọng gửi lương thực hỗ trợ mà không hề biết thân phận thật của nàng.",
+        "Điểm nhấn: Khẳng định sức mạnh chủ động và lòng nhân từ bền bỉ của Magelone: nỗi đau chia lìa được chuyển hóa thành mái nhà sưởi ấm cho tha nhân."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-20",
+      "globalNumber": 106,
+      "bookId": "quyen-5",
+      "chapterNumber": 20,
+      "section": "Phần III: Hiệp Sĩ Peter Và Công Nương Magelone",
+      "title": "Chú Cá Biển Mang Trở Lại Kỷ Vật Xưa",
+      "isEpilogue": false,
+      "illustrationId": "tranh-24",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "summaryPoints": [
+        "Cảm động trước sự tận tụy suốt nhiều năm của Peter, Quốc vương Ai Cập ban tự do và tặng túi vàng cho chàng đáp tàu buôn vượt Địa Trung Hải về Provence.",
+        "Gần tới bờ biển Pháp, Peter mắc cơn sốt biển nặng nằm mê man; vị thuyền trưởng nhân hậu đưa chàng lên bờ ngay trước cửa Ngôi Nhà Thương Bình An để được chăm sóc.",
+        "Chỉ hai ngày trước đó, một bác ngư dân biếu nhà thương con cá biển khổng lồ vảy bạc vừa đánh bắt được.",
+        "Khi tự tay mổ cá trong căn bếp nắng trưa, Magelone kinh ngạc tìm thấy nguyên vẹn chiếc bọc lụa đỏ đã sờn nước biển với cả ba chiếc nhẫn vàng gia bảo sáng lấp lánh bên trong bụng cá; nàng quỳ tạ ơn vì biết người xưa sắp trở về.",
+        "Điểm nhấn: Hai mạch truyện song song sau nhiều năm xa cách hội tụ kỳ diệu qua hình ảnh những chiếc nhẫn từ lòng đại dương trở lại bàn tay trung tín."
+      ]
+    },
+    {
+      "id": "quyen-5-chuong-21",
+      "globalNumber": 107,
+      "bookId": "quyen-5",
+      "chapterNumber": 21,
+      "section": "Phần III: Hiệp Sĩ Peter Và Công Nương Magelone",
+      "title": "Đôi Tay Quen Thuộc Bên Giường Bệnh",
+      "isEpilogue": false,
+      "illustrationId": "tranh-24",
+      "image": "assets/images/canh-24-peter-magelone.png",
+      "summaryPoints": [
+        "Được đưa vào nhà thương trong cơn sốt mê man, Peter không nhận ra nữ y sĩ trùm khăn trắng ngày đêm đắp khăn mát và sắc thuốc chăm sóc cho mình chính là Magelone.",
+        "Khi khỏe lại vào một buổi chiều gió biển dịu êm, Peter tâm sự kể lại trọn vẹn đời mình cho ân nhân nghe và xin được ở lại làm người làm vườn cho nhà thương suốt đời để tưởng nhớ Magelone.",
+        "Nữ y sĩ ngừng kim chỉ bước vào phòng trong, rồi bước ra trong bộ váy lụa xanh thẫm thanh cao, mái tóc vàng xõa vai cùng bọc lụa đỏ nâng ba chiếc nhẫn vàng ròng.",
+        "Hai người vỡ òa nhận ra nhau sau bao năm lưu lạc, trở về đoàn tụ cùng cha mẹ Peter tại tòa thành bên sông Rhône, cử hành lễ cưới bảy ngày đêm chung vui cùng người nghèo và thủy thủ, rồi xây một ngôi thánh đường trắng ngay bên vịnh biển để ghi nhớ lời thề thủy chung và lòng phụng sự.",
+        "Điểm nhấn: Kết thúc trọn vẹn Quyển V — tình yêu đẹp nhất không dừng lại ở hạnh phúc riêng tư mà nở hoa thành ngôi nhà thương và ngọn đèn bình an cho cả cộng đồng."
+      ]
+    }
+  ]
+}
