@@ -128,15 +128,21 @@ export interface WaldorfStory {
 export interface VoiceRecording {
   id: string;
   storyId: string;
+  lang?: "vi" | "en" | "zh";
   level?: PracticeLevel;
   sceneOrd: number;
+  sceneId?: string;
+  sceneTitle?: string;
   label: string;
   ancientBookId?: string;
   ancientBookTitle?: string;
   audioUrl: string;
   mimeType?: string;
+  sizeBytes?: number;
   durationSeconds: number;
   createdAt: string;
+  publishedAt?: string | null;
+  publishedUrl?: string | null;
 }
 
 export interface WaldorfData {
@@ -170,6 +176,8 @@ export interface AuthUser {
   email: string;
   googleConnected: boolean;
   createdAt: string;
+  canPublishAudio?: boolean;
+  defaultVoiceLabel?: string;
 }
 
 export type FeedbackStatus = "open" | "in_progress" | "answered" | "closed";

@@ -29,3 +29,4 @@
 | 2026-12-06 | Cycle 25 — Persistent Auth & Feedback Database (MariaDB / mysql2) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 25 Report](2026-12-06-cycle-25-persistent-auth-db.md) |
 | 2026-12-06 | Cycle 26 — Age-Filtered Story Library Picker & Dynamic Age Sync | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 26 Report](2026-12-06-cycle-26-story-age-filter-picker.md) |
 | 2026-12-06 | Cycle 27 — Age 3–4 Story Collections (Vòng Tay Quê Nhà & Ngôi Sao Trong Trái Táo) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 27 Report](2026-12-06-cycle-27-age-3-story-collections.md) |
+| 2026-12-06 | Cycle 28 — Public Human Voice Publishing (`waldorf.xuvi.vn` → `xuvi.vn`) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 28 Report](2026-12-06-cycle-28-public-human-voice-publishing.md) |

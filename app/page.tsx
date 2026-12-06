@@ -11,9 +11,12 @@ import {
   saveAgeFilter,
 } from "@/lib/storyAgeFilter";
 import {
+  fetchHumanStoryAudioManifest,
   fetchStoryAudioManifest,
   LoadedStoryAudioManifest,
-  resolveSceneAudioTrack,
+  publishRecordedAudio,
+  resolveSceneAudioTracks,
+  unpublishHumanAudio,
 } from "@/lib/storyAudio";
 import {
   computePageScrollStep,
@@ -37,9 +40,11 @@ import { ProceduralIllustrator } from "@/lib/art/proceduralIllustrator";
 import { exportStoryToPdf, hasFullStoryPassages } from "@/lib/pdfExporter";
 import {
   createIdleTimerState,
+  formatFileSizeMb,
   getAudioFileExtension,
   getFinalRecordedDurationSeconds,
   getRecordedDisplaySeconds,
+  MAX_PUBLIC_AUDIO_BYTES,
   pauseRecordingTimer,
   pickSupportedAudioMimeType,
   RecordingStatus,
@@ -96,6 +101,7 @@ import {
   ChevronDown,
   ChevronUp,
   BookOpen,
+  Globe,
 } from "lucide-react";
 import {
   buildCanonicalRouteUrl,
@@ -208,6 +214,7 @@ export function StorytellingPracticePage({
     isProgressLoaded,
     progressVersion,
     updateReadingProgress,
+    user,
   } = useApp();
 
   // Trạng thái luyện tập 4 cấp độ (Level 1 -> Level 4)
@@ -273,11 +280,20 @@ export function StorytellingPracticePage({
   const [showTakesPanel, setShowTakesPanel] = useState(false);
   const [micError, setMicError] = useState<string>("");
 
+  // Xuất bản giọng đọc công khai (chỉ bật cho tài khoản trong allowlist AUDIO_PUBLISHER_EMAILS)
+  const [publishTargetId, setPublishTargetId] = useState<string | null>(null);
+  const [publishVoiceLabel, setPublishVoiceLabel] = useState<string>("");
+  const [isPublishingAudio, setIsPublishingAudio] = useState<boolean>(false);
+  const [publishError, setPublishError] = useState<string>("");
+  const [publishNotice, setPublishNotice] = useState<string>("");
+  const [isUnpublishingScene, setIsUnpublishingScene] = useState<boolean>(false);
+
   const customImageInputRef = useRef<HTMLInputElement | null>(null);
   const recorderDockRef = useRef<HTMLElement | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
+  const recordingBlobsRef = useRef<Map<string, Blob>>(new Map());
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerStateRef = useRef<RecordingTimerState>(createIdleTimerState());
   const isStartingRecordingRef = useRef<boolean>(false);
@@ -347,6 +363,7 @@ export function StorytellingPracticePage({
         } catch {}
       }
       releaseRecorderHandles();
+      recordingBlobsRef.current.clear();
       recordingsRef.current.forEach((rec) => {
         try {
           URL.revokeObjectURL(rec.audioUrl);
@@ -424,12 +441,16 @@ export function StorytellingPracticePage({
   const currentIllustration: StoryIllustration | undefined =
     visibleIllustrations[safeIllustrationIndex] || visibleIllustrations[0];
 
-  // Tải danh sách audio đã tạo sẵn (nếu có); không chặn UI và tự dự phòng sang đọc trên trình duyệt
+  // Tải danh sách audio đã tạo sẵn & bản thu giọng người công khai (nếu có); không chặn UI
   const [audioManifest, setAudioManifest] = useState<LoadedStoryAudioManifest | null>(null);
+  const [humanAudioManifest, setHumanAudioManifest] =
+    useState<LoadedStoryAudioManifest | null>(null);
+
   useEffect(() => {
     let cancelled = false;
     if (!selectedStory?.id) {
       setAudioManifest(null);
+      setHumanAudioManifest(null);
       return;
     }
     fetchStoryAudioManifest(selectedStory.id, lang)
@@ -439,15 +460,59 @@ export function StorytellingPracticePage({
       .catch(() => {
         if (!cancelled) setAudioManifest(null);
       });
+    fetchHumanStoryAudioManifest(selectedStory.id, lang)
+      .then((loaded) => {
+        if (!cancelled) setHumanAudioManifest(loaded);
+      })
+      .catch(() => {
+        if (!cancelled) setHumanAudioManifest(null);
+      });
     return () => {
       cancelled = true;
     };
   }, [selectedStory?.id, lang]);
 
-  const currentSceneAudio = useMemo(
-    () => resolveSceneAudioTrack(audioManifest, currentScene?.id),
-    [audioManifest, currentScene?.id]
+  const refreshHumanAudioManifest = useCallback(
+    async (storyId: string, targetLang: "vi" | "en" | "zh") => {
+      try {
+        const loaded = await fetchHumanStoryAudioManifest(storyId, targetLang, {
+          preferFresh: true,
+        });
+        if (selectedStory?.id === storyId && lang === targetLang) {
+          setHumanAudioManifest(loaded);
+        }
+      } catch {
+        // Ignore refresh failures; next reload will sync cleanly.
+      }
+    },
+    [selectedStory?.id, lang]
   );
+
+  const currentSceneAudioTracks = useMemo(
+    () =>
+      resolveSceneAudioTracks(audioManifest, humanAudioManifest, currentScene?.id),
+    [audioManifest, humanAudioManifest, currentScene?.id]
+  );
+
+  const currentAncientBookAudioTracks = useMemo(
+    () =>
+      resolveSceneAudioTracks(
+        audioManifest,
+        humanAudioManifest,
+        activeAncientBook ? `ancient:${activeAncientBook.id}` : null
+      ),
+    [audioManifest, humanAudioManifest, activeAncientBook]
+  );
+
+  useEffect(() => {
+    if (!user?.canPublishAudio) return;
+    try {
+      const saved = window.localStorage.getItem("viwaldorf_voice_label_v1")?.trim();
+      setPublishVoiceLabel(saved || user.defaultVoiceLabel || user.name || "");
+    } catch {
+      setPublishVoiceLabel(user.defaultVoiceLabel || user.name || "");
+    }
+  }, [user?.canPublishAudio, user?.defaultVoiceLabel, user?.name]);
 
   // Lưu & khôi phục tiến độ đọc (chương truyện, cấp độ, quyển, cỡ chữ, vị trí cuộn trang)
   const hasHydratedProgressRef = useRef<boolean>(false);
@@ -1272,11 +1337,22 @@ export function StorytellingPracticePage({
       };
 
       const capturedLevel = activeLevel;
+      const capturedLang = lang;
       const capturedAncientBook = showContextSection ? activeAncientBook : null;
       const capturedOrd =
         capturedLevel === 4
           ? currentIllustration?.ord || safeIllustrationIndex + 1
           : currentScene?.ord || safeSceneIndex + 1;
+      const capturedSceneId = capturedAncientBook
+        ? `ancient:${capturedAncientBook.id}`
+        : capturedLevel !== 4
+        ? currentScene?.id
+        : undefined;
+      const capturedSceneTitle = capturedAncientBook
+        ? capturedAncientBook.title
+        : capturedLevel !== 4
+        ? currentScene?.title
+        : undefined;
       const capturedUnitLabel =
         capturedLevel === 4
           ? t.story.level4.illustrationLabel
@@ -1305,28 +1381,37 @@ export function StorytellingPracticePage({
         const audioUrl = URL.createObjectURL(blob);
 
         const recId = `rec-${Date.now()}`;
+        recordingBlobsRef.current.set(recId, blob);
         const label = capturedAncientBook
           ? `${t.story.recorder.ancientTextPrefix} · ${capturedAncientBook.title}`
           : `Level ${capturedLevel} · ${capturedUnitLabel} ${capturedOrd}`;
         const newRec: VoiceRecording = {
           id: recId,
           storyId: capturedStoryId,
+          lang: capturedLang,
           level: capturedAncientBook ? undefined : capturedLevel,
           sceneOrd: capturedAncientBook ? 0 : capturedOrd,
+          sceneId: capturedSceneId,
+          sceneTitle: capturedSceneTitle,
           label,
           ancientBookId: capturedAncientBook?.id,
           ancientBookTitle: capturedAncientBook?.title,
           audioUrl,
           mimeType: blobType,
+          sizeBytes: blob.size,
           durationSeconds,
           createdAt: new Date().toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit",
           }),
+          publishedAt: null,
+          publishedUrl: null,
         };
 
         setRecordings((prev) => [newRec, ...prev]);
         setActiveRecordingId(recId);
+        setPublishError("");
+        setPublishNotice("");
       };
 
       recorder.start();
@@ -1391,6 +1476,11 @@ export function StorytellingPracticePage({
   };
 
   const handleDeleteRecording = (id: string) => {
+    recordingBlobsRef.current.delete(id);
+    if (publishTargetId === id) {
+      setPublishTargetId(null);
+      setPublishError("");
+    }
     setRecordings((prev) => {
       const target = prev.find((r) => r.id === id);
       if (target) {
@@ -1406,8 +1496,141 @@ export function StorytellingPracticePage({
     });
   };
 
+  const handleOpenPublishConfirm = (rec: VoiceRecording) => {
+    if (!user?.canPublishAudio) return;
+    setPublishError("");
+    setPublishNotice("");
+    if (!rec.sceneId) {
+      setPublishError(t.story.recorder.publishNotSupportedLevelNotice);
+      return;
+    }
+    const blob = recordingBlobsRef.current.get(rec.id);
+    if (!blob) {
+      setPublishError(t.story.recorder.publishErrorNotice);
+      return;
+    }
+    if (blob.size > MAX_PUBLIC_AUDIO_BYTES) {
+      setPublishError(t.story.recorder.publishTooLargeNotice);
+      return;
+    }
+    if (!publishVoiceLabel.trim()) {
+      setPublishVoiceLabel(user.defaultVoiceLabel || user.name || "");
+    }
+    setPublishTargetId(rec.id);
+  };
+
+  const handleConfirmPublish = async () => {
+    if (!user?.canPublishAudio || !publishTargetId || isPublishingAudio) return;
+    const targetRec = recordings.find((r) => r.id === publishTargetId);
+    const blob = targetRec ? recordingBlobsRef.current.get(targetRec.id) : undefined;
+    if (!targetRec || !targetRec.sceneId || !blob) {
+      setPublishError(t.story.recorder.publishErrorNotice);
+      return;
+    }
+    if (blob.size > MAX_PUBLIC_AUDIO_BYTES) {
+      setPublishError(t.story.recorder.publishTooLargeNotice);
+      return;
+    }
+
+    const trimmedVoice =
+      publishVoiceLabel.trim() || user.defaultVoiceLabel || user.name || "ViWaldorf";
+    const targetLang = targetRec.lang || lang;
+
+    setIsPublishingAudio(true);
+    setPublishError("");
+    setPublishNotice("");
+
+    try {
+      try {
+        window.localStorage.setItem("viwaldorf_voice_label_v1", trimmedVoice);
+      } catch {}
+
+      const result = await publishRecordedAudio({
+        storyId: targetRec.storyId,
+        lang: targetLang,
+        sceneId: targetRec.sceneId,
+        voiceLabel: trimmedVoice,
+        durationSeconds: targetRec.durationSeconds,
+        blob,
+        mimeType: targetRec.mimeType || blob.type,
+      });
+
+      const publishedAt = result.track.published_at || new Date().toISOString();
+      setRecordings((prev) =>
+        prev.map((item) =>
+          item.id === targetRec.id
+            ? {
+                ...item,
+                publishedAt,
+                publishedUrl: result.publicUrl,
+              }
+            : item
+        )
+      );
+      setPublishTargetId(null);
+      setPublishNotice(t.story.recorder.publishSuccessNotice);
+      await refreshHumanAudioManifest(targetRec.storyId, targetLang);
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : t.story.recorder.publishErrorNotice;
+      setPublishError(message);
+    } finally {
+      setIsPublishingAudio(false);
+    }
+  };
+
+  const handleUnpublishHumanScene = async (targetSceneId?: string | null) => {
+    if (
+      !user?.canPublishAudio ||
+      !selectedStory?.id ||
+      !targetSceneId ||
+      isUnpublishingScene
+    ) {
+      return;
+    }
+    setIsUnpublishingScene(true);
+    setPublishError("");
+    setPublishNotice("");
+    try {
+      await unpublishHumanAudio({
+        storyId: selectedStory.id,
+        lang,
+        sceneId: targetSceneId,
+      });
+      setRecordings((prev) =>
+        prev.map((item) =>
+          item.storyId === selectedStory.id &&
+          (item.lang || lang) === lang &&
+          item.sceneId === targetSceneId
+            ? { ...item, publishedAt: null, publishedUrl: null }
+            : item
+        )
+      );
+      await refreshHumanAudioManifest(selectedStory.id, lang);
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : t.story.recorder.publishErrorNotice;
+      setPublishError(message);
+    } finally {
+      setIsUnpublishingScene(false);
+    }
+  };
+
   const activeRecording =
     recordings.find((r) => r.id === activeRecordingId) || recordings[0] || null;
+  const publishTargetRecording = publishTargetId
+    ? recordings.find((r) => r.id === publishTargetId) || null
+    : null;
+  const publishTargetAlreadyHasPublicAudio = Boolean(
+    publishTargetRecording?.sceneId &&
+      publishTargetRecording.storyId === selectedStory?.id &&
+      (publishTargetRecording.lang || lang) === lang &&
+      humanAudioManifest?.manifest.tracks[publishTargetRecording.sceneId]
+  );
 
   const displayTitle = selectedStory
     ? lang === "en" && selectedStory.titleEn
@@ -1941,7 +2164,12 @@ export function StorytellingPracticePage({
                     sceneTitle={activeAncientBook.title}
                     text={formatMarkdownForReading(ancientBookContent)}
                     lang={lang}
-                    track={null}
+                    tracks={currentAncientBookAudioTracks}
+                    canUnpublishHuman={Boolean(user?.canPublishAudio)}
+                    isUnpublishing={isUnpublishingScene}
+                    onUnpublishHuman={() =>
+                      void handleUnpublishHumanScene(`ancient:${activeAncientBook.id}`)
+                    }
                     isRecorderActive={isRecorderActive}
                     labels={t.story.audio}
                   />
@@ -2224,7 +2452,12 @@ export function StorytellingPracticePage({
                     sceneTitle={currentScene.title}
                     text={currentScene.passage}
                     lang={lang}
-                    track={currentSceneAudio}
+                    tracks={currentSceneAudioTracks}
+                    canUnpublishHuman={Boolean(user?.canPublishAudio)}
+                    isUnpublishing={isUnpublishingScene}
+                    onUnpublishHuman={() =>
+                      void handleUnpublishHumanScene(currentScene.id)
+                    }
                     isRecorderActive={isRecorderActive}
                     hasNext={safeSceneIndex < totalScenes - 1}
                     onAutoNext={handleNextScene}
@@ -2812,6 +3045,12 @@ export function StorytellingPracticePage({
                                 {t.story.recorder.currentSceneBadge}
                               </span>
                             )}
+                            {rec.publishedAt && (
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0 rounded-full text-[10px] font-semibold bg-forest text-white">
+                                <Globe className="w-2.5 h-2.5" aria-hidden="true" />
+                                {t.story.recorder.publishedBadge}
+                              </span>
+                            )}
                           </div>
                           <div className="text-[11px] text-inkSoft">
                             {formatDuration(rec.durationSeconds)} · {rec.createdAt}
@@ -2821,6 +3060,18 @@ export function StorytellingPracticePage({
                         <audio controls src={rec.audioUrl} className="h-8 flex-1 min-w-[160px]" />
 
                         <div className="flex items-center gap-1">
+                          {user?.canPublishAudio && rec.sceneId && (
+                            <button
+                              type="button"
+                              onClick={() => handleOpenPublishConfirm(rec)}
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-forest/40 bg-[#E3EFE0]/70 hover:bg-[#E3EFE0] text-forestDark text-[11px] font-semibold transition"
+                              title={t.story.recorder.publishBtn}
+                              aria-label={t.story.recorder.publishBtn}
+                            >
+                              <Globe className="w-3 h-3 text-forest" aria-hidden="true" />
+                              <span>{t.story.recorder.publishBtn}</span>
+                            </button>
+                          )}
                           <a
                             href={rec.audioUrl}
                             download={
@@ -2850,12 +3101,118 @@ export function StorytellingPracticePage({
                 </div>
               )}
 
-              {micError && (
+                {micError && (
                 <div
                   role="alert"
                   className="px-3 py-2 rounded-xl bg-[#FDF2F0] border border-terra/40 text-xs text-terra font-medium text-center shadow"
                 >
                   {micError}
+                </div>
+              )}
+
+              {user?.canPublishAudio && publishError && (
+                <div
+                  role="alert"
+                  className="px-3 py-2 rounded-xl bg-[#FDF2F0] border border-terra/40 text-xs text-terra font-medium text-center shadow"
+                >
+                  {publishError}
+                </div>
+              )}
+
+              {user?.canPublishAudio && publishNotice && !publishError && (
+                <div
+                  role="status"
+                  className="px-3 py-2 rounded-xl bg-[#E3EFE0] border border-forest/30 text-xs text-forestDark font-medium text-center shadow"
+                >
+                  {publishNotice}
+                </div>
+              )}
+
+              {user?.canPublishAudio && publishTargetRecording && (
+                <div className="bg-[#FFFDF7]/98 backdrop-blur-md border-2 border-forest/40 rounded-2xl shadow-xl p-3 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-serif font-bold text-forestDark flex items-center gap-1.5">
+                      <Globe className="w-3.5 h-3.5 text-forest" aria-hidden="true" />
+                      <span>{t.story.recorder.publishConfirmTitle}</span>
+                    </span>
+                    <button
+                      type="button"
+                      disabled={isPublishingAudio}
+                      onClick={() => {
+                        setPublishTargetId(null);
+                        setPublishError("");
+                      }}
+                      className="text-inkSoft hover:text-ink"
+                      aria-label={t.story.recorder.publishCancelBtn}
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <div className="text-[11px] text-inkSoft leading-snug space-y-0.5">
+                    <div className="font-medium text-forestDark truncate">
+                      {publishTargetRecording.sceneTitle || publishTargetRecording.label}
+                    </div>
+                    <div>
+                      {publishTargetRecording.label} ·{" "}
+                      {(publishTargetRecording.lang || lang).toUpperCase()} ·{" "}
+                      {formatDuration(publishTargetRecording.durationSeconds)}
+                      {typeof publishTargetRecording.sizeBytes === "number" &&
+                        ` · ${formatFileSizeMb(publishTargetRecording.sizeBytes)}`}
+                    </div>
+                  </div>
+
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-medium text-forestDark">
+                      {t.story.recorder.publishVoiceLabel}
+                    </span>
+                    <input
+                      type="text"
+                      maxLength={80}
+                      value={publishVoiceLabel}
+                      disabled={isPublishingAudio}
+                      onChange={(e) => setPublishVoiceLabel(e.target.value)}
+                      placeholder={t.story.recorder.publishVoicePlaceholder}
+                      className="w-full rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-forest/40"
+                    />
+                  </label>
+
+                  {publishTargetAlreadyHasPublicAudio && (
+                    <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 leading-snug">
+                      {t.story.recorder.publishReplaceWarning}
+                    </p>
+                  )}
+
+                  <p className="text-[11px] text-inkSoft leading-snug">
+                    {t.story.recorder.publishConsentNotice}
+                  </p>
+
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      disabled={isPublishingAudio}
+                      onClick={() => {
+                        setPublishTargetId(null);
+                        setPublishError("");
+                      }}
+                      className="px-2.5 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-inkSoft hover:text-ink"
+                    >
+                      {t.story.recorder.publishCancelBtn}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isPublishingAudio}
+                      onClick={() => void handleConfirmPublish()}
+                      className="px-3 py-1.5 rounded-lg bg-forest hover:bg-forestDark disabled:opacity-50 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                    >
+                      <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {isPublishingAudio
+                          ? t.story.recorder.publishingBtn
+                          : t.story.recorder.publishConfirmBtn}
+                      </span>
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -2991,7 +3348,28 @@ export function StorytellingPracticePage({
                 </div>
 
                 {activeRecording && !isRecorderActive ? (
-                  <audio controls src={activeRecording.audioUrl} className="h-8 w-full" />
+                  <div className="space-y-1.5">
+                    <audio controls src={activeRecording.audioUrl} className="h-8 w-full" />
+                    {user?.canPublishAudio && activeRecording.sceneId && (
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] text-inkSoft truncate">
+                          {activeRecording.label}
+                          {activeRecording.publishedAt
+                            ? ` · ${t.story.recorder.publishedBadge}`
+                            : ""}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={isPublishingAudio}
+                          onClick={() => handleOpenPublishConfirm(activeRecording)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-forest/40 bg-[#E3EFE0]/80 hover:bg-[#E3EFE0] text-forestDark text-[11px] font-semibold transition flex-shrink-0"
+                        >
+                          <Globe className="w-3 h-3 text-forest" aria-hidden="true" />
+                          <span>{t.story.recorder.publishBtn}</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 ) : (
                   !isRecorderActive && (
                     <p className="text-[11px] text-inkSoft leading-snug">

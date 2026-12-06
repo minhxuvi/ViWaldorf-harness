@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, RotateCw, Square, Volume2 } from "lucide-react";
+import { Pause, Play, RotateCcw, RotateCw, Square, Trash2, Volume2 } from "lucide-react";
 import { RepoLanguage } from "@/lib/repoStoryLoader";
 import { ResolvedSceneAudio } from "@/lib/storyAudio";
 import {
@@ -21,6 +21,12 @@ export interface StoryAudioLabels {
   autoNextLabel: string;
   modeFileBtn: string;
   modeBrowserBtn: string;
+  sourceSwitchHuman: string;
+  sourceSwitchPrepared: string;
+  unpublishBtn: string;
+  unpublishConfirmBtn: string;
+  unpublishCancelBtn: string;
+  unpublishingBtn: string;
   browserFallbackNotice: string;
   browserUnsupportedNotice: string;
   voiceLabel: string;
@@ -41,7 +47,11 @@ interface StoryAudioPlayerProps {
   sceneTitle: string;
   text: string;
   lang: RepoLanguage;
-  track: ResolvedSceneAudio | null;
+  track?: ResolvedSceneAudio | null;
+  tracks?: ResolvedSceneAudio[];
+  canUnpublishHuman?: boolean;
+  isUnpublishing?: boolean;
+  onUnpublishHuman?: () => void;
   isRecorderActive: boolean;
   onAutoNext?: () => void;
   hasNext?: boolean;
@@ -76,6 +86,21 @@ function writeLocalJson(key: string, value: unknown): void {
   }
 }
 
+function canBrowserPlayTrack(candidate: ResolvedSceneAudio): boolean {
+  if (typeof document === "undefined") return true;
+  try {
+    const probe = document.createElement("audio");
+    if (typeof probe.canPlayType !== "function") return true;
+    const baseMime = (candidate.mimeType || "audio/mpeg").split(";")[0].trim().toLowerCase();
+    if (!baseMime) return true;
+    if (probe.canPlayType(candidate.mimeType) !== "") return true;
+    if (probe.canPlayType(baseMime) !== "") return true;
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 export function StoryAudioPlayer({
   storyId,
   storyTitle,
@@ -84,6 +109,10 @@ export function StoryAudioPlayer({
   text,
   lang,
   track,
+  tracks,
+  canUnpublishHuman = false,
+  isUnpublishing = false,
+  onUnpublishHuman,
   isRecorderActive,
   onAutoNext,
   hasNext = false,
@@ -93,12 +122,27 @@ export function StoryAudioPlayer({
   const autoPlayNextRef = useRef<boolean>(false);
   const lastSavedAtRef = useRef<number>(0);
 
-  const [mode, setMode] = useState<"file" | "browser">(track ? "file" : "browser");
+  const availableTracks = useMemo(() => {
+    const raw = tracks && tracks.length > 0 ? tracks : track ? [track] : [];
+    const playable = raw.filter(canBrowserPlayTrack);
+    return playable.length > 0 ? playable : raw;
+  }, [tracks, track]);
+
+  const tracksSignature = useMemo(
+    () => availableTracks.map((item) => item.url).join("|"),
+    [availableTracks]
+  );
+
+  const [selectedTrackIndex, setSelectedTrackIndex] = useState(0);
+  const [mode, setMode] = useState<"file" | "browser">(
+    availableTracks.length > 0 ? "file" : "browser"
+  );
   const [isPlayingFile, setIsPlayingFile] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(track?.durationSeconds || 0);
+  const [duration, setDuration] = useState(availableTracks[0]?.durationSeconds || 0);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [autoNext, setAutoNext] = useState(true);
+  const [confirmUnpublish, setConfirmUnpublish] = useState(false);
 
   // Browser Web Speech fallback state
   const [speechSupported, setSpeechSupported] = useState(false);
@@ -108,16 +152,29 @@ export function StoryAudioPlayer({
   const [chunkIndex, setChunkIndex] = useState(0);
   const speechTokenRef = useRef(0);
 
-  const posStorageKey = `viwaldorf_audio_pos_v1:${storyId}:${lang}:${sceneId}`;
+  const activeTrack =
+    availableTracks[selectedTrackIndex] || availableTracks[0] || null;
+
+  const posStorageKey = `viwaldorf_audio_pos_v1:${storyId}:${lang}:${sceneId}:${activeTrack?.sourceType || "none"}`;
   const chunks = useMemo(() => splitTextForSpeech(text, lang), [text, lang]);
 
-  // Sync mode when track availability changes
+  // Reset to default (human-first) track when available tracks or scene change
   useEffect(() => {
-    setMode(track ? "file" : "browser");
+    setSelectedTrackIndex(0);
+    setMode(availableTracks.length > 0 ? "file" : "browser");
     setCurrentTime(0);
-    setDuration(track?.durationSeconds || 0);
+    setDuration(availableTracks[0]?.durationSeconds || 0);
     setIsPlayingFile(false);
-  }, [track, sceneId, lang]);
+    setConfirmUnpublish(false);
+  }, [tracksSignature, sceneId, lang, availableTracks]);
+
+  // Update duration & reset playback position when switching between human and prepared tracks
+  useEffect(() => {
+    setCurrentTime(0);
+    setDuration(activeTrack?.durationSeconds || 0);
+    setIsPlayingFile(false);
+    setConfirmUnpublish(false);
+  }, [activeTrack?.url, activeTrack?.durationSeconds]);
 
   // Load speech voices
   useEffect(() => {
@@ -262,14 +319,23 @@ export function StoryAudioPlayer({
   useEffect(() => {
     if (!autoPlayNextRef.current || isRecorderActive) return;
     autoPlayNextRef.current = false;
-    if (track && mode === "file" && audioRef.current) {
+    if (activeTrack && mode === "file" && audioRef.current) {
       audioRef.current.play().catch(() => {
         // Ignore autoplay restriction.
       });
     } else if (speechSupported && chunks.length > 0) {
       speakFromChunk(0, playbackRate);
     }
-  }, [sceneId, track, mode, isRecorderActive, speechSupported, chunks.length, playbackRate, speakFromChunk]);
+  }, [
+    sceneId,
+    activeTrack,
+    mode,
+    isRecorderActive,
+    speechSupported,
+    chunks.length,
+    playbackRate,
+    speakFromChunk,
+  ]);
 
   // Update Media Session metadata for file audio
   const syncMediaSession = useCallback(() => {
@@ -280,7 +346,7 @@ export function StoryAudioPlayer({
       if (typeof MediaMetadata !== "undefined") {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: sceneTitle,
-          artist: storyTitle,
+          artist: activeTrack?.voiceLabel ? `${storyTitle} · ${activeTrack.voiceLabel}` : storyTitle,
           album: "ViWaldorf",
         });
       }
@@ -310,12 +376,12 @@ export function StoryAudioPlayer({
     } catch {
       // Ignore unsupported MediaSession actions.
     }
-  }, [sceneTitle, storyTitle, isRecorderActive]);
+  }, [sceneTitle, storyTitle, activeTrack?.voiceLabel, isRecorderActive]);
 
   const handleTogglePlay = () => {
     if (isRecorderActive) return;
 
-    if (mode === "file" && track && audioRef.current) {
+    if (mode === "file" && activeTrack && audioRef.current) {
       if (audioRef.current.paused) {
         audioRef.current.playbackRate = playbackRate;
         void audioRef.current.play().catch(() => {});
@@ -354,7 +420,10 @@ export function StoryAudioPlayer({
     const audio = audioRef.current;
     if (!audio) return;
     const max = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : duration;
-    const next = Math.max(0, Math.min(max || audio.currentTime + deltaSeconds, audio.currentTime + deltaSeconds));
+    const next = Math.max(
+      0,
+      Math.min(max || audio.currentTime + deltaSeconds, audio.currentTime + deltaSeconds)
+    );
     audio.currentTime = next;
     setCurrentTime(next);
   };
@@ -369,8 +438,18 @@ export function StoryAudioPlayer({
     }
   };
 
+  const handleSelectTrack = (index: number) => {
+    if (index < 0 || index >= availableTracks.length) return;
+    stopBrowserSpeech();
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+    }
+    setSelectedTrackIndex(index);
+    setMode("file");
+  };
+
   const handleSwitchMode = () => {
-    if (!track) return;
+    if (!activeTrack) return;
     if (mode === "file") {
       if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
       setMode("browser");
@@ -381,17 +460,17 @@ export function StoryAudioPlayer({
   };
 
   const sourceBadgeText = useMemo(() => {
-    if (mode === "browser" || !track) {
+    if (mode === "browser" || !activeTrack) {
       return labels.sourceBrowser;
     }
     const base =
-      track.sourceType === "human"
+      activeTrack.sourceType === "human"
         ? labels.sourceHuman
-        : track.sourceType === "cloned_voice"
+        : activeTrack.sourceType === "cloned_voice"
         ? labels.sourceCloned
         : labels.sourceTts;
-    return track.voiceLabel ? `${base} · ${track.voiceLabel}` : base;
-  }, [mode, track, labels]);
+    return activeTrack.voiceLabel ? `${base} · ${activeTrack.voiceLabel}` : base;
+  }, [mode, activeTrack, labels]);
 
   const langPrefix = lang === "en" ? "en" : lang === "zh" ? "zh" : "vi";
   const matchingVoices = useMemo(() => {
@@ -444,25 +523,107 @@ export function StoryAudioPlayer({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {track && (
-            <button
-              type="button"
-              onClick={handleSwitchMode}
-              className="text-[11px] font-medium text-forest hover:underline px-1.5 py-0.5"
-            >
-              {mode === "file" ? labels.modeBrowserBtn : labels.modeFileBtn}
-            </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {availableTracks.length > 1 ? (
+            <div className="inline-flex flex-wrap items-center gap-1">
+              {availableTracks.map((candidate, idx) => {
+                const isSelected = mode === "file" && selectedTrackIndex === idx;
+                const buttonText =
+                  candidate.sourceType === "human"
+                    ? labels.sourceSwitchHuman
+                    : labels.sourceSwitchPrepared;
+                return (
+                  <button
+                    key={candidate.url}
+                    type="button"
+                    onClick={() => handleSelectTrack(idx)}
+                    aria-pressed={isSelected}
+                    className={`text-[11px] font-medium px-2 py-0.5 rounded-md border transition ${
+                      isSelected
+                        ? "bg-forest text-white border-forest"
+                        : "bg-white/80 text-forestDark border-line hover:bg-white"
+                    }`}
+                  >
+                    {buttonText}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
+                  setMode("browser");
+                }}
+                aria-pressed={mode === "browser"}
+                className={`text-[11px] font-medium px-2 py-0.5 rounded-md border transition ${
+                  mode === "browser"
+                    ? "bg-forest text-white border-forest"
+                    : "bg-white/80 text-forestDark border-line hover:bg-white"
+                }`}
+              >
+                {labels.modeBrowserBtn}
+              </button>
+            </div>
+          ) : (
+            activeTrack && (
+              <button
+                type="button"
+                onClick={handleSwitchMode}
+                className="text-[11px] font-medium text-forest hover:underline px-1.5 py-0.5"
+              >
+                {mode === "file" ? labels.modeBrowserBtn : labels.modeFileBtn}
+              </button>
+            )
           )}
+
+          {canUnpublishHuman &&
+            mode === "file" &&
+            activeTrack?.isPublishedHuman &&
+            onUnpublishHuman && (
+              confirmUnpublish ? (
+                <div className="inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    disabled={isUnpublishing}
+                    onClick={() => {
+                      setConfirmUnpublish(false);
+                      onUnpublishHuman();
+                    }}
+                    className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-terra text-white hover:opacity-90 disabled:opacity-50"
+                  >
+                    {isUnpublishing ? labels.unpublishingBtn : labels.unpublishConfirmBtn}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isUnpublishing}
+                    onClick={() => setConfirmUnpublish(false)}
+                    className="text-[11px] font-medium px-1.5 py-0.5 rounded-md border border-line bg-white text-inkSoft hover:text-ink"
+                  >
+                    {labels.unpublishCancelBtn}
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={isUnpublishing}
+                  onClick={() => setConfirmUnpublish(true)}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-terra hover:underline px-1.5 py-0.5 disabled:opacity-50"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>{isUnpublishing ? labels.unpublishingBtn : labels.unpublishBtn}</span>
+                </button>
+              )
+            )}
         </div>
       </div>
 
-      {mode === "file" && track ? (
+      {mode === "file" && activeTrack ? (
         <div className="space-y-1.5">
           <audio
+            key={activeTrack.url}
             ref={audioRef}
             preload="metadata"
-            src={track.url}
+            src={activeTrack.url}
             onLoadedMetadata={() => {
               const audio = audioRef.current;
               if (!audio) return;

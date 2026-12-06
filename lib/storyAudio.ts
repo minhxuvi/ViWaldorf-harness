@@ -3,6 +3,7 @@ import {
   getStoryRegistryById,
   type RepoLanguage,
 } from "./storyRegistry";
+import { getAudioFileExtension } from "./voiceRecorder";
 
 export type StoryAudioSourceType = "human" | "cloned_voice" | "tts" | "browser_tts";
 
@@ -15,6 +16,7 @@ export interface StoryAudioManifestTrack {
   source_type?: Exclude<StoryAudioSourceType, "browser_tts">;
   voice_label?: string;
   engine?: string;
+  published_at?: string;
 }
 
 export interface StoryAudioManifest {
@@ -34,9 +36,13 @@ export interface ResolvedSceneAudio {
   durationSeconds: number;
   sourceType: Exclude<StoryAudioSourceType, "browser_tts">;
   voiceLabel: string;
+  publishedAt?: string;
+  isPublishedHuman?: boolean;
 }
 
 export const DEFAULT_PRODUCTION_AUDIO_BASE_URL = "https://xuvi.vn/media/waldorf";
+export const DEFAULT_PRODUCTION_HUMAN_AUDIO_BASE_URL = "https://xuvi.vn/media/waldorf-human";
+export const DEFAULT_PRODUCTION_AUDIO_PUBLISH_API_URL = "https://xuvi.vn/api/waldorf-audio";
 
 export function getStoryAudioSlug(storyId?: string | null): string {
   return getStoryRegistryById(storyId)?.audioSlug || "from-genesis-to-nativity";
@@ -49,6 +55,57 @@ export function getAudioBaseUrl(options?: { envBaseUrl?: string }): string {
     "";
   const trimmed = raw.trim().replace(/\/+$/, "");
   return trimmed || DEFAULT_PRODUCTION_AUDIO_BASE_URL;
+}
+
+export function getHumanAudioBaseUrl(options?: {
+  envHumanBaseUrl?: string;
+  envBaseUrl?: string;
+}): string {
+  const explicit =
+    options?.envHumanBaseUrl ??
+    (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_HUMAN_AUDIO_BASE_URL : undefined) ??
+    "";
+  const trimmedExplicit = explicit.trim().replace(/\/+$/, "");
+  if (trimmedExplicit) return trimmedExplicit;
+
+  const rawBase =
+    options?.envBaseUrl ??
+    (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_AUDIO_BASE_URL : undefined) ??
+    "";
+  const trimmedBase = rawBase.trim().replace(/\/+$/, "");
+  if (!trimmedBase) return DEFAULT_PRODUCTION_HUMAN_AUDIO_BASE_URL;
+
+  if (trimmedBase.endsWith("/media/waldorf")) {
+    return trimmedBase.slice(0, -"/media/waldorf".length) + "/media/waldorf-human";
+  }
+  return `${trimmedBase}-human`;
+}
+
+export function getAudioPublishApiBaseUrl(options?: {
+  envPublishApiUrl?: string;
+  envBaseUrl?: string;
+}): string {
+  const explicit =
+    options?.envPublishApiUrl ??
+    (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_AUDIO_PUBLISH_API_URL : undefined) ??
+    "";
+  const trimmedExplicit = explicit.trim().replace(/\/+$/, "");
+  if (trimmedExplicit) return trimmedExplicit;
+
+  const rawBase =
+    options?.envBaseUrl ??
+    (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_AUDIO_BASE_URL : undefined) ??
+    "";
+  const trimmedBase = rawBase.trim();
+  if (trimmedBase) {
+    try {
+      const parsed = new URL(trimmedBase);
+      return `${parsed.origin}/api/waldorf-audio`;
+    } catch {
+      // Fallback to default below if envBaseUrl is relative/invalid.
+    }
+  }
+  return DEFAULT_PRODUCTION_AUDIO_PUBLISH_API_URL;
 }
 
 export interface AudioManifestCandidate {
@@ -96,6 +153,18 @@ export function getAudioManifestCandidates(
 }
 
 const manifestCache = new Map<string, LoadedStoryAudioManifest | null>();
+const humanManifestCache = new Map<string, LoadedStoryAudioManifest | null>();
+
+export function invalidateHumanStoryAudioCache(
+  storyId?: string,
+  lang?: RepoLanguage
+): void {
+  if (storyId && lang) {
+    humanManifestCache.delete(`${storyId}:${lang}`);
+    return;
+  }
+  humanManifestCache.clear();
+}
 
 export async function fetchStoryAudioManifest(
   storyId: string,
@@ -136,6 +205,56 @@ export async function fetchStoryAudioManifest(
   return null;
 }
 
+export async function fetchHumanStoryAudioManifest(
+  storyId: string,
+  lang: RepoLanguage,
+  options?: { preferFresh?: boolean; envHumanBaseUrl?: string; envBaseUrl?: string }
+): Promise<LoadedStoryAudioManifest | null> {
+  const cacheKey = `${storyId}:${lang}`;
+  if (!options?.preferFresh && humanManifestCache.has(cacheKey)) {
+    return humanManifestCache.get(cacheKey) ?? null;
+  }
+
+  const storySlug = getStoryAudioSlug(storyId);
+  const humanBaseUrl = getHumanAudioBaseUrl({
+    envHumanBaseUrl: options?.envHumanBaseUrl,
+    envBaseUrl: options?.envBaseUrl,
+  });
+  const manifestUrl = `${humanBaseUrl}/${storySlug}/${lang}/human-manifest.json`;
+
+  const resolveTrackUrl = (relPath: string) => {
+    const clean = relPath.replace(/^\/+/, "");
+    const filePart = clean.split("/").pop() || clean;
+    return `${humanBaseUrl}/${storySlug}/${lang}/${encodeURIComponent(filePart)}`;
+  };
+
+  try {
+    const res = await fetch(manifestUrl, {
+      cache: options?.preferFresh ? "no-cache" : "default",
+    });
+    if (res.ok) {
+      const json = (await res.json()) as Partial<StoryAudioManifest>;
+      if (json && typeof json.tracks === "object" && json.tracks !== null) {
+        const loaded: LoadedStoryAudioManifest = {
+          manifest: {
+            version: typeof json.version === "number" ? json.version : 1,
+            generated_at: json.generated_at,
+            tracks: json.tracks,
+          },
+          resolveTrackUrl,
+        };
+        humanManifestCache.set(cacheKey, loaded);
+        return loaded;
+      }
+    }
+  } catch {
+    // Fail-silent: fallback cleanly to static TTS or browser Web Speech API.
+  }
+
+  humanManifestCache.set(cacheKey, null);
+  return null;
+}
+
 export function resolveSceneAudioTrack(
   loaded: LoadedStoryAudioManifest | null,
   sceneId?: string | null
@@ -155,5 +274,186 @@ export function resolveSceneAudioTrack(
     durationSeconds: Math.max(0, Math.round(track.duration_seconds || 0)),
     sourceType,
     voiceLabel: track.voice_label || "",
+    ...(track.published_at ? { publishedAt: track.published_at } : {}),
   };
+}
+
+/**
+ * Resolve all available audio tracks for a scene or ancient text,
+ * placing the published human recording first when present.
+ */
+export function resolveSceneAudioTracks(
+  staticLoaded: LoadedStoryAudioManifest | null,
+  humanLoaded: LoadedStoryAudioManifest | null,
+  sceneId?: string | null
+): ResolvedSceneAudio[] {
+  if (!sceneId) return [];
+  const tracks: ResolvedSceneAudio[] = [];
+
+  const humanTrack = resolveSceneAudioTrack(humanLoaded, sceneId);
+  if (humanTrack) {
+    tracks.push({
+      ...humanTrack,
+      sourceType: "human",
+      isPublishedHuman: true,
+    });
+  }
+
+  const staticTrack = resolveSceneAudioTrack(staticLoaded, sceneId);
+  if (staticTrack) {
+    tracks.push({
+      ...staticTrack,
+      isPublishedHuman: false,
+    });
+  }
+
+  return tracks;
+}
+
+export interface PublishRecordedAudioParams {
+  storyId: string;
+  lang: RepoLanguage;
+  sceneId: string;
+  voiceLabel: string;
+  durationSeconds: number;
+  blob: Blob;
+  mimeType?: string;
+}
+
+export interface PublishRecordedAudioResult {
+  publicUrl: string;
+  track: StoryAudioManifestTrack;
+  transcoded: boolean;
+}
+
+async function readErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const json = (await res.json()) as { error?: string; message?: string };
+    if (typeof json?.error === "string" && json.error.trim()) return json.error;
+    if (typeof json?.message === "string" && json.message.trim()) return json.message;
+  } catch {
+    // Ignore non-JSON error bodies.
+  }
+  return fallback;
+}
+
+export async function publishRecordedAudio(
+  params: PublishRecordedAudioParams
+): Promise<PublishRecordedAudioResult> {
+  const mimeType = params.mimeType || params.blob.type || "audio/webm";
+  const tokenRes = await fetch("/api/audio/publish-token", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "publish",
+      storyId: params.storyId,
+      lang: params.lang,
+      sceneId: params.sceneId,
+      voiceLabel: params.voiceLabel,
+      durationSeconds: params.durationSeconds,
+      sizeBytes: params.blob.size,
+      mimeType,
+    }),
+  });
+
+  if (!tokenRes.ok) {
+    throw new Error(
+      await readErrorMessage(tokenRes, "Không thể cấp quyền tải bản thu lên máy chủ.")
+    );
+  }
+
+  const tokenData = (await tokenRes.json()) as {
+    token: string;
+    endpointUrl: string;
+  };
+
+  const ext = getAudioFileExtension(mimeType);
+  const formData = new FormData();
+  formData.append(
+    "audio",
+    new File([params.blob], `recording.${ext}`, { type: mimeType })
+  );
+
+  const uploadRes = await fetch(tokenData.endpointUrl, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${tokenData.token}`,
+    },
+    body: formData,
+  });
+
+  if (!uploadRes.ok) {
+    throw new Error(
+      await readErrorMessage(uploadRes, "Không thể tải bản thu lên máy chủ lưu trữ.")
+    );
+  }
+
+  const uploadJson = (await uploadRes.json()) as {
+    ok?: boolean;
+    track?: StoryAudioManifestTrack;
+    public_url?: string;
+    transcoded?: boolean;
+  };
+
+  if (!uploadJson?.ok || !uploadJson.track) {
+    throw new Error("Phản hồi từ máy chủ lưu trữ audio không hợp lệ.");
+  }
+
+  invalidateHumanStoryAudioCache(params.storyId, params.lang);
+  const humanBase = getHumanAudioBaseUrl();
+  const storySlug = getStoryAudioSlug(params.storyId);
+  const resolvedUrl = `${humanBase}/${storySlug}/${params.lang}/${encodeURIComponent(
+    uploadJson.track.path
+  )}`;
+
+  return {
+    publicUrl: resolvedUrl,
+    track: uploadJson.track,
+    transcoded: Boolean(uploadJson.transcoded),
+  };
+}
+
+export async function unpublishHumanAudio(params: {
+  storyId: string;
+  lang: RepoLanguage;
+  sceneId: string;
+}): Promise<boolean> {
+  const tokenRes = await fetch("/api/audio/publish-token", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "unpublish",
+      storyId: params.storyId,
+      lang: params.lang,
+      sceneId: params.sceneId,
+    }),
+  });
+
+  if (!tokenRes.ok) {
+    throw new Error(
+      await readErrorMessage(tokenRes, "Không thể xác thực quyền gỡ bản thu.")
+    );
+  }
+
+  const tokenData = (await tokenRes.json()) as {
+    token: string;
+    endpointUrl: string;
+  };
+
+  const res = await fetch(tokenData.endpointUrl, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${tokenData.token}`,
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error(
+      await readErrorMessage(res, "Không thể gỡ bản thu khỏi máy chủ.")
+    );
+  }
+
+  const json = (await res.json()) as { ok?: boolean; removed?: boolean };
+  invalidateHumanStoryAudioCache(params.storyId, params.lang);
+  return Boolean(json?.removed);
 }

@@ -287,6 +287,23 @@ export const translations = {
         recordingErrorNotice:
           "Đã xảy ra sự cố khi thu âm. Vui lòng thử thu lại.",
         ancientTextPrefix: "Cổ thư",
+        publishBtn: "Xuất bản công khai",
+        publishedBadge: "Đã công khai",
+        publishConfirmTitle: "Xuất bản giọng kể công khai",
+        publishVoiceLabel: "Tên giọng kể hiển thị",
+        publishVoicePlaceholder: "Ví dụ: Giọng Minh",
+        publishConsentNotice:
+          "Bản thu này sẽ được phát công khai cho mọi người trên waldorf.xuvi.vn và bạn luôn có thể gỡ bỏ bất cứ lúc nào.",
+        publishReplaceWarning:
+          "Chương/văn bản này đang có bản thu công khai — xuất bản sẽ thay thế bản cũ.",
+        publishConfirmBtn: "Xác nhận xuất bản",
+        publishCancelBtn: "Hủy",
+        publishingBtn: "Đang tải lên...",
+        publishSuccessNotice: "Đã xuất bản giọng đọc công khai thành công.",
+        publishTooLargeNotice: "Dung lượng bản thu vượt quá giới hạn 30 MB.",
+        publishNotSupportedLevelNotice:
+          "Chỉ hỗ trợ xuất bản công khai cho bản thu tại Level 1–3 hoặc Cổ thư.",
+        publishErrorNotice: "Không thể xuất bản bản thu lúc này. Vui lòng thử lại.",
       },
       audio: {
         listenBtn: "Nghe truyện",
@@ -299,6 +316,12 @@ export const translations = {
         autoNextLabel: "Tự chuyển chương sau",
         modeFileBtn: "Nghe bản thu",
         modeBrowserBtn: "Đọc bằng trình duyệt",
+        sourceSwitchHuman: "Giọng người kể",
+        sourceSwitchPrepared: "Giọng đọc sẵn",
+        unpublishBtn: "Gỡ bản công khai",
+        unpublishConfirmBtn: "Xác nhận gỡ",
+        unpublishCancelBtn: "Hủy",
+        unpublishingBtn: "Đang gỡ...",
         browserFallbackNotice:
           "Chương này chưa có bản thu riêng — đang đọc cục bộ bằng giọng có sẵn trên trình duyệt.",
         browserUnsupportedNotice:
@@ -601,6 +624,23 @@ export const translations = {
         recordingErrorNotice:
           "A recording error occurred. Please try recording again.",
         ancientTextPrefix: "Ancient Text",
+        publishBtn: "Publish Publicly",
+        publishedBadge: "Published",
+        publishConfirmTitle: "Publish Voice Recording",
+        publishVoiceLabel: "Narrator display name",
+        publishVoicePlaceholder: "e.g. Minh's Voice",
+        publishConsentNotice:
+          "This recording will become publicly playable on waldorf.xuvi.vn. You can unpublish and remove it at any time.",
+        publishReplaceWarning:
+          "This chapter/text already has a public recording — publishing will replace it.",
+        publishConfirmBtn: "Confirm Publish",
+        publishCancelBtn: "Cancel",
+        publishingBtn: "Uploading...",
+        publishSuccessNotice: "Your voice recording is now published publicly.",
+        publishTooLargeNotice: "Recording exceeds the 30 MB upload limit.",
+        publishNotSupportedLevelNotice:
+          "Public publishing is supported for Levels 1–3 and Ancient Texts.",
+        publishErrorNotice: "Could not publish recording right now. Please try again.",
       },
       audio: {
         listenBtn: "Listen",
@@ -613,6 +653,12 @@ export const translations = {
         autoNextLabel: "Auto-play next chapter",
         modeFileBtn: "Recorded audio",
         modeBrowserBtn: "Browser voice",
+        sourceSwitchHuman: "Human voice",
+        sourceSwitchPrepared: "Prepared voice",
+        unpublishBtn: "Unpublish",
+        unpublishConfirmBtn: "Confirm remove",
+        unpublishCancelBtn: "Cancel",
+        unpublishingBtn: "Removing...",
         browserFallbackNotice:
           "No audio file for this chapter yet — reading locally via your browser voice.",
         browserUnsupportedNotice:
@@ -909,6 +955,23 @@ export const translations = {
         pauseUnsupportedNotice: "当前浏览器不支持在录音过程中暂停。",
         recordingErrorNotice: "录音过程中发生错误，请重新尝试。",
         ancientTextPrefix: "古籍文献",
+        publishBtn: "公开发布",
+        publishedBadge: "已公开",
+        publishConfirmTitle: "公开发布讲述录音",
+        publishVoiceLabel: "讲述人显示名称",
+        publishVoicePlaceholder: "例如：阿明朗读",
+        publishConsentNotice:
+          "该录音将在 waldorf.xuvi.vn 上向所有听众公开播放，您可随时撤销并删除。",
+        publishReplaceWarning:
+          "当前章节/文献已有公开录音 — 发布后将替换旧版本。",
+        publishConfirmBtn: "确认发布",
+        publishCancelBtn: "取消",
+        publishingBtn: "正在上传...",
+        publishSuccessNotice: "讲述录音已成功公开发布。",
+        publishTooLargeNotice: "录音文件超过 30 MB 上传上限。",
+        publishNotSupportedLevelNotice:
+          "仅支持为第 1–3 阶章节或古籍文献公开发布录音。",
+        publishErrorNotice: "暂时无法发布录音，请稍后再试。",
       },
       audio: {
         listenBtn: "听故事",
@@ -921,6 +984,12 @@ export const translations = {
         autoNextLabel: "自动播放下一章",
         modeFileBtn: "播放音频",
         modeBrowserBtn: "浏览器朗读",
+        sourceSwitchHuman: "真人讲述",
+        sourceSwitchPrepared: "预制朗读",
+        unpublishBtn: "撤销公开",
+        unpublishConfirmBtn: "确认撤销",
+        unpublishCancelBtn: "取消",
+        unpublishingBtn: "正在撤销...",
         browserFallbackNotice:
           "本章暂无预制音频文件 — 正在使用您浏览器自带的本地语音朗读。",
         browserUnsupportedNotice:

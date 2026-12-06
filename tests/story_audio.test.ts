@@ -13,10 +13,25 @@ import {
 } from "../lib/browserSpeech";
 import {
   DEFAULT_PRODUCTION_AUDIO_BASE_URL,
+  DEFAULT_PRODUCTION_AUDIO_PUBLISH_API_URL,
+  DEFAULT_PRODUCTION_HUMAN_AUDIO_BASE_URL,
   getAudioManifestCandidates,
+  getAudioPublishApiBaseUrl,
+  getHumanAudioBaseUrl,
   getStoryAudioSlug,
   resolveSceneAudioTrack,
+  resolveSceneAudioTracks,
 } from "../lib/storyAudio";
+import {
+  getAudioPublisherEmails,
+  getDefaultVoiceLabel,
+  isAudioPublishConfigured,
+  isAudioPublisherEmail,
+  isValidPublishSceneId,
+  normalizeAudioMimeType,
+  signAudioPublishToken,
+  verifyAudioPublishToken,
+} from "../lib/server/audioPublishToken";
 
 test("browserSpeech splits Vietnamese, English, and Chinese passages cleanly within chunk bounds", () => {
   assert.equal(getSpeechLangTag("vi"), "vi-VN");
@@ -236,5 +251,172 @@ test("client source files avoid RegExp lookbehind assertions for Safari 15 / iOS
         `Found Safari 15 incompatible lookbehind RegExp in ${path.relative(process.cwd(), filePath)}`
       );
     }
+  }
+});
+
+test("Human audio URL derivation and human-first multi-track resolution work for chapters and ancient texts", () => {
+  assert.equal(getHumanAudioBaseUrl({ envHumanBaseUrl: "", envBaseUrl: "" }), DEFAULT_PRODUCTION_HUMAN_AUDIO_BASE_URL);
+  assert.equal(
+    getHumanAudioBaseUrl({ envHumanBaseUrl: "", envBaseUrl: "http://localhost:8000/media/waldorf/" }),
+    "http://localhost:8000/media/waldorf-human"
+  );
+  assert.equal(
+    getHumanAudioBaseUrl({ envHumanBaseUrl: "https://cdn.example.com/human/", envBaseUrl: "https://xuvi.vn/media/waldorf" }),
+    "https://cdn.example.com/human"
+  );
+
+  assert.equal(getAudioPublishApiBaseUrl({ envPublishApiUrl: "", envBaseUrl: "" }), DEFAULT_PRODUCTION_AUDIO_PUBLISH_API_URL);
+  assert.equal(
+    getAudioPublishApiBaseUrl({ envPublishApiUrl: "", envBaseUrl: "http://localhost:8000/media/waldorf" }),
+    "http://localhost:8000/api/waldorf-audio"
+  );
+
+  const staticLoaded = {
+    manifest: {
+      version: 1,
+      tracks: {
+        "hoi-1-chuong-01": {
+          path: "hoi-1-chuong-01.mp3",
+          mime_type: "audio/mpeg",
+          duration_seconds: 120,
+          source_type: "tts" as const,
+          voice_label: "Chirp 3 HD",
+        },
+      },
+    },
+    resolveTrackUrl: (rel: string) => `https://xuvi.vn/media/waldorf/de-dat-de-nuoc/vi/${rel}`,
+  };
+
+  const humanLoaded = {
+    manifest: {
+      version: 1,
+      tracks: {
+        "hoi-1-chuong-01": {
+          path: "hoi-1-chuong-01-1700000000.m4a",
+          mime_type: "audio/mp4",
+          duration_seconds: 145,
+          source_type: "human" as const,
+          voice_label: "Giọng Minh",
+          published_at: "2026-12-06T07:00:00Z",
+        },
+        "ancient:sang-the-ky-01": {
+          path: "ancient__sang-the-ky-01-1700000001.m4a",
+          mime_type: "audio/mp4",
+          duration_seconds: 210,
+          source_type: "human" as const,
+          voice_label: "Giọng Minh",
+          published_at: "2026-12-06T07:05:00Z",
+        },
+      },
+    },
+    resolveTrackUrl: (rel: string) => `https://xuvi.vn/media/waldorf-human/de-dat-de-nuoc/vi/${rel}`,
+  };
+
+  const chapterTracks = resolveSceneAudioTracks(staticLoaded, humanLoaded, "hoi-1-chuong-01");
+  assert.equal(chapterTracks.length, 2);
+  assert.equal(chapterTracks[0].sourceType, "human");
+  assert.equal(chapterTracks[0].isPublishedHuman, true);
+  assert.equal(chapterTracks[0].voiceLabel, "Giọng Minh");
+  assert.equal(chapterTracks[1].sourceType, "tts");
+  assert.equal(chapterTracks[1].isPublishedHuman, false);
+
+  const ancientTracks = resolveSceneAudioTracks(staticLoaded, humanLoaded, "ancient:sang-the-ky-01");
+  assert.equal(ancientTracks.length, 1);
+  assert.equal(ancientTracks[0].sourceType, "human");
+  assert.equal(ancientTracks[0].isPublishedHuman, true);
+});
+
+test("audioPublishToken validates allowlist, sceneId, MIME normalization, and HMAC-SHA256 tokens", () => {
+  const prevEmails = process.env.AUDIO_PUBLISHER_EMAILS;
+  const prevSecret = process.env.WALDORF_AUDIO_PUBLISH_SECRET;
+  const prevLabel = process.env.WALDORF_AUDIO_DEFAULT_VOICE_LABEL;
+
+  try {
+    process.env.AUDIO_PUBLISHER_EMAILS = "minh@example.com,  CoLan@Example.com ";
+    process.env.WALDORF_AUDIO_PUBLISH_SECRET = "0123456789abcdef0123456789abcdef";
+    process.env.WALDORF_AUDIO_DEFAULT_VOICE_LABEL = "Giọng Minh";
+
+    assert.deepEqual(getAudioPublisherEmails(), ["minh@example.com", "colan@example.com"]);
+    assert.equal(isAudioPublisherEmail("MINH@example.com"), true);
+    assert.equal(isAudioPublisherEmail("guest@example.com"), false);
+    assert.equal(isAudioPublisherEmail(""), false);
+    assert.equal(isAudioPublishConfigured(), true);
+    assert.equal(getDefaultVoiceLabel("Fallback Name"), "Giọng Minh");
+
+    assert.equal(isValidPublishSceneId("hoi-1-chuong-01"), true);
+    assert.equal(isValidPublishSceneId("ancient:sang-the-ky-01"), true);
+    assert.equal(isValidPublishSceneId("../evil"), false);
+    assert.equal(isValidPublishSceneId("UPPER"), false);
+
+    assert.equal(normalizeAudioMimeType("audio/mp4;codecs=mp4a.40.2"), "audio/mp4");
+    assert.equal(normalizeAudioMimeType("audio/x-m4a"), "audio/mp4");
+    assert.equal(normalizeAudioMimeType("audio/webm;codecs=opus"), "audio/webm");
+
+    const nowSec = 1_800_000_000;
+    const { token } = signAudioPublishToken(
+      {
+        action: "publish",
+        repo: "de-dat-de-nuoc",
+        lang: "vi",
+        sceneId: "hoi-1-chuong-01",
+        voiceLabel: "Giọng Minh",
+        durationSeconds: 120,
+        publisherEmail: "minh@example.com",
+      },
+      { ttlSeconds: 300, nowSeconds: nowSec }
+    );
+
+    const verified = verifyAudioPublishToken(token, "publish", { nowSeconds: nowSec + 60 });
+    assert.ok(verified);
+    assert.equal(verified.repo, "de-dat-de-nuoc");
+    assert.equal(verified.sceneId, "hoi-1-chuong-01");
+    assert.equal(verified.voiceLabel, "Giọng Minh");
+
+    // Reject wrong action, tampered payload, expired token, or wrong secret
+    assert.equal(verifyAudioPublishToken(token, "unpublish", { nowSeconds: nowSec + 60 }), null);
+    assert.equal(verifyAudioPublishToken(token, "publish", { nowSeconds: nowSec + 301 }), null);
+    assert.equal(
+      verifyAudioPublishToken(token, "publish", {
+        nowSeconds: nowSec + 60,
+        secretOverride: "wrong-secret-0123456789abcdef",
+      }),
+      null
+    );
+    const tampered = token.slice(0, -1) + (token.endsWith("a") ? "b" : "a");
+    assert.equal(verifyAudioPublishToken(tampered, "publish", { nowSeconds: nowSec + 60 }), null);
+  } finally {
+    if (prevEmails === undefined) delete process.env.AUDIO_PUBLISHER_EMAILS;
+    else process.env.AUDIO_PUBLISHER_EMAILS = prevEmails;
+
+    if (prevSecret === undefined) delete process.env.WALDORF_AUDIO_PUBLISH_SECRET;
+    else process.env.WALDORF_AUDIO_PUBLISH_SECRET = prevSecret;
+
+    if (prevLabel === undefined) delete process.env.WALDORF_AUDIO_DEFAULT_VOICE_LABEL;
+    else process.env.WALDORF_AUDIO_DEFAULT_VOICE_LABEL = prevLabel;
+  }
+});
+
+test("Recorder & StoryAudioPlayer publishing copy keeps Zero-AI purity across vi/en/zh", () => {
+  const playerSrc = fs.readFileSync(
+    path.join(process.cwd(), "components/StoryAudioPlayer.tsx"),
+    "utf8"
+  );
+  assert.ok(playerSrc.includes("canUnpublishHuman"));
+  assert.ok(playerSrc.includes("canBrowserPlayTrack"));
+
+  for (const langCode of ["vi", "en", "zh"] as const) {
+    const recorderCopy = translations[langCode].story.recorder;
+    const audioCopy = translations[langCode].story.audio;
+    assert.ok(recorderCopy.publishBtn.length > 0);
+    assert.ok(recorderCopy.publishConsentNotice.length > 0);
+    assert.ok(audioCopy.sourceSwitchHuman.length > 0);
+    assert.ok(audioCopy.sourceSwitchPrepared.length > 0);
+    assert.ok(audioCopy.unpublishBtn.length > 0);
+    assert.ok(
+      !/\bai\b|trợ lý ai|人工智能|assistant/i.test(
+        JSON.stringify({ recorderCopy, audioCopy })
+      ),
+      `${langCode} publishing copy must stay free of AI wording`
+    );
   }
 });

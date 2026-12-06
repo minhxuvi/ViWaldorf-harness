@@ -6,6 +6,11 @@ import mysql, {
 } from "mysql2/promise";
 import { sanitizeReadingProgress } from "../readingProgress";
 import {
+  getDefaultVoiceLabel,
+  isAudioPublishConfigured,
+  isAudioPublisherEmail,
+} from "./audioPublishToken";
+import {
   AuthUser,
   FeedbackDevelopmentStatus,
   FeedbackMessageItem,
@@ -367,12 +372,19 @@ export async function run(
 }
 
 export function toPublicAuthUser(row: DbUserRow): AuthUser {
+  const canPublish =
+    row.role !== "editorial" &&
+    isAudioPublisherEmail(row.email) &&
+    isAudioPublishConfigured();
+
   return {
     id: Number(row.id),
     name: row.name,
     email: row.email,
     googleConnected: Boolean(row.google_id),
     createdAt: row.created_at,
+    canPublishAudio: canPublish,
+    ...(canPublish ? { defaultVoiceLabel: getDefaultVoiceLabel(row.name) } : {}),
   };
 }
 

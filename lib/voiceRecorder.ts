@@ -7,11 +7,21 @@ export interface RecordingTimerState {
 }
 
 export const AUDIO_MIME_CANDIDATES = [
+  "audio/mp4;codecs=mp4a.40.2",
+  "audio/mp4",
   "audio/webm;codecs=opus",
   "audio/webm",
-  "audio/mp4",
   "audio/ogg;codecs=opus",
 ] as const;
+
+export const MAX_PUBLIC_AUDIO_BYTES = 30 * 1024 * 1024;
+
+/** Format byte size into a compact human-readable MB label. */
+export function formatFileSizeMb(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0.0 MB";
+  const mb = bytes / (1024 * 1024);
+  return `${mb < 0.1 ? "0.1" : mb.toFixed(1)} MB`;
+}
 
 /** Create the initial idle timer state for voice recording. */
 export function createIdleTimerState(): RecordingTimerState {
