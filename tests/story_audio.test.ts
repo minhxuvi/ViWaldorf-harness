@@ -19,6 +19,7 @@ import {
   getAudioPublishApiBaseUrl,
   getHumanAudioBaseUrl,
   getStoryAudioSlug,
+  resolveNextChapterTarget,
   resolveSceneAudioTrack,
   resolveSceneAudioTracks,
 } from "../lib/storyAudio";
@@ -419,4 +420,108 @@ test("Recorder & StoryAudioPlayer publishing copy keeps Zero-AI purity across vi
       `${langCode} publishing copy must stay free of AI wording`
     );
   }
+});
+
+test("resolveNextChapterTarget continues seamlessly within and across books until story end", () => {
+  const allScenes = [
+    { id: "hoi-1-chuong-01", bookId: "hoi-1" },
+    { id: "hoi-1-chuong-02", bookId: "hoi-1" },
+    { id: "hoi-2-chuong-03", bookId: "hoi-2" },
+    { id: "hoi-2-chuong-04", bookId: "hoi-2" },
+  ];
+
+  // Within "all" filter
+  assert.deepEqual(
+    resolveNextChapterTarget({
+      allScenes,
+      visibleScenes: allScenes,
+      currentScene: allScenes[0],
+      selectedBookId: "all",
+    }),
+    {
+      scene: allScenes[1],
+      bookId: "all",
+      sceneIndexInBook: 1,
+    }
+  );
+
+  // Within book filter (still inside hoi-1)
+  const hoi1Scenes = allScenes.filter((s) => s.bookId === "hoi-1");
+  assert.deepEqual(
+    resolveNextChapterTarget({
+      allScenes,
+      visibleScenes: hoi1Scenes,
+      currentScene: hoi1Scenes[0],
+      selectedBookId: "hoi-1",
+    }),
+    {
+      scene: allScenes[1],
+      bookId: "hoi-1",
+      sceneIndexInBook: 1,
+    }
+  );
+
+  // Crossing book boundary from last chapter of hoi-1 into first chapter of hoi-2
+  assert.deepEqual(
+    resolveNextChapterTarget({
+      allScenes,
+      visibleScenes: hoi1Scenes,
+      currentScene: hoi1Scenes[1],
+      selectedBookId: "hoi-1",
+    }),
+    {
+      scene: allScenes[2],
+      bookId: "hoi-2",
+      sceneIndexInBook: 0,
+    }
+  );
+
+  // End of entire story returns null
+  const hoi2Scenes = allScenes.filter((s) => s.bookId === "hoi-2");
+  assert.equal(
+    resolveNextChapterTarget({
+      allScenes,
+      visibleScenes: hoi2Scenes,
+      currentScene: hoi2Scenes[1],
+      selectedBookId: "hoi-2",
+    }),
+    null
+  );
+  assert.equal(
+    resolveNextChapterTarget({
+      allScenes,
+      visibleScenes: allScenes,
+      currentScene: null,
+      selectedBookId: "all",
+    }),
+    null
+  );
+});
+
+test("StoryAudioPlayer keeps a persistent audio element and continuous chapter auto-play wiring", () => {
+  const playerSrc = fs.readFileSync(
+    path.join(process.cwd(), "components/StoryAudioPlayer.tsx"),
+    "utf8"
+  );
+  const pageSrc = fs.readFileSync(
+    path.join(process.cwd(), "app/page.tsx"),
+    "utf8"
+  );
+
+  assert.equal(
+    playerSrc.includes("key={activeTrack.url}"),
+    false,
+    "Must not remount <audio> with key={activeTrack.url}, which breaks mobile/background auto-continue"
+  );
+  assert.ok(playerSrc.includes("nextTracks"), "Player must accept nextTracks for synchronous handoff");
+  assert.ok(playerSrc.includes("onCanPlay"), "Player must retry playback on canplay when needed");
+  assert.ok(playerSrc.includes("skipSavedPositionForUrlRef"), "Auto-continued chapters must start at 0:00");
+  assert.ok(playerSrc.includes("activeUtteranceRef"), "Browser speech must retain utterance ref against GC");
+  assert.ok(playerSrc.includes('"nexttrack"'), "MediaSession must register nexttrack handler");
+  assert.ok(
+    (playerSrc.match(/labels\.autoNextLabel/g) || []).length >= 2,
+    "Auto-next toggle must be available in both file and browser speech modes"
+  );
+  assert.ok(pageSrc.includes("nextTracks={nextSceneAudioTracks}"));
+  assert.ok(pageSrc.includes("onAutoNext={handleAutoNextScene}"));
 });

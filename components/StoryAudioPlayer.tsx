@@ -49,6 +49,7 @@ interface StoryAudioPlayerProps {
   lang: RepoLanguage;
   track?: ResolvedSceneAudio | null;
   tracks?: ResolvedSceneAudio[];
+  nextTracks?: ResolvedSceneAudio[];
   canUnpublishHuman?: boolean;
   isUnpublishing?: boolean;
   onUnpublishHuman?: () => void;
@@ -57,6 +58,8 @@ interface StoryAudioPlayerProps {
   hasNext?: boolean;
   labels: StoryAudioLabels;
 }
+
+const AUTO_NEXT_STORAGE_KEY = "viwaldorf_audio_auto_next_v1";
 
 function formatClock(seconds: number): string {
   const safe = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
@@ -110,6 +113,7 @@ export function StoryAudioPlayer({
   lang,
   track,
   tracks,
+  nextTracks,
   canUnpublishHuman = false,
   isUnpublishing = false,
   onUnpublishHuman,
@@ -119,7 +123,13 @@ export function StoryAudioPlayer({
   labels,
 }: StoryAudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const autoPlayNextRef = useRef<boolean>(false);
+  const loadedAudioUrlRef = useRef<string>("");
+  const pendingAutoPlayRef = useRef<{
+    fromSceneId: string;
+    startedUrl: string | null;
+  } | null>(null);
+  const skipSavedPositionForUrlRef = useRef<string | null>(null);
+  const retryPlayOnCanPlayUrlRef = useRef<string | null>(null);
   const lastSavedAtRef = useRef<number>(0);
 
   const availableTracks = useMemo(() => {
@@ -128,15 +138,30 @@ export function StoryAudioPlayer({
     return playable.length > 0 ? playable : raw;
   }, [tracks, track]);
 
+  const nextPlayableTrack = useMemo(() => {
+    if (!nextTracks || nextTracks.length === 0) return null;
+    const playable = nextTracks.filter(canBrowserPlayTrack);
+    return playable[0] || nextTracks[0] || null;
+  }, [nextTracks]);
+
   const tracksSignature = useMemo(
     () => availableTracks.map((item) => item.url).join("|"),
     [availableTracks]
   );
 
-  const [selectedTrackIndex, setSelectedTrackIndex] = useState(0);
-  const [mode, setMode] = useState<"file" | "browser">(
-    availableTracks.length > 0 ? "file" : "browser"
-  );
+  const trackSelectionKey = `${sceneId}:${lang}:${tracksSignature}`;
+  const [trackSelection, setTrackSelection] = useState<{
+    key: string;
+    index: number;
+  }>({ key: "", index: 0 });
+  const selectedTrackIndex =
+    trackSelection.key === trackSelectionKey ? trackSelection.index : 0;
+
+  // Derive mode synchronously (zero 1-render lag when crossing between file & browser chapters)
+  const [preferBrowserMode, setPreferBrowserMode] = useState(false);
+  const mode: "file" | "browser" =
+    availableTracks.length > 0 && !preferBrowserMode ? "file" : "browser";
+
   const [isPlayingFile, setIsPlayingFile] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(availableTracks[0]?.durationSeconds || 0);
@@ -151,6 +176,8 @@ export function StoryAudioPlayer({
   const [speechState, setSpeechState] = useState<"idle" | "playing" | "paused">("idle");
   const [chunkIndex, setChunkIndex] = useState(0);
   const speechTokenRef = useRef(0);
+  const speechStartTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const activeTrack =
     availableTracks[selectedTrackIndex] || availableTracks[0] || null;
@@ -158,23 +185,224 @@ export function StoryAudioPlayer({
   const posStorageKey = `viwaldorf_audio_pos_v1:${storyId}:${lang}:${sceneId}:${activeTrack?.sourceType || "none"}`;
   const chunks = useMemo(() => splitTextForSpeech(text, lang), [text, lang]);
 
-  // Reset to default (human-first) track when available tracks or scene change
-  useEffect(() => {
-    setSelectedTrackIndex(0);
-    setMode(availableTracks.length > 0 ? "file" : "browser");
-    setCurrentTime(0);
-    setDuration(availableTracks[0]?.durationSeconds || 0);
-    setIsPlayingFile(false);
-    setConfirmUnpublish(false);
-  }, [tracksSignature, sceneId, lang, availableTracks]);
+  // Keep live refs so async media/speech callbacks never read stale closures
+  const autoNextRef = useRef(autoNext);
+  autoNextRef.current = autoNext;
+  const hasNextRef = useRef(hasNext);
+  hasNextRef.current = hasNext;
+  const onAutoNextRef = useRef(onAutoNext);
+  onAutoNextRef.current = onAutoNext;
+  const playbackRateRef = useRef(playbackRate);
+  playbackRateRef.current = playbackRate;
+  const isRecorderActiveRef = useRef(isRecorderActive);
+  isRecorderActiveRef.current = isRecorderActive;
+  const nextPlayableTrackRef = useRef(nextPlayableTrack);
+  nextPlayableTrackRef.current = nextPlayableTrack;
+  const preferBrowserModeRef = useRef(preferBrowserMode);
+  preferBrowserModeRef.current = preferBrowserMode;
+  const activeTrackUrlRef = useRef(activeTrack?.url || "");
+  activeTrackUrlRef.current = activeTrack?.url || "";
+  const posStorageKeyRef = useRef(posStorageKey);
+  posStorageKeyRef.current = posStorageKey;
+  const voicesRef = useRef(voices);
+  voicesRef.current = voices;
+  const selectedVoiceNameRef = useRef(selectedVoiceName);
+  selectedVoiceNameRef.current = selectedVoiceName;
+  const sceneIdRef = useRef(sceneId);
+  sceneIdRef.current = sceneId;
 
-  // Update duration & reset playback position when switching between human and prepared tracks
+  // Hydrate persisted auto-next preference (defaults to true)
   useEffect(() => {
-    setCurrentTime(0);
-    setDuration(activeTrack?.durationSeconds || 0);
-    setIsPlayingFile(false);
+    const saved = readLocalJson<boolean>(AUTO_NEXT_STORAGE_KEY);
+    if (saved === false) {
+      setAutoNext(false);
+    }
+  }, []);
+
+  const handleAutoNextChange = useCallback((checked: boolean) => {
+    setAutoNext(checked);
+    writeLocalJson(AUTO_NEXT_STORAGE_KEY, checked);
+  }, []);
+
+  const updateMediaSessionPlaybackState = useCallback(
+    (state: "none" | "paused" | "playing") => {
+      if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.playbackState = state;
+      } catch {
+        // Ignore unsupported playbackState assignment.
+      }
+    },
+    []
+  );
+
+  // Advance to the next chapter, performing a synchronous <audio> src handoff when possible
+  // so iOS Safari, Android Chrome, and locked-screen/background audio sessions never stop.
+  const triggerAdvanceToNextChapter = useCallback(
+    (source: "file" | "browser" | "mediaSession") => {
+      if (isRecorderActiveRef.current) return;
+      if (!hasNextRef.current || !onAutoNextRef.current) return;
+
+      const currentSceneId = sceneIdRef.current;
+      const nextTrack = !preferBrowserModeRef.current
+        ? nextPlayableTrackRef.current
+        : null;
+      const audio = audioRef.current;
+
+      if (nextTrack && audio && source !== "browser") {
+        skipSavedPositionForUrlRef.current = nextTrack.url;
+        loadedAudioUrlRef.current = nextTrack.url;
+        retryPlayOnCanPlayUrlRef.current = nextTrack.url;
+        pendingAutoPlayRef.current = {
+          fromSceneId: currentSceneId,
+          startedUrl: nextTrack.url,
+        };
+
+        try {
+          audio.defaultPlaybackRate = playbackRateRef.current;
+          audio.src = nextTrack.url;
+          audio.load();
+          audio.playbackRate = playbackRateRef.current;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                if (retryPlayOnCanPlayUrlRef.current === nextTrack.url) {
+                  retryPlayOnCanPlayUrlRef.current = null;
+                }
+              })
+              .catch(() => {
+                // Keep retryPlayOnCanPlayUrlRef armed so onCanPlay can retry once ready.
+              });
+          }
+        } catch {
+          // Fallback to effect-driven auto-play after chapter switches.
+        }
+      } else {
+        pendingAutoPlayRef.current = {
+          fromSceneId: currentSceneId,
+          startedUrl: null,
+        };
+      }
+
+      onAutoNextRef.current();
+    },
+    []
+  );
+
+  // Update Media Session metadata and lock-screen/headphone action handlers
+  const syncMediaSession = useCallback(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator) || !audioRef.current) {
+      return;
+    }
+    try {
+      if (typeof MediaMetadata !== "undefined") {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: sceneTitle,
+          artist: activeTrack?.voiceLabel ? `${storyTitle} · ${activeTrack.voiceLabel}` : storyTitle,
+          album: "ViWaldorf",
+        });
+      }
+      navigator.mediaSession.setActionHandler("play", () => {
+        if (!isRecorderActiveRef.current) void audioRef.current?.play();
+      });
+      navigator.mediaSession.setActionHandler("pause", () => {
+        retryPlayOnCanPlayUrlRef.current = null;
+        pendingAutoPlayRef.current = null;
+        audioRef.current?.pause();
+      });
+      navigator.mediaSession.setActionHandler("seekbackward", (details) => {
+        if (!audioRef.current) return;
+        audioRef.current.currentTime = Math.max(
+          0,
+          audioRef.current.currentTime - (details.seekOffset || 15)
+        );
+      });
+      navigator.mediaSession.setActionHandler("seekforward", (details) => {
+        if (!audioRef.current) return;
+        const max = Number.isFinite(audioRef.current.duration)
+          ? audioRef.current.duration
+          : audioRef.current.currentTime + 15;
+        audioRef.current.currentTime = Math.min(
+          max,
+          audioRef.current.currentTime + (details.seekOffset || 15)
+        );
+      });
+      navigator.mediaSession.setActionHandler(
+        "nexttrack",
+        hasNext && onAutoNext
+          ? () => {
+              triggerAdvanceToNextChapter("mediaSession");
+            }
+          : null
+      );
+    } catch {
+      // Ignore unsupported MediaSession actions.
+    }
+  }, [
+    sceneTitle,
+    storyTitle,
+    activeTrack?.voiceLabel,
+    hasNext,
+    onAutoNext,
+    triggerAdvanceToNextChapter,
+  ]);
+
+  // Keep lock-screen Media Session metadata synchronized when chapter changes mid-playback
+  useEffect(() => {
+    if (mode === "file" && isPlayingFile) {
+      syncMediaSession();
+    }
+  }, [mode, isPlayingFile, syncMediaSession]);
+
+  // Sync the single persistent <audio> element whenever mode or activeTrack changes.
+  // Never remount <audio> (preserves mobile user-gesture unlock & background playback session).
+  useEffect(() => {
+    const audio = audioRef.current;
     setConfirmUnpublish(false);
-  }, [activeTrack?.url, activeTrack?.durationSeconds]);
+
+    if (mode !== "file" || !activeTrack?.url) {
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+      loadedAudioUrlRef.current = "";
+      retryPlayOnCanPlayUrlRef.current = null;
+      setIsPlayingFile(false);
+      setCurrentTime(0);
+      setDuration(0);
+      return;
+    }
+
+    // If onEnded already loaded & started playing activeTrack.url synchronously,
+    // preserve live playback without reloading or flashing paused UI.
+    if (loadedAudioUrlRef.current === activeTrack.url) {
+      if (audio) {
+        audio.playbackRate = playbackRateRef.current;
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          setDuration(audio.duration);
+        } else {
+          setDuration(activeTrack.durationSeconds || 0);
+        }
+        setCurrentTime(audio.currentTime || 0);
+        setIsPlayingFile(!audio.paused && !audio.ended);
+      }
+      return;
+    }
+
+    loadedAudioUrlRef.current = activeTrack.url;
+    retryPlayOnCanPlayUrlRef.current = null;
+    setCurrentTime(0);
+    setDuration(activeTrack.durationSeconds || 0);
+    setIsPlayingFile(false);
+
+    if (audio) {
+      audio.pause();
+      audio.defaultPlaybackRate = playbackRateRef.current;
+      audio.src = activeTrack.url;
+      audio.load();
+      audio.playbackRate = playbackRateRef.current;
+    }
+  }, [mode, activeTrack?.url, activeTrack?.durationSeconds]);
 
   // Load speech voices
   useEffect(() => {
@@ -221,40 +449,72 @@ export function StoryAudioPlayer({
     };
   }, [lang]);
 
-  const stopBrowserSpeech = useCallback(() => {
-    speechTokenRef.current += 1;
-    setSpeechState("idle");
-    if (
-      typeof window !== "undefined" &&
-      "speechSynthesis" in window &&
-      window.speechSynthesis &&
-      typeof window.speechSynthesis.cancel === "function"
-    ) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore.
-      }
+  const clearSpeechStartTimer = useCallback(() => {
+    if (speechStartTimerRef.current) {
+      clearTimeout(speechStartTimerRef.current);
+      speechStartTimerRef.current = null;
     }
   }, []);
 
+  const stopBrowserSpeech = useCallback(
+    (forceCancel = true) => {
+      speechTokenRef.current += 1;
+      clearSpeechStartTimer();
+      activeUtteranceRef.current = null;
+      setSpeechState("idle");
+      if (
+        typeof window !== "undefined" &&
+        "speechSynthesis" in window &&
+        window.speechSynthesis &&
+        typeof window.speechSynthesis.cancel === "function"
+      ) {
+        try {
+          if (
+            forceCancel ||
+            window.speechSynthesis.speaking ||
+            window.speechSynthesis.pending
+          ) {
+            window.speechSynthesis.cancel();
+          }
+        } catch {
+          // Ignore.
+        }
+      }
+    },
+    [clearSpeechStartTimer]
+  );
+
   // Stop speech when scene or language changes
   useEffect(() => {
-    stopBrowserSpeech();
+    stopBrowserSpeech(false);
     setChunkIndex(0);
     return () => {
-      stopBrowserSpeech();
+      stopBrowserSpeech(false);
     };
   }, [sceneId, lang, stopBrowserSpeech]);
+
+  // Pause audio & clear pending auto-play on unmount
+  useEffect(() => {
+    const audio = audioRef.current;
+    return () => {
+      pendingAutoPlayRef.current = null;
+      retryPlayOnCanPlayUrlRef.current = null;
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+    };
+  }, []);
 
   // Pause story playback immediately whenever the user starts voice recording
   useEffect(() => {
     if (!isRecorderActive) return;
+    pendingAutoPlayRef.current = null;
+    retryPlayOnCanPlayUrlRef.current = null;
     if (audioRef.current && !audioRef.current.paused) {
       audioRef.current.pause();
     }
     if (speechState !== "idle") {
-      stopBrowserSpeech();
+      stopBrowserSpeech(true);
     }
   }, [isRecorderActive, speechState, stopBrowserSpeech]);
 
@@ -264,9 +524,15 @@ export function StoryAudioPlayer({
 
       speechTokenRef.current += 1;
       const token = speechTokenRef.current;
+      clearSpeechStartTimer();
+      activeUtteranceRef.current = null;
 
+      let didCancel = false;
       try {
-        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+          didCancel = true;
+        }
       } catch {
         // Ignore.
       }
@@ -276,117 +542,267 @@ export function StoryAudioPlayer({
       const runNext = (idx: number) => {
         if (token !== speechTokenRef.current) return;
         if (idx >= chunks.length) {
+          activeUtteranceRef.current = null;
           setSpeechState("idle");
           setChunkIndex(0);
-          if (autoNext && hasNext && onAutoNext) {
-            autoPlayNextRef.current = true;
-            onAutoNext();
+          if (
+            autoNextRef.current &&
+            hasNextRef.current &&
+            onAutoNextRef.current &&
+            !isRecorderActiveRef.current
+          ) {
+            triggerAdvanceToNextChapter("browser");
           }
           return;
         }
 
         setChunkIndex(idx);
         const utter = new SpeechSynthesisUtterance(chunks[idx]);
+        const currentVoices = voicesRef.current;
         const chosenVoice =
-          voices.find((v) => v.name === selectedVoiceName) ||
-          pickPreferredSpeechVoice(voices, lang);
+          currentVoices.find((v) => v.name === selectedVoiceNameRef.current) ||
+          pickPreferredSpeechVoice(currentVoices, lang);
         utter.lang = chosenVoice?.lang || getSpeechLangTag(lang);
         if (chosenVoice) utter.voice = chosenVoice;
         utter.rate = rate;
 
+        // Retain reference to prevent Chrome GC from silently dropping onend callbacks
+        activeUtteranceRef.current = utter;
+
         utter.onend = () => {
           if (token !== speechTokenRef.current) return;
+          activeUtteranceRef.current = null;
           runNext(idx + 1);
         };
         utter.onerror = () => {
           if (token !== speechTokenRef.current) return;
+          activeUtteranceRef.current = null;
           setSpeechState("idle");
         };
 
         try {
           window.speechSynthesis.speak(utter);
         } catch {
+          activeUtteranceRef.current = null;
           setSpeechState("idle");
         }
       };
 
-      runNext(Math.max(0, startIdx));
+      const start = Math.max(0, startIdx);
+      // Small settle delay prevents Chromium/WebKit from canceling a freshly queued
+      // utterance right after speechSynthesis.cancel() or chapter boundary transitions.
+      const delayMs = didCancel ? 80 : 40;
+      speechStartTimerRef.current = setTimeout(() => {
+        speechStartTimerRef.current = null;
+        runNext(start);
+      }, delayMs);
     },
-    [speechSupported, chunks, autoNext, hasNext, onAutoNext, voices, selectedVoiceName, lang]
+    [speechSupported, chunks, lang, clearSpeechStartTimer, triggerAdvanceToNextChapter]
   );
 
-  // Auto-start next chapter if triggered by autoNext
+  // Auto-start next chapter once sceneId has actually advanced
   useEffect(() => {
-    if (!autoPlayNextRef.current || isRecorderActive) return;
-    autoPlayNextRef.current = false;
-    if (activeTrack && mode === "file" && audioRef.current) {
-      audioRef.current.play().catch(() => {
-        // Ignore autoplay restriction.
-      });
-    } else if (speechSupported && chunks.length > 0) {
-      speakFromChunk(0, playbackRate);
+    const pending = pendingAutoPlayRef.current;
+    if (!pending) return;
+
+    if (isRecorderActive) {
+      pendingAutoPlayRef.current = null;
+      retryPlayOnCanPlayUrlRef.current = null;
+      return;
+    }
+
+    // Wait until parent state has advanced to the new chapter
+    if (pending.fromSceneId === sceneId) return;
+
+    pendingAutoPlayRef.current = null;
+
+    if (mode === "file" && activeTrack && audioRef.current) {
+      const audio = audioRef.current;
+      skipSavedPositionForUrlRef.current = activeTrack.url;
+      try {
+        window.localStorage.removeItem(posStorageKey);
+      } catch {
+        // Ignore.
+      }
+
+      if (
+        pending.startedUrl === activeTrack.url &&
+        loadedAudioUrlRef.current === activeTrack.url
+      ) {
+        audio.playbackRate = playbackRateRef.current;
+        if (audio.paused) {
+          retryPlayOnCanPlayUrlRef.current = activeTrack.url;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                if (retryPlayOnCanPlayUrlRef.current === activeTrack.url) {
+                  retryPlayOnCanPlayUrlRef.current = null;
+                }
+              })
+              .catch(() => {
+                // Retry once onCanPlay fires.
+              });
+          }
+        }
+        return;
+      }
+
+      loadedAudioUrlRef.current = activeTrack.url;
+      retryPlayOnCanPlayUrlRef.current = activeTrack.url;
+      audio.defaultPlaybackRate = playbackRateRef.current;
+      audio.src = activeTrack.url;
+      audio.load();
+      audio.playbackRate = playbackRateRef.current;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            if (retryPlayOnCanPlayUrlRef.current === activeTrack.url) {
+              retryPlayOnCanPlayUrlRef.current = null;
+            }
+          })
+          .catch(() => {
+            // Retry once onCanPlay fires.
+          });
+      }
+      return;
+    }
+
+    if (mode === "browser" && speechSupported && chunks.length > 0) {
+      speakFromChunk(0, playbackRateRef.current);
     }
   }, [
     sceneId,
-    activeTrack,
     mode,
+    activeTrack,
+    posStorageKey,
     isRecorderActive,
     speechSupported,
     chunks.length,
-    playbackRate,
     speakFromChunk,
   ]);
 
-  // Update Media Session metadata for file audio
-  const syncMediaSession = useCallback(() => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator) || !audioRef.current) {
-      return;
+  const handleAudioLoadedMetadata = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const currentLoadedUrl = loadedAudioUrlRef.current;
+
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      setDuration(audio.duration);
     }
-    try {
-      if (typeof MediaMetadata !== "undefined") {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: sceneTitle,
-          artist: activeTrack?.voiceLabel ? `${storyTitle} · ${activeTrack.voiceLabel}` : storyTitle,
-          album: "ViWaldorf",
-        });
+
+    if (skipSavedPositionForUrlRef.current === currentLoadedUrl) {
+      skipSavedPositionForUrlRef.current = null;
+      audio.currentTime = 0;
+      setCurrentTime(0);
+    } else if (currentLoadedUrl === activeTrackUrlRef.current) {
+      const saved = readLocalJson<{ time?: number }>(posStorageKeyRef.current);
+      if (
+        saved &&
+        typeof saved.time === "number" &&
+        saved.time > 2 &&
+        saved.time < (audio.duration || Infinity) - 3
+      ) {
+        audio.currentTime = saved.time;
+        setCurrentTime(saved.time);
       }
-      navigator.mediaSession.setActionHandler("play", () => {
-        if (!isRecorderActive) void audioRef.current?.play();
-      });
-      navigator.mediaSession.setActionHandler("pause", () => {
-        audioRef.current?.pause();
-      });
-      navigator.mediaSession.setActionHandler("seekbackward", (details) => {
-        if (!audioRef.current) return;
-        audioRef.current.currentTime = Math.max(
-          0,
-          audioRef.current.currentTime - (details.seekOffset || 15)
-        );
-      });
-      navigator.mediaSession.setActionHandler("seekforward", (details) => {
-        if (!audioRef.current) return;
-        const max = Number.isFinite(audioRef.current.duration)
-          ? audioRef.current.duration
-          : audioRef.current.currentTime + 15;
-        audioRef.current.currentTime = Math.min(
-          max,
-          audioRef.current.currentTime + (details.seekOffset || 15)
-        );
-      });
-    } catch {
-      // Ignore unsupported MediaSession actions.
     }
-  }, [sceneTitle, storyTitle, activeTrack?.voiceLabel, isRecorderActive]);
+
+    audio.playbackRate = playbackRateRef.current;
+  };
+
+  const handleAudioCanPlay = () => {
+    const audio = audioRef.current;
+    if (!audio || isRecorderActiveRef.current) return;
+    const pendingUrl = retryPlayOnCanPlayUrlRef.current;
+    if (!pendingUrl || pendingUrl !== loadedAudioUrlRef.current) return;
+
+    retryPlayOnCanPlayUrlRef.current = null;
+    audio.playbackRate = playbackRateRef.current;
+    if (audio.paused) {
+      void audio.play().catch(() => {
+        // Ignore if browser blocks autoplay.
+      });
+    }
+  };
+
+  const handleAudioTimeUpdate = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    setCurrentTime(audio.currentTime || 0);
+    if (loadedAudioUrlRef.current !== activeTrackUrlRef.current) return;
+    const now = Date.now();
+    if (now - lastSavedAtRef.current > 2000 && audio.currentTime >= 2) {
+      lastSavedAtRef.current = now;
+      writeLocalJson(posStorageKeyRef.current, { time: Math.floor(audio.currentTime) });
+    }
+  };
+
+  const handleAudioPlay = () => {
+    setIsPlayingFile(true);
+    updateMediaSessionPlaybackState("playing");
+    syncMediaSession();
+  };
+
+  const handleAudioPause = () => {
+    setIsPlayingFile(false);
+    updateMediaSessionPlaybackState("paused");
+    if (
+      audioRef.current &&
+      loadedAudioUrlRef.current === activeTrackUrlRef.current &&
+      audioRef.current.currentTime >= 2 &&
+      !audioRef.current.ended
+    ) {
+      writeLocalJson(posStorageKeyRef.current, {
+        time: Math.floor(audioRef.current.currentTime),
+      });
+    }
+  };
+
+  const handleAudioEnded = () => {
+    try {
+      window.localStorage.removeItem(posStorageKeyRef.current);
+    } catch {
+      // Ignore.
+    }
+    setCurrentTime(0);
+
+    if (
+      autoNextRef.current &&
+      hasNextRef.current &&
+      onAutoNextRef.current &&
+      !isRecorderActiveRef.current
+    ) {
+      triggerAdvanceToNextChapter("file");
+    } else {
+      setIsPlayingFile(false);
+      updateMediaSessionPlaybackState("paused");
+    }
+  };
+
+  const handleAudioError = () => {
+    retryPlayOnCanPlayUrlRef.current = null;
+    setIsPlayingFile(false);
+  };
 
   const handleTogglePlay = () => {
     if (isRecorderActive) return;
 
     if (mode === "file" && activeTrack && audioRef.current) {
-      if (audioRef.current.paused) {
-        audioRef.current.playbackRate = playbackRate;
-        void audioRef.current.play().catch(() => {});
+      const audio = audioRef.current;
+      if (audio.paused) {
+        if (loadedAudioUrlRef.current !== activeTrack.url) {
+          loadedAudioUrlRef.current = activeTrack.url;
+          audio.src = activeTrack.url;
+          audio.load();
+        }
+        audio.playbackRate = playbackRate;
+        void audio.play().catch(() => {});
       } else {
-        audioRef.current.pause();
+        retryPlayOnCanPlayUrlRef.current = null;
+        pendingAutoPlayRef.current = null;
+        audio.pause();
       }
       return;
     }
@@ -398,7 +814,7 @@ export function StoryAudioPlayer({
         window.speechSynthesis.pause();
         setSpeechState("paused");
       } catch {
-        stopBrowserSpeech();
+        stopBrowserSpeech(true);
       }
       return;
     }
@@ -431,6 +847,7 @@ export function StoryAudioPlayer({
   const handleRateChange = (nextRate: number) => {
     setPlaybackRate(nextRate);
     if (audioRef.current) {
+      audioRef.current.defaultPlaybackRate = nextRate;
       audioRef.current.playbackRate = nextRate;
     }
     if (mode === "browser" && speechState === "playing") {
@@ -440,22 +857,26 @@ export function StoryAudioPlayer({
 
   const handleSelectTrack = (index: number) => {
     if (index < 0 || index >= availableTracks.length) return;
-    stopBrowserSpeech();
+    retryPlayOnCanPlayUrlRef.current = null;
+    pendingAutoPlayRef.current = null;
+    stopBrowserSpeech(true);
     if (audioRef.current && !audioRef.current.paused) {
       audioRef.current.pause();
     }
-    setSelectedTrackIndex(index);
-    setMode("file");
+    setPreferBrowserMode(false);
+    setTrackSelection({ key: trackSelectionKey, index });
   };
 
   const handleSwitchMode = () => {
     if (!activeTrack) return;
+    retryPlayOnCanPlayUrlRef.current = null;
+    pendingAutoPlayRef.current = null;
     if (mode === "file") {
       if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
-      setMode("browser");
+      setPreferBrowserMode(true);
     } else {
-      stopBrowserSpeech();
-      setMode("file");
+      stopBrowserSpeech(true);
+      setPreferBrowserMode(false);
     }
   };
 
@@ -493,6 +914,21 @@ export function StoryAudioPlayer({
       className="rounded-xl border border-line bg-[#F7ECD8]/65 px-3.5 py-2.5 space-y-2 cursor-default"
       data-story-audio-player
     >
+      {/* Single persistent <audio> element kept mounted across chapter transitions */}
+      <audio
+        ref={audioRef}
+        preload="metadata"
+        playsInline
+        className="hidden"
+        onLoadedMetadata={handleAudioLoadedMetadata}
+        onCanPlay={handleAudioCanPlay}
+        onTimeUpdate={handleAudioTimeUpdate}
+        onPlay={handleAudioPlay}
+        onPause={handleAudioPause}
+        onEnded={handleAudioEnded}
+        onError={handleAudioError}
+      />
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
@@ -551,8 +987,10 @@ export function StoryAudioPlayer({
               <button
                 type="button"
                 onClick={() => {
+                  retryPlayOnCanPlayUrlRef.current = null;
+                  pendingAutoPlayRef.current = null;
                   if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
-                  setMode("browser");
+                  setPreferBrowserMode(true);
                 }}
                 aria-pressed={mode === "browser"}
                 className={`text-[11px] font-medium px-2 py-0.5 rounded-md border transition ${
@@ -619,66 +1057,6 @@ export function StoryAudioPlayer({
 
       {mode === "file" && activeTrack ? (
         <div className="space-y-1.5">
-          <audio
-            key={activeTrack.url}
-            ref={audioRef}
-            preload="metadata"
-            src={activeTrack.url}
-            onLoadedMetadata={() => {
-              const audio = audioRef.current;
-              if (!audio) return;
-              if (Number.isFinite(audio.duration) && audio.duration > 0) {
-                setDuration(audio.duration);
-              }
-              const saved = readLocalJson<{ time?: number }>(posStorageKey);
-              if (
-                saved &&
-                typeof saved.time === "number" &&
-                saved.time > 2 &&
-                saved.time < (audio.duration || Infinity) - 3
-              ) {
-                audio.currentTime = saved.time;
-                setCurrentTime(saved.time);
-              }
-              audio.playbackRate = playbackRate;
-            }}
-            onTimeUpdate={() => {
-              const audio = audioRef.current;
-              if (!audio) return;
-              setCurrentTime(audio.currentTime || 0);
-              const now = Date.now();
-              if (now - lastSavedAtRef.current > 2000 && audio.currentTime >= 2) {
-                lastSavedAtRef.current = now;
-                writeLocalJson(posStorageKey, { time: Math.floor(audio.currentTime) });
-              }
-            }}
-            onPlay={() => {
-              setIsPlayingFile(true);
-              syncMediaSession();
-            }}
-            onPause={() => {
-              setIsPlayingFile(false);
-              if (audioRef.current && audioRef.current.currentTime >= 2) {
-                writeLocalJson(posStorageKey, {
-                  time: Math.floor(audioRef.current.currentTime),
-                });
-              }
-            }}
-            onEnded={() => {
-              setIsPlayingFile(false);
-              setCurrentTime(0);
-              try {
-                window.localStorage.removeItem(posStorageKey);
-              } catch {
-                // Ignore.
-              }
-              if (autoNext && hasNext && onAutoNext) {
-                autoPlayNextRef.current = true;
-                onAutoNext();
-              }
-            }}
-          />
-
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -749,7 +1127,7 @@ export function StoryAudioPlayer({
                 <input
                   type="checkbox"
                   checked={autoNext}
-                  onChange={(e) => setAutoNext(e.target.checked)}
+                  onChange={(e) => handleAutoNextChange(e.target.checked)}
                   className="accent-forest"
                 />
                 <span>{labels.autoNextLabel}</span>
@@ -794,7 +1172,7 @@ export function StoryAudioPlayer({
               {speechState !== "idle" && (
                 <button
                   type="button"
-                  onClick={stopBrowserSpeech}
+                  onClick={() => stopBrowserSpeech(true)}
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-line bg-white/80 hover:bg-white text-terra"
                 >
                   <Square className="w-2.5 h-2.5" />
@@ -824,13 +1202,27 @@ export function StoryAudioPlayer({
                 </select>
               </label>
 
+              {hasNext && onAutoNext && (
+                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={autoNext}
+                    onChange={(e) => handleAutoNextChange(e.target.checked)}
+                    className="accent-forest"
+                  />
+                  <span>{labels.autoNextLabel}</span>
+                </label>
+              )}
+
               {matchingVoices.length > 0 && (
                 <label className="inline-flex items-center gap-1 max-w-full">
                   <span>{labels.voiceLabel}</span>
                   <select
                     value={selectedVoiceName}
                     onChange={(e) => {
-                      setSelectedVoiceName(e.target.value);
+                      const nextVoice = e.target.value;
+                      selectedVoiceNameRef.current = nextVoice;
+                      setSelectedVoiceName(nextVoice);
                       if (speechState === "playing") {
                         setTimeout(() => speakFromChunk(chunkIndex, playbackRate), 0);
                       }

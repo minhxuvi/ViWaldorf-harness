@@ -310,6 +310,63 @@ export function resolveSceneAudioTracks(
   return tracks;
 }
 
+export interface ChapterNavItem {
+  id: string;
+  bookId?: string;
+}
+
+export interface ChapterJumpTarget<T extends ChapterNavItem = ChapterNavItem> {
+  scene: T;
+  bookId: string;
+  sceneIndexInBook: number;
+}
+
+/**
+ * Resolve the next chapter target for continuous audio playback.
+ * Advances within the current book filter first, and when reaching the last chapter
+ * of a book (including when landing on a chapter route that scopes selectedBookId),
+ * seamlessly crosses into the next book in the same story.
+ */
+export function resolveNextChapterTarget<T extends ChapterNavItem>(params: {
+  allScenes: readonly T[];
+  visibleScenes: readonly T[];
+  currentScene?: T | null;
+  selectedBookId: string;
+}): ChapterJumpTarget<T> | null {
+  const { allScenes, visibleScenes, currentScene, selectedBookId } = params;
+  if (!currentScene || allScenes.length === 0) return null;
+
+  const visibleIdx = visibleScenes.findIndex((sc) => sc.id === currentScene.id);
+  if (visibleIdx >= 0 && visibleIdx + 1 < visibleScenes.length) {
+    return {
+      scene: visibleScenes[visibleIdx + 1],
+      bookId: selectedBookId,
+      sceneIndexInBook: visibleIdx + 1,
+    };
+  }
+
+  const allIdx = allScenes.findIndex((sc) => sc.id === currentScene.id);
+  if (allIdx < 0 || allIdx + 1 >= allScenes.length) return null;
+
+  const nextScene = allScenes[allIdx + 1];
+  const nextBookId =
+    selectedBookId === "all" ? "all" : nextScene.bookId || "all";
+  const nextBookScenes =
+    nextBookId === "all"
+      ? allScenes
+      : allScenes.filter((sc) => sc.bookId === nextBookId);
+  const idxInNextBook = Math.max(
+    0,
+    nextBookScenes.findIndex((sc) => sc.id === nextScene.id)
+  );
+
+  return {
+    scene: nextScene,
+    bookId: nextBookId,
+    sceneIndexInBook: idxInNextBook,
+  };
+}
+
 export interface PublishRecordedAudioParams {
   storyId: string;
   lang: RepoLanguage;

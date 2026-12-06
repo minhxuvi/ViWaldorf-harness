@@ -15,6 +15,7 @@ import {
   fetchStoryAudioManifest,
   LoadedStoryAudioManifest,
   publishRecordedAudio,
+  resolveNextChapterTarget,
   resolveSceneAudioTracks,
   unpublishHumanAudio,
 } from "@/lib/storyAudio";
@@ -492,6 +493,27 @@ export function StorytellingPracticePage({
     () =>
       resolveSceneAudioTracks(audioManifest, humanAudioManifest, currentScene?.id),
     [audioManifest, humanAudioManifest, currentScene?.id]
+  );
+
+  const nextAutoChapterTarget = useMemo(
+    () =>
+      resolveNextChapterTarget({
+        allScenes,
+        visibleScenes,
+        currentScene,
+        selectedBookId,
+      }),
+    [allScenes, visibleScenes, currentScene, selectedBookId]
+  );
+
+  const nextSceneAudioTracks = useMemo(
+    () =>
+      resolveSceneAudioTracks(
+        audioManifest,
+        humanAudioManifest,
+        nextAutoChapterTarget?.scene.id
+      ),
+    [audioManifest, humanAudioManifest, nextAutoChapterTarget?.scene.id]
   );
 
   const currentAncientBookAudioTracks = useMemo(
@@ -976,6 +998,23 @@ export function StorytellingPracticePage({
   const handleNextScene = useCallback(() => {
     goToScene(safeSceneIndex + 1);
   }, [goToScene, safeSceneIndex]);
+
+  const handleAutoNextScene = useCallback(() => {
+    if (!nextAutoChapterTarget) return;
+    pendingHistoryModeRef.current = "push";
+    setUrlGranularity("chapter");
+    if (nextAutoChapterTarget.bookId !== selectedBookId) {
+      setSelectedBookId(nextAutoChapterTarget.bookId);
+    }
+    setActiveSceneIndex(nextAutoChapterTarget.sceneIndexInBook);
+    if (!isRecorderActive) setIsRecorderExpanded(false);
+    scrollReadingSurfaceIfNeeded();
+  }, [
+    nextAutoChapterTarget,
+    selectedBookId,
+    isRecorderActive,
+    scrollReadingSurfaceIfNeeded,
+  ]);
 
   const handlePrevIllustration = useCallback(() => {
     setActiveIllustrationIndex((prev) => Math.max(0, prev - 1));
@@ -2453,14 +2492,15 @@ export function StorytellingPracticePage({
                     text={currentScene.passage}
                     lang={lang}
                     tracks={currentSceneAudioTracks}
+                    nextTracks={nextSceneAudioTracks}
                     canUnpublishHuman={Boolean(user?.canPublishAudio)}
                     isUnpublishing={isUnpublishingScene}
                     onUnpublishHuman={() =>
                       void handleUnpublishHumanScene(currentScene.id)
                     }
                     isRecorderActive={isRecorderActive}
-                    hasNext={safeSceneIndex < totalScenes - 1}
-                    onAutoNext={handleNextScene}
+                    hasNext={Boolean(nextAutoChapterTarget)}
+                    onAutoNext={handleAutoNextScene}
                     labels={t.story.audio}
                   />
 
