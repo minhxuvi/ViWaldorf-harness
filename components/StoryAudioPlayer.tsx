@@ -2,10 +2,10 @@
 
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
-  ArrowRightToLine,
   Check,
   Pause,
   Play,
+  Repeat,
   Repeat1,
   RotateCcw,
   RotateCw,
@@ -207,6 +207,8 @@ export function StoryAudioPlayer({
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [openUpward, setOpenUpward] = useState(false);
   const [confirmUnpublish, setConfirmUnpublish] = useState(false);
+  const [modeToastLabel, setModeToastLabel] = useState<string | null>(null);
+  const modeToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const supportsAutoNext = Boolean(onAutoNext);
   const effectivePlaybackMode = resolveEffectivePlaybackMode(playbackMode, supportsAutoNext);
@@ -557,6 +559,10 @@ export function StoryAudioPlayer({
     return () => {
       pendingAutoPlayRef.current = null;
       retryPlayOnCanPlayUrlRef.current = null;
+      if (modeToastTimerRef.current) {
+        clearTimeout(modeToastTimerRef.current);
+        modeToastTimerRef.current = null;
+      }
       if (audio && !audio.paused) {
         audio.pause();
       }
@@ -1061,7 +1067,7 @@ export function StoryAudioPlayer({
           id: "auto-next",
           label: labels.autoNextShortLabel,
           title: labels.autoNextTitle,
-          Icon: SkipForward,
+          Icon: Repeat,
         },
         {
           id: "loop-one",
@@ -1073,7 +1079,7 @@ export function StoryAudioPlayer({
           id: "once",
           label: labels.playOnceLabel,
           title: labels.playOnceTitle,
-          Icon: ArrowRightToLine,
+          Icon: Repeat,
         },
       ]
     : [
@@ -1081,7 +1087,7 @@ export function StoryAudioPlayer({
           id: "once",
           label: labels.playOnceLabel,
           title: labels.playOnceTitle,
-          Icon: ArrowRightToLine,
+          Icon: Repeat,
         },
         {
           id: "loop-one",
@@ -1095,6 +1101,22 @@ export function StoryAudioPlayer({
     playbackModeOptions.find((opt) => opt.id === effectivePlaybackMode) ||
     playbackModeOptions[0];
   const CurrentModeIcon = currentModeOption.Icon;
+
+  const handleCyclePlaybackMode = () => {
+    const nextMode = getNextPlaybackMode(effectivePlaybackMode, supportsAutoNext);
+    handlePlaybackModeChange(nextMode);
+    const nextOption = playbackModeOptions.find((opt) => opt.id === nextMode);
+    if (nextOption) {
+      setModeToastLabel(nextOption.label);
+      if (modeToastTimerRef.current) {
+        clearTimeout(modeToastTimerRef.current);
+      }
+      modeToastTimerRef.current = setTimeout(() => {
+        modeToastTimerRef.current = null;
+        setModeToastLabel(null);
+      }, 1500);
+    }
+  };
 
   const speedOptions = mode === "file" ? [0.85, 1, 1.15, 1.25, 1.5] : [0.85, 1, 1.15, 1.25];
   const browserProgressPercent =
@@ -1280,23 +1302,29 @@ export function StoryAudioPlayer({
           </div>
         </div>
 
-        {/* Quick 1-tap playback mode cycle + Gear Settings */}
+        {/* Quick 1-tap Repeat / Playback-mode cycle + Gear Settings */}
         <div ref={settingsContainerRef} className="relative flex items-center gap-0.5 sm:gap-1 shrink-0">
+          {modeToastLabel && (
+            <span
+              role="status"
+              aria-live="polite"
+              className="pointer-events-none absolute bottom-full right-0 mb-1.5 whitespace-nowrap rounded-md bg-forestDark px-2 py-0.5 text-[10px] font-medium text-white shadow-sm z-30"
+            >
+              {modeToastLabel}
+            </span>
+          )}
+
           <button
             type="button"
-            onClick={() =>
-              handlePlaybackModeChange(
-                getNextPlaybackMode(effectivePlaybackMode, supportsAutoNext)
-              )
-            }
+            onClick={handleCyclePlaybackMode}
             aria-label={`${labels.playbackModeLabel}: ${currentModeOption.label}`}
             title={currentModeOption.title}
             className={`w-8 h-8 rounded-full inline-flex items-center justify-center transition ${
               effectivePlaybackMode === "loop-one"
                 ? "bg-forest text-white shadow-sm"
                 : effectivePlaybackMode === "auto-next"
-                ? "bg-leafSoft text-forestDark hover:bg-leafSoft/80"
-                : "text-inkSoft hover:bg-white/80 hover:text-forestDark"
+                ? "bg-leafSoft text-forestDark ring-1 ring-forest/25 hover:bg-leafSoft/80"
+                : "text-inkSoft/55 hover:bg-white/80 hover:text-forestDark"
             }`}
           >
             <CurrentModeIcon className="w-4 h-4" aria-hidden="true" />
@@ -1495,43 +1523,7 @@ export function StoryAudioPlayer({
                   </div>
                 </div>
 
-                {/* 3. End-of-chapter playback mode */}
-                <div className="space-y-1.5">
-                  <span className="block text-[11px] font-semibold text-inkSoft">
-                    {labels.playbackModeLabel}
-                  </span>
-                  <div
-                    role="group"
-                    aria-label={labels.playbackModeLabel}
-                    className="grid grid-cols-1 gap-1"
-                  >
-                    {playbackModeOptions.map(({ id, label, title, Icon }) => {
-                      const active = effectivePlaybackMode === id;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          aria-pressed={active}
-                          title={title}
-                          onClick={() => handlePlaybackModeChange(id)}
-                          className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-xs transition ${
-                            active
-                              ? "bg-forest text-white border-forest font-semibold shadow-sm"
-                              : "bg-white text-forestDark border-line hover:bg-[#F7ECD8]/60 font-medium"
-                          }`}
-                        >
-                          <span className="inline-flex items-center gap-1.5">
-                            <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>{label}</span>
-                          </span>
-                          {active && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 4. Publisher unpublish action (only for allowlisted publishers on human tracks) */}
+                {/* 3. Publisher unpublish action (only for allowlisted publishers on human tracks) */}
                 {canUnpublishHuman &&
                   mode === "file" &&
                   activeTrack?.isPublishedHuman &&

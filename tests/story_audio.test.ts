@@ -539,6 +539,14 @@ test("StoryAudioPlayer keeps a persistent audio element and continuous chapter a
     "Main bar must include 1-tap playback mode cycle icon button"
   );
   assert.ok(
+    playerSrc.includes("Repeat") && playerSrc.includes("Repeat1"),
+    "Main bar quick-toggle must render recognizable Repeat/Repeat1 icons beside Gear Settings"
+  );
+  assert.ok(
+    !playerSrc.includes("grid grid-cols-1 gap-1"),
+    "Playback mode options should stay on the main bar rather than duplicated inside the Gear popover"
+  );
+  assert.ok(
     playerSrc.includes("resolvePreferredAudioSelection"),
     "Player must use automatic human -> TTS -> browser priority selection"
   );
