@@ -2,7 +2,10 @@
 
 - **NEVER SELF-EDIT `DAO.md`.**
 - **Difficult choices do not require asking the user; decide autonomously based on the ethos in `DAO.md`.**
-- **Local Review Policy**: Do not automatically commit, push, or deploy. Keep all changes local for user review.
+- **Default Commit, Push & Deploy Policy**: Unless the user explicitly asks to keep changes local or draft-only, every completed change must by default:
+  1. Pass local verification (`npx tsc --noEmit`, `npm test`, `npm run build`).
+  2. Commit only whitelisted files and push to `origin/main` (triggering automatic Vercel production deployment to `https://waldorf.xuvi.vn`).
+  3. Verify the Vercel deployment completes (`gh api repos/minhxuvi/viwaldorf-harness/commits/<sha>/status` until `Vercel` is `success`) and verify the live site at `https://waldorf.xuvi.vn` (HTTP 200 and affected route/UI) before reporting done. Report any deployment failure or unverified step explicitly.
 
 ---
 
