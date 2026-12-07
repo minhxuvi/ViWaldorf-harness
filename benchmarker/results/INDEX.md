@@ -32,3 +32,4 @@
 | 2026-12-06 | Cycle 28 — Public Human Voice Publishing (`waldorf.xuvi.vn` → `xuvi.vn`) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 28 Report](2026-12-06-cycle-28-public-human-voice-publishing.md) |
 | 2026-12-06 | Cycle 29 — Continuous Chapter Audio Playback (`waldorf.xuvi.vn`) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 29 Report](2026-12-06-cycle-29-continuous-chapter-audio.md) |
 | 2026-12-07 | Cycle 30 — Single-Chapter Audio Loop & Refined Player UI/UX (`waldorf.xuvi.vn`) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 30 Report](2026-12-07-cycle-30-single-chapter-audio-loop.md) |
+| 2026-12-08 | Cycle 31 — Minimalist Icon-First Story Audio Player & Gear Settings Popover (`waldorf.xuvi.vn`) | 100.0 | PASS/PASS/PASS | KEEP | [Cycle 31 Report](2026-12-08-cycle-31-minimalist-audio-player-and-settings.md) |

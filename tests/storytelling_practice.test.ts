@@ -1762,9 +1762,10 @@ test("Mobile header and navigation controls prevent horizontal overflow on narro
     "IllustrationNavControls select must allow shrinking with min-w-0 flex-1"
   );
 
-  // Audio player badge row must stay constrained inside its card on narrow mobile screens
+  // Audio player compact bar & progress capsule must stay constrained inside container on narrow mobile screens
   assert.ok(
-    audioSource.includes('className="flex items-center gap-2.5 min-w-0 max-w-full"'),
-    "StoryAudioPlayer badge container must include min-w-0 max-w-full"
+    audioSource.includes("min-w-0 max-w-full") &&
+      audioSource.includes("flex-1 min-w-0"),
+    "StoryAudioPlayer main bar and center progress capsule must constrain width with min-w-0"
   );
 });

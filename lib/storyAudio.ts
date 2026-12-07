@@ -6,6 +6,7 @@ import {
 import { getAudioFileExtension } from "./voiceRecorder";
 
 export type StoryAudioSourceType = "human" | "cloned_voice" | "tts" | "browser_tts";
+export type StoryAudioSourcePreference = "auto" | "human" | "tts" | "browser_tts";
 export type StoryAudioPlaybackMode = "auto-next" | "loop-one" | "once";
 export type StoryAudioEndAction = "advance" | "repeat" | "stop";
 
@@ -59,6 +60,18 @@ export function resolveAudioEndAction(params: {
   if (params.playbackMode === "loop-one") return "repeat";
   if (params.playbackMode === "auto-next" && params.hasNext) return "advance";
   return "stop";
+}
+
+export function getNextPlaybackMode(
+  current: StoryAudioPlaybackMode,
+  supportsAutoNext: boolean
+): StoryAudioPlaybackMode {
+  if (!supportsAutoNext) {
+    return current === "loop-one" ? "once" : "loop-one";
+  }
+  if (current === "auto-next") return "loop-one";
+  if (current === "loop-one") return "once";
+  return "auto-next";
 }
 
 export interface StoryAudioManifestTrack {
@@ -332,9 +345,60 @@ export function resolveSceneAudioTrack(
   };
 }
 
+export function getAudioSourcePriority(sourceType: StoryAudioSourceType): number {
+  if (sourceType === "human") return 0;
+  if (sourceType === "cloned_voice") return 1;
+  if (sourceType === "tts") return 2;
+  return 3; // browser_tts
+}
+
+export function sortAudioTracksByPriority(
+  tracks: readonly ResolvedSceneAudio[]
+): ResolvedSceneAudio[] {
+  return [...tracks].sort((a, b) => {
+    const diff = getAudioSourcePriority(a.sourceType) - getAudioSourcePriority(b.sourceType);
+    if (diff !== 0) return diff;
+    if (a.isPublishedHuman !== b.isPublishedHuman) {
+      return a.isPublishedHuman ? -1 : 1;
+    }
+    return 0;
+  });
+}
+
+export interface ResolvedPreferredAudioSelection {
+  mode: "file" | "browser";
+  track: ResolvedSceneAudio | null;
+  trackIndex: number;
+}
+
+export function resolvePreferredAudioSelection(
+  tracks: readonly ResolvedSceneAudio[],
+  preference: StoryAudioSourcePreference
+): ResolvedPreferredAudioSelection {
+  if (preference === "browser_tts" || tracks.length === 0) {
+    return { mode: "browser", track: null, trackIndex: -1 };
+  }
+
+  const sorted = sortAudioTracksByPriority(tracks);
+  if (preference === "human") {
+    const humanIdx = sorted.findIndex((t) => t.sourceType === "human");
+    if (humanIdx >= 0) {
+      return { mode: "file", track: sorted[humanIdx], trackIndex: humanIdx };
+    }
+  } else if (preference === "tts") {
+    const ttsIdx = sorted.findIndex((t) => t.sourceType !== "human");
+    if (ttsIdx >= 0) {
+      return { mode: "file", track: sorted[ttsIdx], trackIndex: ttsIdx };
+    }
+  }
+
+  // Default ("auto") or graceful fallback when the preferred source is absent in this chapter
+  return { mode: "file", track: sorted[0], trackIndex: 0 };
+}
+
 /**
  * Resolve all available audio tracks for a scene or ancient text,
- * placing the published human recording first when present.
+ * placing the published human recording first when present, followed by TTS.
  */
 export function resolveSceneAudioTracks(
   staticLoaded: LoadedStoryAudioManifest | null,
@@ -361,7 +425,7 @@ export function resolveSceneAudioTracks(
     });
   }
 
-  return tracks;
+  return sortAudioTracksByPriority(tracks);
 }
 
 export interface ChapterNavItem {

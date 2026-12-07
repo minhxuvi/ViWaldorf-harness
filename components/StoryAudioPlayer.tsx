@@ -1,27 +1,35 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowRightToLine,
+  Check,
   Pause,
   Play,
   Repeat1,
   RotateCcw,
   RotateCw,
+  Settings,
+  SkipBack,
   SkipForward,
   Square,
   Trash2,
   Volume2,
+  X,
 } from "lucide-react";
 import { RepoLanguage } from "@/lib/repoStoryLoader";
 import {
+  getNextPlaybackMode,
   LEGACY_AUDIO_AUTO_NEXT_STORAGE_KEY,
   resolveAudioEndAction,
   resolveEffectivePlaybackMode,
   resolveInitialPlaybackMode,
+  resolvePreferredAudioSelection,
   ResolvedSceneAudio,
+  sortAudioTracksByPriority,
   STORY_AUDIO_PLAYBACK_MODE_STORAGE_KEY,
   StoryAudioPlaybackMode,
+  StoryAudioSourcePreference,
 } from "@/lib/storyAudio";
 import {
   getSpeechLangTag,
@@ -65,6 +73,13 @@ export interface StoryAudioLabels {
   sourceBrowser: string;
   recorderBusyTitle: string;
   chunkProgressTemplate: string;
+  settingsBtn: string;
+  closeSettingsBtn: string;
+  sourceSectionLabel: string;
+  sourceShortHuman: string;
+  sourceShortTts: string;
+  sourceShortBrowser: string;
+  browserUnsupportedShort: string;
 }
 
 interface StoryAudioPlayerProps {
@@ -158,41 +173,39 @@ export function StoryAudioPlayer({
   const lastSavedAtRef = useRef<number>(0);
   const lastObservedTimeRef = useRef<number>(0);
 
+  const settingsPanelId = useId();
+  const settingsContainerRef = useRef<HTMLDivElement | null>(null);
+  const settingsTriggerRef = useRef<HTMLButtonElement | null>(null);
+
   const availableTracks = useMemo(() => {
     const raw = tracks && tracks.length > 0 ? tracks : track ? [track] : [];
     const playable = raw.filter(canBrowserPlayTrack);
-    return playable.length > 0 ? playable : raw;
+    return sortAudioTracksByPriority(playable.length > 0 ? playable : raw);
   }, [tracks, track]);
+
+  // Default priority is always automatic: Human -> TTS -> Browser speech
+  const [sourcePreference, setSourcePreference] = useState<StoryAudioSourcePreference>("auto");
+  const selection = useMemo(
+    () => resolvePreferredAudioSelection(availableTracks, sourcePreference),
+    [availableTracks, sourcePreference]
+  );
+  const mode = selection.mode;
+  const activeTrack = selection.track;
 
   const nextPlayableTrack = useMemo(() => {
     if (!nextTracks || nextTracks.length === 0) return null;
     const playable = nextTracks.filter(canBrowserPlayTrack);
-    return playable[0] || nextTracks[0] || null;
-  }, [nextTracks]);
-
-  const tracksSignature = useMemo(
-    () => availableTracks.map((item) => item.url).join("|"),
-    [availableTracks]
-  );
-
-  const trackSelectionKey = `${sceneId}:${lang}:${tracksSignature}`;
-  const [trackSelection, setTrackSelection] = useState<{
-    key: string;
-    index: number;
-  }>({ key: "", index: 0 });
-  const selectedTrackIndex =
-    trackSelection.key === trackSelectionKey ? trackSelection.index : 0;
-
-  // Derive mode synchronously (zero 1-render lag when crossing between file & browser chapters)
-  const [preferBrowserMode, setPreferBrowserMode] = useState(false);
-  const mode: "file" | "browser" =
-    availableTracks.length > 0 && !preferBrowserMode ? "file" : "browser";
+    const sorted = sortAudioTracksByPriority(playable.length > 0 ? playable : nextTracks);
+    return resolvePreferredAudioSelection(sorted, sourcePreference).track;
+  }, [nextTracks, sourcePreference]);
 
   const [isPlayingFile, setIsPlayingFile] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(availableTracks[0]?.durationSeconds || 0);
+  const [duration, setDuration] = useState(activeTrack?.durationSeconds || 0);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [playbackMode, setPlaybackMode] = useState<StoryAudioPlaybackMode>("auto-next");
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [openUpward, setOpenUpward] = useState(false);
   const [confirmUnpublish, setConfirmUnpublish] = useState(false);
 
   const supportsAutoNext = Boolean(onAutoNext);
@@ -208,9 +221,6 @@ export function StoryAudioPlayer({
   const speechTokenRef = useRef(0);
   const speechStartTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-
-  const activeTrack =
-    availableTracks[selectedTrackIndex] || availableTracks[0] || null;
 
   const posStorageKey = `viwaldorf_audio_pos_v1:${storyId}:${lang}:${sceneId}:${activeTrack?.sourceType || "none"}`;
   const chunks = useMemo(() => splitTextForSpeech(text, lang), [text, lang]);
@@ -228,8 +238,8 @@ export function StoryAudioPlayer({
   isRecorderActiveRef.current = isRecorderActive;
   const nextPlayableTrackRef = useRef(nextPlayableTrack);
   nextPlayableTrackRef.current = nextPlayableTrack;
-  const preferBrowserModeRef = useRef(preferBrowserMode);
-  preferBrowserModeRef.current = preferBrowserMode;
+  const sourcePreferenceRef = useRef(sourcePreference);
+  sourcePreferenceRef.current = sourcePreference;
   const activeTrackUrlRef = useRef(activeTrack?.url || "");
   activeTrackUrlRef.current = activeTrack?.url || "";
   const posStorageKeyRef = useRef(posStorageKey);
@@ -289,9 +299,10 @@ export function StoryAudioPlayer({
       if (!hasNextRef.current || !onAutoNextRef.current) return;
 
       const currentSceneId = sceneIdRef.current;
-      const nextTrack = !preferBrowserModeRef.current
-        ? nextPlayableTrackRef.current
-        : null;
+      const nextTrack =
+        sourcePreferenceRef.current !== "browser_tts"
+          ? nextPlayableTrackRef.current
+          : null;
       const audio = audioRef.current;
 
       if (nextTrack && audio && source !== "browser") {
@@ -959,42 +970,71 @@ export function StoryAudioPlayer({
     }
   };
 
-  const handleSelectTrack = (index: number) => {
-    if (index < 0 || index >= availableTracks.length) return;
+  const closeSettings = useCallback((restoreFocus = false) => {
+    setIsSettingsOpen(false);
+    setConfirmUnpublish(false);
+    if (restoreFocus && typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        settingsTriggerRef.current?.focus();
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSettings(true);
+      }
+    };
+
+    const handlePointerDown = (e: MouseEvent | PointerEvent) => {
+      if (
+        settingsContainerRef.current &&
+        !settingsContainerRef.current.contains(e.target as Node)
+      ) {
+        closeSettings(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isSettingsOpen, closeSettings]);
+
+  const handleToggleSettings = () => {
+    if (!isSettingsOpen && settingsTriggerRef.current && typeof window !== "undefined") {
+      const rect = settingsTriggerRef.current.getBoundingClientRect();
+      setOpenUpward(window.innerHeight - rect.bottom < 320 && rect.top > 260);
+    }
+    setConfirmUnpublish(false);
+    setIsSettingsOpen((prev) => !prev);
+  };
+
+  const handleSelectSourcePreference = (nextPref: StoryAudioSourcePreference) => {
     retryPlayOnCanPlayUrlRef.current = null;
     pendingAutoPlayRef.current = null;
     stopBrowserSpeech(true);
     if (audioRef.current && !audioRef.current.paused) {
       audioRef.current.pause();
     }
-    setPreferBrowserMode(false);
-    setTrackSelection({ key: trackSelectionKey, index });
+    setConfirmUnpublish(false);
+    setSourcePreference(nextPref);
   };
 
-  const handleSwitchMode = () => {
-    if (!activeTrack) return;
-    retryPlayOnCanPlayUrlRef.current = null;
-    pendingAutoPlayRef.current = null;
-    if (mode === "file") {
-      if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
-      setPreferBrowserMode(true);
-    } else {
-      stopBrowserSpeech(true);
-      setPreferBrowserMode(false);
-    }
-  };
-
-  const sourceBadgeText = useMemo(() => {
+  const shortSourceLabel = useMemo(() => {
     if (mode === "browser" || !activeTrack) {
-      return labels.sourceBrowser;
+      return labels.sourceShortBrowser;
     }
-    const base =
-      activeTrack.sourceType === "human"
-        ? labels.sourceHuman
-        : activeTrack.sourceType === "cloned_voice"
-        ? labels.sourceCloned
-        : labels.sourceTts;
-    return activeTrack.voiceLabel ? `${base} · ${activeTrack.voiceLabel}` : base;
+    if (activeTrack.sourceType === "human") {
+      return labels.sourceShortHuman;
+    }
+    return labels.sourceShortTts;
   }, [mode, activeTrack, labels]);
 
   const langPrefix = lang === "en" ? "en" : lang === "zh" ? "zh" : "vi";
@@ -1051,41 +1091,21 @@ export function StoryAudioPlayer({
         },
       ];
 
-  const renderPlaybackModeControl = () => (
-    <div
-      role="group"
-      aria-label={labels.playbackModeLabel}
-      className="inline-flex flex-wrap items-center gap-0.5 rounded-lg border border-line bg-white/85 p-0.5 max-w-full"
-    >
-      {playbackModeOptions.map(({ id, label, title, Icon }) => {
-        const active = effectivePlaybackMode === id;
-        return (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={active}
-            title={title}
-            onClick={() => handlePlaybackModeChange(id)}
-            className={`inline-flex items-center gap-1 min-h-[32px] sm:min-h-[28px] px-2 sm:px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
-              active
-                ? "bg-forest text-white shadow-sm"
-                : "text-forestDark hover:bg-[#F7ECD8]/75"
-            }`}
-          >
-            <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
+  const currentModeOption =
+    playbackModeOptions.find((opt) => opt.id === effectivePlaybackMode) ||
+    playbackModeOptions[0];
+  const CurrentModeIcon = currentModeOption.Icon;
+
+  const speedOptions = mode === "file" ? [0.85, 1, 1.15, 1.25, 1.5] : [0.85, 1, 1.15, 1.25];
+  const browserProgressPercent =
+    chunks.length > 0 ? Math.min(100, Math.round(((chunkIndex + 1) / chunks.length) * 100)) : 0;
 
   return (
     <div
       onClick={stopBubble}
       onTouchStart={stopBubble}
       onTouchEnd={stopBubble}
-      className="rounded-xl border border-line bg-[#F7ECD8]/65 px-3.5 py-3 space-y-2.5 cursor-default"
+      className="relative rounded-2xl sm:rounded-full border border-line bg-[#F7ECD8]/75 px-2 py-1.5 sm:px-3 sm:py-2 cursor-default"
       data-story-audio-player
     >
       {/* Single persistent <audio> element kept mounted across chapter transitions */}
@@ -1104,279 +1124,324 @@ export function StoryAudioPlayer({
         onError={handleAudioError}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0 max-w-full">
-          <button
-            type="button"
-            disabled={isRecorderActive || (mode === "browser" && !speechSupported)}
-            onClick={handleTogglePlay}
-            title={isRecorderActive ? labels.recorderBusyTitle : undefined}
-            className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1.5 rounded-lg bg-forest hover:bg-forestDark disabled:opacity-50 text-white text-xs font-semibold transition flex-shrink-0"
-          >
-            {isActivePlaying ? (
-              <>
-                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{labels.pauseBtn}</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isActivePaused ? labels.resumeBtn : labels.listenBtn}</span>
-              </>
-            )}
-          </button>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1 text-[11px] font-medium text-forestDark min-w-0">
-              <Volume2 className="w-3.5 h-3.5 text-forest flex-shrink-0" aria-hidden="true" />
-              <span className="truncate">{sourceBadgeText}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {availableTracks.length > 1 ? (
-            <div className="inline-flex flex-wrap items-center gap-1">
-              {availableTracks.map((candidate, idx) => {
-                const isSelected = mode === "file" && selectedTrackIndex === idx;
-                const buttonText =
-                  candidate.sourceType === "human"
-                    ? labels.sourceSwitchHuman
-                    : labels.sourceSwitchPrepared;
-                return (
-                  <button
-                    key={candidate.url}
-                    type="button"
-                    onClick={() => handleSelectTrack(idx)}
-                    aria-pressed={isSelected}
-                    className={`min-h-[28px] text-[11px] font-medium px-2 py-1 rounded-md border transition ${
-                      isSelected
-                        ? "bg-forest text-white border-forest"
-                        : "bg-white/80 text-forestDark border-line hover:bg-white"
-                    }`}
-                  >
-                    {buttonText}
-                  </button>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => {
-                  retryPlayOnCanPlayUrlRef.current = null;
-                  pendingAutoPlayRef.current = null;
-                  if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
-                  setPreferBrowserMode(true);
-                }}
-                aria-pressed={mode === "browser"}
-                className={`min-h-[28px] text-[11px] font-medium px-2 py-1 rounded-md border transition ${
-                  mode === "browser"
-                    ? "bg-forest text-white border-forest"
-                    : "bg-white/80 text-forestDark border-line hover:bg-white"
-                }`}
-              >
-                {labels.modeBrowserBtn}
-              </button>
-            </div>
-          ) : (
-            activeTrack && (
-              <button
-                type="button"
-                onClick={handleSwitchMode}
-                className="min-h-[28px] text-[11px] font-medium text-forest hover:underline px-1.5 py-1"
-              >
-                {mode === "file" ? labels.modeBrowserBtn : labels.modeFileBtn}
-              </button>
-            )
-          )}
-
-          {canUnpublishHuman &&
-            mode === "file" &&
-            activeTrack?.isPublishedHuman &&
-            onUnpublishHuman && (
-              confirmUnpublish ? (
-                <div className="inline-flex items-center gap-1">
-                  <button
-                    type="button"
-                    disabled={isUnpublishing}
-                    onClick={() => {
-                      setConfirmUnpublish(false);
-                      onUnpublishHuman();
-                    }}
-                    className="min-h-[28px] text-[11px] font-semibold px-2 py-1 rounded-md bg-terra text-white hover:opacity-90 disabled:opacity-50"
-                  >
-                    {isUnpublishing ? labels.unpublishingBtn : labels.unpublishConfirmBtn}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isUnpublishing}
-                    onClick={() => setConfirmUnpublish(false)}
-                    className="min-h-[28px] text-[11px] font-medium px-2 py-1 rounded-md border border-line bg-white text-inkSoft hover:text-ink"
-                  >
-                    {labels.unpublishCancelBtn}
-                  </button>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  disabled={isUnpublishing}
-                  onClick={() => setConfirmUnpublish(true)}
-                  className="inline-flex items-center gap-1 min-h-[28px] text-[11px] font-medium text-terra hover:underline px-1.5 py-1 disabled:opacity-50"
-                >
-                  <Trash2 className="w-3 h-3" aria-hidden="true" />
-                  <span>{isUnpublishing ? labels.unpublishingBtn : labels.unpublishBtn}</span>
-                </button>
-              )
-            )}
-        </div>
-      </div>
-
-      {mode === "file" && activeTrack ? (
-        <div className="space-y-2">
-          <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+        {/* Transport controls */}
+        <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+          {mode === "file" ? (
             <button
               type="button"
               onClick={() => handleSeekDelta(-15)}
               aria-label={labels.rewind15}
               title={labels.rewind15}
-              className="min-h-[32px] sm:min-h-[28px] px-1.5 sm:px-2 py-1 rounded-md border border-line bg-white/80 hover:bg-white text-forestDark text-[11px] font-semibold inline-flex items-center gap-0.5 shrink-0"
+              className="w-8 h-8 rounded-full inline-flex items-center justify-center text-forestDark hover:bg-white/80 transition"
             >
-              <RotateCcw className="w-3 h-3" aria-hidden="true" />
-              <span>15s</span>
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
             </button>
-
-            <span className="text-[11px] tabular-nums text-inkSoft min-w-[2.5rem] text-center shrink-0">
-              {formatClock(currentTime)}
-            </span>
-
-            <input
-              type="range"
-              min={0}
-              max={Math.max(1, Math.floor(duration))}
-              value={Math.floor(currentTime)}
-              step={1}
-              aria-label={labels.listenBtn}
-              onChange={(e) => {
-                const target = Number(e.target.value);
-                if (audioRef.current && Number.isFinite(target)) {
-                  audioRef.current.currentTime = target;
-                  lastObservedTimeRef.current = target;
-                  setCurrentTime(target);
-                }
+          ) : (
+            <button
+              type="button"
+              disabled={!speechSupported || chunkIndex <= 0}
+              onClick={() => {
+                const target = Math.max(0, chunkIndex - 1);
+                setChunkIndex(target);
+                if (speechState === "playing") speakFromChunk(target, playbackRate);
               }}
-              className="flex-1 min-w-0 h-5 accent-forest cursor-pointer"
-            />
+              aria-label={labels.prevChunkBtn}
+              title={labels.prevChunkBtn}
+              className="w-8 h-8 rounded-full inline-flex items-center justify-center text-forestDark hover:bg-white/80 disabled:opacity-35 transition"
+            >
+              <SkipBack className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
 
-            <span className="text-[11px] tabular-nums text-inkSoft min-w-[2.5rem] text-center shrink-0">
-              {formatClock(duration)}
-            </span>
+          <button
+            type="button"
+            disabled={isRecorderActive || (mode === "browser" && !speechSupported)}
+            onClick={handleTogglePlay}
+            aria-label={
+              isActivePlaying
+                ? labels.pauseBtn
+                : isActivePaused
+                ? labels.resumeBtn
+                : labels.listenBtn
+            }
+            title={
+              isRecorderActive
+                ? labels.recorderBusyTitle
+                : isActivePlaying
+                ? labels.pauseBtn
+                : isActivePaused
+                ? labels.resumeBtn
+                : labels.listenBtn
+            }
+            className="w-9 h-9 rounded-full bg-forest hover:bg-forestDark disabled:opacity-50 text-white inline-flex items-center justify-center shrink-0 shadow-sm transition"
+          >
+            {isActivePlaying ? (
+              <Pause className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Play className="w-4 h-4 ml-0.5" aria-hidden="true" />
+            )}
+          </button>
 
+          {mode === "file" ? (
             <button
               type="button"
               onClick={() => handleSeekDelta(15)}
               aria-label={labels.forward15}
               title={labels.forward15}
-              className="min-h-[32px] sm:min-h-[28px] px-1.5 sm:px-2 py-1 rounded-md border border-line bg-white/80 hover:bg-white text-forestDark text-[11px] font-semibold inline-flex items-center gap-0.5 shrink-0"
+              className="w-8 h-8 rounded-full inline-flex items-center justify-center text-forestDark hover:bg-white/80 transition"
             >
-              <span>15s</span>
-              <RotateCw className="w-3 h-3" aria-hidden="true" />
+              <RotateCw className="w-4 h-4" aria-hidden="true" />
             </button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-inkSoft">
-            {renderPlaybackModeControl()}
-
-            <label className="inline-flex items-center gap-1.5 shrink-0">
-              <span>{labels.speedLabel}</span>
-              <select
-                value={playbackRate}
-                onChange={(e) => handleRateChange(Number(e.target.value) || 1)}
-                className="min-h-[32px] sm:min-h-[28px] rounded-md border border-line bg-white px-2 py-1 text-[11px] font-medium text-forestDark"
-              >
-                <option value={0.85}>0.85×</option>
-                <option value={1}>1×</option>
-                <option value={1.15}>1.15×</option>
-                <option value={1.25}>1.25×</option>
-                <option value={1.5}>1.5×</option>
-              </select>
-            </label>
-          </div>
+          ) : (
+            <button
+              type="button"
+              disabled={!speechSupported || chunkIndex >= chunks.length - 1}
+              onClick={() => {
+                const target = Math.min(chunks.length - 1, chunkIndex + 1);
+                setChunkIndex(target);
+                if (speechState === "playing") speakFromChunk(target, playbackRate);
+              }}
+              aria-label={labels.nextChunkBtn}
+              title={labels.nextChunkBtn}
+              className="w-8 h-8 rounded-full inline-flex items-center justify-center text-forestDark hover:bg-white/80 disabled:opacity-35 transition"
+            >
+              <SkipForward className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
-      ) : (
-        <div className="space-y-2">
-          <p className="text-[11px] text-inkSoft leading-relaxed">
-            {speechSupported ? labels.browserFallbackNotice : labels.browserUnsupportedNotice}
-          </p>
 
-          {speechSupported && (
-            <div className="space-y-2 text-[11px] text-inkSoft">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  disabled={chunkIndex <= 0}
-                  onClick={() => {
-                    const target = Math.max(0, chunkIndex - 1);
-                    setChunkIndex(target);
-                    if (speechState === "playing") speakFromChunk(target, playbackRate);
-                  }}
-                  className="min-h-[32px] sm:min-h-[28px] px-2.5 py-1 rounded-md border border-line bg-white/80 hover:bg-white disabled:opacity-40 text-forestDark font-medium"
-                >
-                  {labels.prevChunkBtn}
-                </button>
+        {/* Center Warm-Paper progress capsule */}
+        <div className="flex-1 min-w-0 rounded-xl sm:rounded-full bg-[#FFFDF7]/90 border border-line/80 px-2.5 sm:px-3.5 py-1.5">
+          <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] leading-none">
+            <span className="hidden sm:inline-flex items-center gap-1 text-forestDark font-medium min-w-0">
+              <Volume2 className="w-3 h-3 text-forest shrink-0" aria-hidden="true" />
+              <span className="truncate">{shortSourceLabel}</span>
+            </span>
 
-                <button
-                  type="button"
-                  disabled={chunkIndex >= chunks.length - 1}
-                  onClick={() => {
-                    const target = Math.min(chunks.length - 1, chunkIndex + 1);
-                    setChunkIndex(target);
-                    if (speechState === "playing") speakFromChunk(target, playbackRate);
-                  }}
-                  className="min-h-[32px] sm:min-h-[28px] px-2.5 py-1 rounded-md border border-line bg-white/80 hover:bg-white disabled:opacity-40 text-forestDark font-medium"
-                >
-                  {labels.nextChunkBtn}
-                </button>
-
+            {mode === "file" && activeTrack ? (
+              <span className="tabular-nums text-inkSoft shrink-0 ml-auto">
+                {formatClock(currentTime)} / {formatClock(duration)}
+              </span>
+            ) : speechSupported ? (
+              <div className="inline-flex items-center gap-1.5 shrink-0 ml-auto">
+                <span className="tabular-nums text-inkSoft">
+                  {chunks.length > 0 ? `${chunkIndex + 1}/${chunks.length}` : "0/0"}
+                </span>
                 {speechState !== "idle" && (
                   <button
                     type="button"
                     onClick={() => stopBrowserSpeech(true)}
-                    className="inline-flex items-center gap-1 min-h-[32px] sm:min-h-[28px] px-2.5 py-1 rounded-md border border-line bg-white/80 hover:bg-white text-terra font-medium"
+                    aria-label={labels.stopBtn}
+                    title={labels.stopBtn}
+                    className="w-4 h-4 rounded-full inline-flex items-center justify-center text-terra hover:bg-terraSoft/60 transition"
                   >
-                    <Square className="w-2.5 h-2.5" aria-hidden="true" />
-                    <span>{labels.stopBtn}</span>
+                    <Square className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
                   </button>
                 )}
-
-                {chunks.length > 0 && (
-                  <span className="tabular-nums px-1">
-                    {labels.chunkProgressTemplate
-                      .replace("{current}", String(chunkIndex + 1))
-                      .replace("{total}", String(chunks.length))}
-                  </span>
-                )}
               </div>
+            ) : (
+              <span className="text-inkSoft truncate ml-auto">
+                {labels.browserUnsupportedShort}
+              </span>
+            )}
+          </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                {renderPlaybackModeControl()}
+          <div className="mt-1 flex items-center">
+            {mode === "file" && activeTrack ? (
+              <input
+                type="range"
+                min={0}
+                max={Math.max(1, Math.floor(duration))}
+                value={Math.floor(currentTime)}
+                step={1}
+                aria-label={labels.listenBtn}
+                onChange={(e) => {
+                  const target = Number(e.target.value);
+                  if (audioRef.current && Number.isFinite(target)) {
+                    audioRef.current.currentTime = target;
+                    lastObservedTimeRef.current = target;
+                    setCurrentTime(target);
+                  }
+                }}
+                className="w-full h-3.5 accent-forest cursor-pointer"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="w-full h-1.5 rounded-full bg-line/70 overflow-hidden my-1"
+              >
+                <div
+                  className="h-full rounded-full bg-forest transition-all duration-200"
+                  style={{ width: `${speechSupported ? browserProgressPercent : 0}%` }}
+                />
+              </div>
+            )}
+          </div>
+        </div>
 
-                <div className="flex flex-wrap items-center gap-2 max-w-full">
-                  <label className="inline-flex items-center gap-1.5 shrink-0">
-                    <span>{labels.speedLabel}</span>
-                    <select
-                      value={playbackRate}
-                      onChange={(e) => handleRateChange(Number(e.target.value) || 1)}
-                      className="min-h-[32px] sm:min-h-[28px] rounded-md border border-line bg-white px-2 py-1 text-[11px] font-medium text-forestDark"
+        {/* Quick 1-tap playback mode cycle + Gear Settings */}
+        <div ref={settingsContainerRef} className="relative flex items-center gap-0.5 sm:gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              handlePlaybackModeChange(
+                getNextPlaybackMode(effectivePlaybackMode, supportsAutoNext)
+              )
+            }
+            aria-label={`${labels.playbackModeLabel}: ${currentModeOption.label}`}
+            title={currentModeOption.title}
+            className={`w-8 h-8 rounded-full inline-flex items-center justify-center transition ${
+              effectivePlaybackMode === "loop-one"
+                ? "bg-forest text-white shadow-sm"
+                : effectivePlaybackMode === "auto-next"
+                ? "bg-leafSoft text-forestDark hover:bg-leafSoft/80"
+                : "text-inkSoft hover:bg-white/80 hover:text-forestDark"
+            }`}
+          >
+            <CurrentModeIcon className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          <button
+            ref={settingsTriggerRef}
+            type="button"
+            onClick={handleToggleSettings}
+            aria-expanded={isSettingsOpen}
+            aria-controls={settingsPanelId}
+            aria-label={labels.settingsBtn}
+            title={labels.settingsBtn}
+            className={`w-8 h-8 rounded-full inline-flex items-center justify-center transition ${
+              isSettingsOpen
+                ? "bg-leafSoft text-forestDark"
+                : "text-forestDark hover:bg-white/80"
+            }`}
+          >
+            <Settings className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          {isSettingsOpen && (
+            <>
+              <div
+                aria-hidden="true"
+                onClick={(e) => {
+                  stopBubble(e);
+                  closeSettings(false);
+                }}
+                onTouchStart={stopBubble}
+                onTouchEnd={stopBubble}
+                className="fixed inset-0 z-40 bg-[#1E4028]/20 sm:hidden"
+              />
+
+              <div
+                id={settingsPanelId}
+                role="region"
+                aria-label={labels.settingsBtn}
+                onClick={stopBubble}
+                onTouchStart={stopBubble}
+                onTouchEnd={stopBubble}
+                className={`fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border-t border-line bg-[#FFFDF7] shadow-2xl p-4 space-y-3.5 max-h-[80vh] overflow-y-auto sm:absolute sm:inset-auto sm:right-0 sm:z-40 sm:w-72 sm:max-w-[calc(100vw-2rem)] sm:rounded-2xl sm:border sm:border-line sm:shadow-xl sm:p-3.5 ${
+                  openUpward ? "sm:bottom-full sm:mb-2" : "sm:top-full sm:mt-2"
+                }`}
+              >
+                <div className="sm:hidden flex justify-center -mt-1 pb-1">
+                  <span className="w-9 h-1 rounded-full bg-line" aria-hidden="true" />
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-line/70">
+                  <span className="text-xs font-semibold text-forestDark">
+                    {labels.settingsBtn}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => closeSettings(true)}
+                    aria-label={labels.closeSettingsBtn}
+                    className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-inkSoft hover:text-forestDark hover:bg-[#F7ECD8]/60 transition"
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {/* 1. Voice source selection (priority order: Human -> TTS -> Browser) */}
+                <div className="space-y-1.5">
+                  <span className="block text-[11px] font-semibold text-inkSoft">
+                    {labels.sourceSectionLabel}
+                  </span>
+                  <div
+                    role="group"
+                    aria-label={labels.sourceSectionLabel}
+                    className="space-y-1"
+                  >
+                    {availableTracks.map((candidate) => {
+                      const isSelected = mode === "file" && activeTrack?.url === candidate.url;
+                      const primaryText =
+                        candidate.sourceType === "human"
+                          ? labels.sourceSwitchHuman
+                          : labels.sourceSwitchPrepared;
+                      const secondaryText =
+                        candidate.voiceLabel ||
+                        (candidate.sourceType === "human"
+                          ? labels.sourceHuman
+                          : candidate.sourceType === "cloned_voice"
+                          ? labels.sourceCloned
+                          : labels.sourceTts);
+                      const nextPref: StoryAudioSourcePreference =
+                        candidate.sourceType === "human" ? "auto" : "tts";
+
+                      return (
+                        <button
+                          key={candidate.url}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => handleSelectSourcePreference(nextPref)}
+                          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-left text-xs transition ${
+                            isSelected
+                              ? "border-forest bg-leafSoft/60 text-forestDark font-semibold"
+                              : "border-line bg-white text-ink hover:bg-[#F7ECD8]/50"
+                          }`}
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate">{primaryText}</span>
+                            {secondaryText && secondaryText !== primaryText ? (
+                              <span className="block text-[10px] text-inkSoft font-normal truncate">
+                                {secondaryText}
+                              </span>
+                            ) : null}
+                          </span>
+                          {isSelected && (
+                            <Check className="w-3.5 h-3.5 text-forest shrink-0" aria-hidden="true" />
+                          )}
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      disabled={!speechSupported}
+                      aria-pressed={mode === "browser"}
+                      onClick={() => handleSelectSourcePreference("browser_tts")}
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-left text-xs transition disabled:opacity-50 ${
+                        mode === "browser"
+                          ? "border-forest bg-leafSoft/60 text-forestDark font-semibold"
+                          : "border-line bg-white text-ink hover:bg-[#F7ECD8]/50"
+                      }`}
                     >
-                      <option value={0.85}>0.85×</option>
-                      <option value={1}>1×</option>
-                      <option value={1.15}>1.15×</option>
-                      <option value={1.25}>1.25×</option>
-                    </select>
-                  </label>
+                      <span className="min-w-0">
+                        <span className="block truncate">{labels.modeBrowserBtn}</span>
+                        <span className="block text-[10px] text-inkSoft font-normal truncate">
+                          {speechSupported ? labels.sourceBrowser : labels.browserUnsupportedNotice}
+                        </span>
+                      </span>
+                      {mode === "browser" && (
+                        <Check className="w-3.5 h-3.5 text-forest shrink-0" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
 
-                  {matchingVoices.length > 0 && (
-                    <label className="inline-flex items-center gap-1.5 max-w-full min-w-0">
-                      <span className="shrink-0">{labels.voiceLabel}</span>
+                  {mode === "browser" && speechSupported && matchingVoices.length > 0 && (
+                    <label className="block pt-1 space-y-1">
+                      <span className="block text-[10px] font-medium text-inkSoft">
+                        {labels.voiceLabel}
+                      </span>
                       <select
                         value={selectedVoiceName}
                         onChange={(e) => {
@@ -1387,7 +1452,7 @@ export function StoryAudioPlayer({
                             setTimeout(() => speakFromChunk(chunkIndex, playbackRate), 0);
                           }
                         }}
-                        className="min-h-[32px] sm:min-h-[28px] rounded-md border border-line bg-white px-2 py-1 text-[11px] text-forestDark min-w-0 max-w-[170px]"
+                        className="w-full min-h-[32px] rounded-lg border border-line bg-white px-2 py-1 text-[11px] text-forestDark"
                       >
                         {matchingVoices.map((v) => (
                           <option key={`${v.name}-${v.lang}`} value={v.name}>
@@ -1398,11 +1463,121 @@ export function StoryAudioPlayer({
                     </label>
                   )}
                 </div>
+
+                {/* 2. Playback speed */}
+                <div className="space-y-1.5">
+                  <span className="block text-[11px] font-semibold text-inkSoft">
+                    {labels.speedLabel}
+                  </span>
+                  <div
+                    role="group"
+                    aria-label={labels.speedLabel}
+                    className="flex flex-wrap gap-1"
+                  >
+                    {speedOptions.map((rate) => {
+                      const active = playbackRate === rate;
+                      return (
+                        <button
+                          key={rate}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => handleRateChange(rate)}
+                          className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                            active
+                              ? "bg-forest text-white border-forest shadow-sm"
+                              : "bg-white text-forestDark border-line hover:bg-[#F7ECD8]/60"
+                          }`}
+                        >
+                          {rate}×
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 3. End-of-chapter playback mode */}
+                <div className="space-y-1.5">
+                  <span className="block text-[11px] font-semibold text-inkSoft">
+                    {labels.playbackModeLabel}
+                  </span>
+                  <div
+                    role="group"
+                    aria-label={labels.playbackModeLabel}
+                    className="grid grid-cols-1 gap-1"
+                  >
+                    {playbackModeOptions.map(({ id, label, title, Icon }) => {
+                      const active = effectivePlaybackMode === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-pressed={active}
+                          title={title}
+                          onClick={() => handlePlaybackModeChange(id)}
+                          className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-xs transition ${
+                            active
+                              ? "bg-forest text-white border-forest font-semibold shadow-sm"
+                              : "bg-white text-forestDark border-line hover:bg-[#F7ECD8]/60 font-medium"
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-1.5">
+                            <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{label}</span>
+                          </span>
+                          {active && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 4. Publisher unpublish action (only for allowlisted publishers on human tracks) */}
+                {canUnpublishHuman &&
+                  mode === "file" &&
+                  activeTrack?.isPublishedHuman &&
+                  onUnpublishHuman && (
+                    <div className="pt-2 border-t border-line/70">
+                      {confirmUnpublish ? (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={isUnpublishing}
+                            onClick={() => {
+                              setConfirmUnpublish(false);
+                              closeSettings(false);
+                              onUnpublishHuman();
+                            }}
+                            className="flex-1 min-h-[32px] text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-terra text-white hover:opacity-90 disabled:opacity-50"
+                          >
+                            {isUnpublishing ? labels.unpublishingBtn : labels.unpublishConfirmBtn}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isUnpublishing}
+                            onClick={() => setConfirmUnpublish(false)}
+                            className="min-h-[32px] text-[11px] font-medium px-2.5 py-1 rounded-lg border border-line bg-white text-inkSoft hover:text-ink"
+                          >
+                            {labels.unpublishCancelBtn}
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={isUnpublishing}
+                          onClick={() => setConfirmUnpublish(true)}
+                          className="w-full inline-flex items-center justify-center gap-1.5 min-h-[32px] text-[11px] font-semibold text-terra border border-terra/30 rounded-lg hover:bg-terraSoft/40 px-2.5 py-1 disabled:opacity-50 transition"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{isUnpublishing ? labels.unpublishingBtn : labels.unpublishBtn}</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
               </div>
-            </div>
+            </>
           )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

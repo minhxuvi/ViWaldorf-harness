@@ -17,15 +17,19 @@ import {
   DEFAULT_PRODUCTION_HUMAN_AUDIO_BASE_URL,
   getAudioManifestCandidates,
   getAudioPublishApiBaseUrl,
+  getAudioSourcePriority,
   getHumanAudioBaseUrl,
+  getNextPlaybackMode,
   getStoryAudioSlug,
   isStoryAudioPlaybackMode,
   resolveAudioEndAction,
   resolveEffectivePlaybackMode,
   resolveInitialPlaybackMode,
   resolveNextChapterTarget,
+  resolvePreferredAudioSelection,
   resolveSceneAudioTrack,
   resolveSceneAudioTracks,
+  sortAudioTracksByPriority,
 } from "../lib/storyAudio";
 import {
   getAudioPublisherEmails,
@@ -524,16 +528,106 @@ test("StoryAudioPlayer keeps a persistent audio element and continuous chapter a
   assert.ok(playerSrc.includes('"nexttrack"'), "MediaSession must register nexttrack handler");
   assert.ok(playerSrc.includes("loop={isLoopOne}"), "Persistent <audio> must sync native loop attribute for single-chapter repeat");
   assert.ok(playerSrc.includes("resolveAudioEndAction"), "Player must route end-of-chapter behavior through resolveAudioEndAction");
+  assert.ok(playerSrc.includes("Settings"), "Player must render gear settings trigger icon");
   assert.ok(
-    (playerSrc.match(/renderPlaybackModeControl\(\)/g) || []).length >= 2,
-    "Playback mode segmented control (Auto-next / Loop chapter / Play once) must render in both file and browser speech modes"
+    playerSrc.includes("aria-expanded={isSettingsOpen}") &&
+      playerSrc.includes("aria-controls={settingsPanelId}"),
+    "Gear settings trigger must expose accessible disclosure attributes"
   );
   assert.ok(
-    playerSrc.includes('role="group"') && playerSrc.includes("aria-pressed={active}"),
-    "Playback mode control must use accessible button group semantics with aria-pressed"
+    playerSrc.includes("getNextPlaybackMode"),
+    "Main bar must include 1-tap playback mode cycle icon button"
+  );
+  assert.ok(
+    playerSrc.includes("resolvePreferredAudioSelection"),
+    "Player must use automatic human -> TTS -> browser priority selection"
+  );
+  assert.ok(
+    playerSrc.includes('role="group"') && playerSrc.includes("aria-pressed="),
+    "Settings popover controls must use accessible button group semantics with aria-pressed"
   );
   assert.ok(pageSrc.includes("nextTracks={nextSceneAudioTracks}"));
   assert.ok(pageSrc.includes("onAutoNext={handleAutoNextScene}"));
+});
+
+test("StoryAudio priority sorting, preferred source resolution, and mode cycling work deterministically", () => {
+  assert.ok(getAudioSourcePriority("human") < getAudioSourcePriority("cloned_voice"));
+  assert.ok(getAudioSourcePriority("cloned_voice") < getAudioSourcePriority("tts"));
+  assert.ok(getAudioSourcePriority("tts") < getAudioSourcePriority("browser_tts"));
+
+  const ttsTrack = {
+    url: "https://xuvi.vn/media/waldorf/de-dat-de-nuoc/vi/hoi-1-chuong-01.mp3",
+    mimeType: "audio/mpeg",
+    durationSeconds: 120,
+    sourceType: "tts" as const,
+    voiceLabel: "Chirp 3 HD",
+    isPublishedHuman: false,
+  };
+  const clonedTrack = {
+    url: "https://xuvi.vn/media/waldorf/de-dat-de-nuoc/vi/hoi-1-chuong-01-cloned.mp3",
+    mimeType: "audio/mpeg",
+    durationSeconds: 125,
+    sourceType: "cloned_voice" as const,
+    voiceLabel: "Giọng mẫu",
+    isPublishedHuman: false,
+  };
+  const humanTrack = {
+    url: "https://xuvi.vn/media/waldorf-human/de-dat-de-nuoc/vi/hoi-1-chuong-01.m4a",
+    mimeType: "audio/mp4",
+    durationSeconds: 145,
+    sourceType: "human" as const,
+    voiceLabel: "Giọng Minh",
+    isPublishedHuman: true,
+  };
+
+  const sorted = sortAudioTracksByPriority([ttsTrack, clonedTrack, humanTrack]);
+  assert.deepEqual(
+    sorted.map((t) => t.sourceType),
+    ["human", "cloned_voice", "tts"]
+  );
+
+  // Default "auto" follows Human -> TTS -> Browser strictly
+  assert.deepEqual(resolvePreferredAudioSelection([ttsTrack, humanTrack], "auto"), {
+    mode: "file",
+    track: humanTrack,
+    trackIndex: 0,
+  });
+  assert.deepEqual(resolvePreferredAudioSelection([ttsTrack], "auto"), {
+    mode: "file",
+    track: ttsTrack,
+    trackIndex: 0,
+  });
+  assert.deepEqual(resolvePreferredAudioSelection([], "auto"), {
+    mode: "browser",
+    track: null,
+    trackIndex: -1,
+  });
+
+  // Explicit "tts" picks TTS when available, and gracefully falls back if absent
+  assert.deepEqual(resolvePreferredAudioSelection([humanTrack, ttsTrack], "tts"), {
+    mode: "file",
+    track: ttsTrack,
+    trackIndex: 1,
+  });
+  assert.deepEqual(resolvePreferredAudioSelection([humanTrack], "tts"), {
+    mode: "file",
+    track: humanTrack,
+    trackIndex: 0,
+  });
+
+  // Explicit "browser_tts" always stays in browser speech mode
+  assert.deepEqual(resolvePreferredAudioSelection([humanTrack, ttsTrack], "browser_tts"), {
+    mode: "browser",
+    track: null,
+    trackIndex: -1,
+  });
+
+  // 1-tap playback mode cycling
+  assert.equal(getNextPlaybackMode("auto-next", true), "loop-one");
+  assert.equal(getNextPlaybackMode("loop-one", true), "once");
+  assert.equal(getNextPlaybackMode("once", true), "auto-next");
+  assert.equal(getNextPlaybackMode("once", false), "loop-one");
+  assert.equal(getNextPlaybackMode("loop-one", false), "once");
 });
 
 test("StoryAudio playback mode helpers resolve single-chapter loop, auto-next, once, and legacy migration cleanly", () => {
@@ -588,7 +682,7 @@ test("StoryAudio playback mode helpers resolve single-chapter loop, auto-next, o
     "stop"
   );
 
-  // Localized copy for loop-one controls across vi/en/zh stays present and Zero-AI
+  // Localized copy for loop-one and gear settings controls across vi/en/zh stays present and Zero-AI
   for (const langCode of ["vi", "en", "zh"] as const) {
     const audioCopy = translations[langCode].story.audio;
     assert.ok(audioCopy.playbackModeLabel.length > 0);
@@ -596,5 +690,12 @@ test("StoryAudio playback mode helpers resolve single-chapter loop, auto-next, o
     assert.ok(audioCopy.loopOneLabel.length > 0);
     assert.ok(audioCopy.loopOneSingleLabel.length > 0);
     assert.ok(audioCopy.playOnceLabel.length > 0);
+    assert.ok(audioCopy.settingsBtn.length > 0);
+    assert.ok(audioCopy.closeSettingsBtn.length > 0);
+    assert.ok(audioCopy.sourceSectionLabel.length > 0);
+    assert.ok(audioCopy.sourceShortHuman.length > 0);
+    assert.ok(audioCopy.sourceShortTts.length > 0);
+    assert.ok(audioCopy.sourceShortBrowser.length > 0);
+    assert.ok(audioCopy.browserUnsupportedShort.length > 0);
   }
 });
