@@ -6,6 +6,60 @@ import {
 import { getAudioFileExtension } from "./voiceRecorder";
 
 export type StoryAudioSourceType = "human" | "cloned_voice" | "tts" | "browser_tts";
+export type StoryAudioPlaybackMode = "auto-next" | "loop-one" | "once";
+export type StoryAudioEndAction = "advance" | "repeat" | "stop";
+
+export const STORY_AUDIO_PLAYBACK_MODE_STORAGE_KEY = "viwaldorf_audio_playback_mode_v1";
+export const LEGACY_AUDIO_AUTO_NEXT_STORAGE_KEY = "viwaldorf_audio_auto_next_v1";
+
+export function isStoryAudioPlaybackMode(value: unknown): value is StoryAudioPlaybackMode {
+  return value === "auto-next" || value === "loop-one" || value === "once";
+}
+
+/**
+ * Resolve persisted playback mode with seamless backward compatibility
+ * for users who previously saved `viwaldorf_audio_auto_next_v1 = false`.
+ */
+export function resolveInitialPlaybackMode(
+  savedMode: unknown,
+  legacyAutoNext?: unknown
+): StoryAudioPlaybackMode {
+  if (isStoryAudioPlaybackMode(savedMode)) {
+    return savedMode;
+  }
+  if (legacyAutoNext === false) {
+    return "once";
+  }
+  return "auto-next";
+}
+
+/**
+ * Normalize playback mode when the current surface has no next chapter
+ * (e.g., standalone Ancient Text Reader).
+ */
+export function resolveEffectivePlaybackMode(
+  mode: StoryAudioPlaybackMode,
+  supportsAutoNext: boolean
+): StoryAudioPlaybackMode {
+  if (!supportsAutoNext && mode === "auto-next") {
+    return "once";
+  }
+  return mode;
+}
+
+/**
+ * Decide what should happen when a chapter or ancient text finishes playing.
+ */
+export function resolveAudioEndAction(params: {
+  playbackMode: StoryAudioPlaybackMode;
+  hasNext: boolean;
+  isRecorderActive: boolean;
+}): StoryAudioEndAction {
+  if (params.isRecorderActive) return "stop";
+  if (params.playbackMode === "loop-one") return "repeat";
+  if (params.playbackMode === "auto-next" && params.hasNext) return "advance";
+  return "stop";
+}
 
 export interface StoryAudioManifestTrack {
   path: string;

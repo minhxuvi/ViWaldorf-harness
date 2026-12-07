@@ -19,6 +19,10 @@ import {
   getAudioPublishApiBaseUrl,
   getHumanAudioBaseUrl,
   getStoryAudioSlug,
+  isStoryAudioPlaybackMode,
+  resolveAudioEndAction,
+  resolveEffectivePlaybackMode,
+  resolveInitialPlaybackMode,
   resolveNextChapterTarget,
   resolveSceneAudioTrack,
   resolveSceneAudioTracks,
@@ -518,10 +522,79 @@ test("StoryAudioPlayer keeps a persistent audio element and continuous chapter a
   assert.ok(playerSrc.includes("skipSavedPositionForUrlRef"), "Auto-continued chapters must start at 0:00");
   assert.ok(playerSrc.includes("activeUtteranceRef"), "Browser speech must retain utterance ref against GC");
   assert.ok(playerSrc.includes('"nexttrack"'), "MediaSession must register nexttrack handler");
+  assert.ok(playerSrc.includes("loop={isLoopOne}"), "Persistent <audio> must sync native loop attribute for single-chapter repeat");
+  assert.ok(playerSrc.includes("resolveAudioEndAction"), "Player must route end-of-chapter behavior through resolveAudioEndAction");
   assert.ok(
-    (playerSrc.match(/labels\.autoNextLabel/g) || []).length >= 2,
-    "Auto-next toggle must be available in both file and browser speech modes"
+    (playerSrc.match(/renderPlaybackModeControl\(\)/g) || []).length >= 2,
+    "Playback mode segmented control (Auto-next / Loop chapter / Play once) must render in both file and browser speech modes"
+  );
+  assert.ok(
+    playerSrc.includes('role="group"') && playerSrc.includes("aria-pressed={active}"),
+    "Playback mode control must use accessible button group semantics with aria-pressed"
   );
   assert.ok(pageSrc.includes("nextTracks={nextSceneAudioTracks}"));
   assert.ok(pageSrc.includes("onAutoNext={handleAutoNextScene}"));
+});
+
+test("StoryAudio playback mode helpers resolve single-chapter loop, auto-next, once, and legacy migration cleanly", () => {
+  assert.equal(isStoryAudioPlaybackMode("auto-next"), true);
+  assert.equal(isStoryAudioPlaybackMode("loop-one"), true);
+  assert.equal(isStoryAudioPlaybackMode("once"), true);
+  assert.equal(isStoryAudioPlaybackMode("invalid"), false);
+  assert.equal(isStoryAudioPlaybackMode(null), false);
+
+  // Initial mode hydration & backward-compatible migration from legacy boolean
+  assert.equal(resolveInitialPlaybackMode("loop-one", true), "loop-one");
+  assert.equal(resolveInitialPlaybackMode("once", true), "once");
+  assert.equal(resolveInitialPlaybackMode("auto-next", false), "auto-next");
+  assert.equal(resolveInitialPlaybackMode(null, false), "once");
+  assert.equal(resolveInitialPlaybackMode(null, true), "auto-next");
+  assert.equal(resolveInitialPlaybackMode(null, null), "auto-next");
+
+  // Effective mode normalization (standalone ancient texts have no next chapter)
+  assert.equal(resolveEffectivePlaybackMode("auto-next", true), "auto-next");
+  assert.equal(resolveEffectivePlaybackMode("auto-next", false), "once");
+  assert.equal(resolveEffectivePlaybackMode("loop-one", false), "loop-one");
+  assert.equal(resolveEffectivePlaybackMode("once", false), "once");
+
+  // End-of-chapter actions across all modes and recording safety
+  assert.equal(
+    resolveAudioEndAction({ playbackMode: "loop-one", hasNext: true, isRecorderActive: false }),
+    "repeat"
+  );
+  assert.equal(
+    resolveAudioEndAction({ playbackMode: "loop-one", hasNext: false, isRecorderActive: false }),
+    "repeat"
+  );
+  assert.equal(
+    resolveAudioEndAction({ playbackMode: "auto-next", hasNext: true, isRecorderActive: false }),
+    "advance"
+  );
+  assert.equal(
+    resolveAudioEndAction({ playbackMode: "auto-next", hasNext: false, isRecorderActive: false }),
+    "stop"
+  );
+  assert.equal(
+    resolveAudioEndAction({ playbackMode: "once", hasNext: true, isRecorderActive: false }),
+    "stop"
+  );
+  // Active voice recording always stops audio playback (DAO Life First)
+  assert.equal(
+    resolveAudioEndAction({ playbackMode: "loop-one", hasNext: true, isRecorderActive: true }),
+    "stop"
+  );
+  assert.equal(
+    resolveAudioEndAction({ playbackMode: "auto-next", hasNext: true, isRecorderActive: true }),
+    "stop"
+  );
+
+  // Localized copy for loop-one controls across vi/en/zh stays present and Zero-AI
+  for (const langCode of ["vi", "en", "zh"] as const) {
+    const audioCopy = translations[langCode].story.audio;
+    assert.ok(audioCopy.playbackModeLabel.length > 0);
+    assert.ok(audioCopy.autoNextShortLabel.length > 0);
+    assert.ok(audioCopy.loopOneLabel.length > 0);
+    assert.ok(audioCopy.loopOneSingleLabel.length > 0);
+    assert.ok(audioCopy.playOnceLabel.length > 0);
+  }
 });
