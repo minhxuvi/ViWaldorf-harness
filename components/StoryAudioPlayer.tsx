@@ -930,7 +930,7 @@ export function StoryAudioPlayer({
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0 max-w-full">
           <button
             type="button"
             disabled={isRecorderActive || (mode === "browser" && !speechSupported)}
@@ -951,8 +951,8 @@ export function StoryAudioPlayer({
             )}
           </button>
 
-          <div className="min-w-0">
-            <div className="inline-flex items-center gap-1 text-[11px] font-medium text-forestDark truncate">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1 text-[11px] font-medium text-forestDark min-w-0">
               <Volume2 className="w-3.5 h-3.5 text-forest flex-shrink-0" />
               <span className="truncate">{sourceBadgeText}</span>
             </div>

@@ -1729,3 +1729,42 @@ test("Age 3-4 story repositories parse cleanly across Levels 0-3 with gentle ref
     }
   }
 });
+
+test("Mobile header and navigation controls prevent horizontal overflow on narrow mobile browsers", () => {
+  const shellSource = fs.readFileSync(path.join(process.cwd(), "components/Shell.tsx"), "utf8");
+  const pageSource = fs.readFileSync(path.join(process.cwd(), "app/page.tsx"), "utf8");
+  const audioSource = fs.readFileSync(
+    path.join(process.cwd(), "components/StoryAudioPlayer.tsx"),
+    "utf8"
+  );
+
+  // Header brand button must allow flex shrinking below intrinsic tagline width on mobile (< 640px)
+  assert.ok(
+    !shellSource.includes("sm:min-w-0"),
+    "Header brand button must not restrict min-w-0 to sm: breakpoint (causes mobile horizontal overflow)"
+  );
+  assert.ok(
+    /basis-full\s+min-w-0\s+max-w-full/.test(shellSource),
+    "Header brand button must include basis-full min-w-0 max-w-full so truncated tagline stays inside viewport"
+  );
+
+  // Chapter & illustration navigation selects must shrink cleanly on narrow mobile screens
+  assert.ok(
+    pageSource.includes(
+      'className="px-2 py-1 rounded-lg border border-line bg-white text-xs font-medium text-forestDark min-w-0 flex-1 max-w-[200px]"'
+    ),
+    "ChapterNavControls select must allow shrinking with min-w-0 flex-1"
+  );
+  assert.ok(
+    pageSource.includes(
+      'className="px-2 py-1 rounded-lg border border-line bg-white text-xs font-medium text-forestDark min-w-0 flex-1 max-w-[140px]"'
+    ),
+    "IllustrationNavControls select must allow shrinking with min-w-0 flex-1"
+  );
+
+  // Audio player badge row must stay constrained inside its card on narrow mobile screens
+  assert.ok(
+    audioSource.includes('className="flex items-center gap-2.5 min-w-0 max-w-full"'),
+    "StoryAudioPlayer badge container must include min-w-0 max-w-full"
+  );
+});

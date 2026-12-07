@@ -3556,19 +3556,19 @@ function ChapterNavControls({
   nextLabel: string;
 }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5 sm:gap-2 max-w-full min-w-0">
       <button
         type="button"
         onClick={onPrev}
         disabled={activeIndex <= 0}
-        className="btn-ghost text-xs py-1 px-2.5 disabled:opacity-30 disabled:pointer-events-none"
+        className="btn-ghost text-xs py-1 px-2.5 shrink-0 disabled:opacity-30 disabled:pointer-events-none"
         aria-label={prevLabel}
       >
         <ChevronLeft className="w-3.5 h-3.5" />
       </button>
 
       {total <= 10 ? (
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 min-w-0">
           {Array.from({ length: total }).map((_, idx) => (
             <button
               key={idx}
@@ -3588,7 +3588,7 @@ function ChapterNavControls({
           value={activeIndex}
           onChange={(e) => onSelect(Number(e.target.value))}
           aria-label={sceneLabel}
-          className="px-2 py-1 rounded-lg border border-line bg-white text-xs font-medium text-forestDark max-w-[200px]"
+          className="px-2 py-1 rounded-lg border border-line bg-white text-xs font-medium text-forestDark min-w-0 flex-1 max-w-[200px]"
         >
           {scenes.map((sc, idx) => (
             <option key={sc.id} value={idx}>
@@ -3598,7 +3598,7 @@ function ChapterNavControls({
         </select>
       )}
 
-      <span className="text-xs font-serif font-bold text-forestDark whitespace-nowrap ml-1">
+      <span className="text-xs font-serif font-bold text-forestDark whitespace-nowrap ml-1 shrink-0">
         {activeIndex + 1} / {total}
       </span>
 
@@ -3606,7 +3606,7 @@ function ChapterNavControls({
         type="button"
         onClick={onNext}
         disabled={activeIndex >= total - 1}
-        className="btn-ghost text-xs py-1 px-2.5 disabled:opacity-30 disabled:pointer-events-none"
+        className="btn-ghost text-xs py-1 px-2.5 shrink-0 disabled:opacity-30 disabled:pointer-events-none"
         aria-label={nextLabel}
       >
         <ChevronRight className="w-3.5 h-3.5" />
@@ -3637,19 +3637,19 @@ function IllustrationNavControls({
   nextLabel: string;
 }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5 sm:gap-2 max-w-full min-w-0">
       <button
         type="button"
         onClick={onPrev}
         disabled={activeIndex <= 0}
-        className="btn-ghost text-xs py-1 px-2.5 disabled:opacity-30 disabled:pointer-events-none"
+        className="btn-ghost text-xs py-1 px-2.5 shrink-0 disabled:opacity-30 disabled:pointer-events-none"
         aria-label={prevLabel}
       >
         <ChevronLeft className="w-3.5 h-3.5" />
       </button>
 
       {total <= 8 ? (
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 min-w-0">
           {Array.from({ length: total }).map((_, idx) => (
             <button
               key={idx}
@@ -3669,7 +3669,7 @@ function IllustrationNavControls({
           value={activeIndex}
           onChange={(e) => onSelect(Number(e.target.value))}
           aria-label={illustrationLabel}
-          className="px-2 py-1 rounded-lg border border-line bg-white text-xs font-medium text-forestDark max-w-[140px]"
+          className="px-2 py-1 rounded-lg border border-line bg-white text-xs font-medium text-forestDark min-w-0 flex-1 max-w-[140px]"
         >
           {illustrations.map((il, idx) => (
             <option key={il.id} value={idx}>
@@ -3679,7 +3679,7 @@ function IllustrationNavControls({
         </select>
       )}
 
-      <span className="text-xs font-serif font-bold text-forestDark whitespace-nowrap ml-1">
+      <span className="text-xs font-serif font-bold text-forestDark whitespace-nowrap ml-1 shrink-0">
         {activeIndex + 1} / {total}
       </span>
 
@@ -3687,7 +3687,7 @@ function IllustrationNavControls({
         type="button"
         onClick={onNext}
         disabled={activeIndex >= total - 1}
-        className="btn-ghost text-xs py-1 px-2.5 disabled:opacity-30 disabled:pointer-events-none"
+        className="btn-ghost text-xs py-1 px-2.5 shrink-0 disabled:opacity-30 disabled:pointer-events-none"
         aria-label={nextLabel}
       >
         <ChevronRight className="w-3.5 h-3.5" />
@@ -3722,14 +3722,14 @@ function LevelSelectDropdown({
   const current = levels[activeLevel];
 
   return (
-    <div ref={menuRef} className="relative inline-block">
+    <div ref={menuRef} className="relative inline-block max-w-full">
       <button
         type="button"
         onClick={onToggle}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-label={`${label}: ${activeLevel}. ${current.shortTitle}`}
-        className={`btn-ghost text-xs py-2 px-3 ${
+        className={`btn-ghost text-xs py-2 px-3 max-w-full ${
           isOpen ? "bg-[#E3EFE0] border-forest" : ""
         }`}
       >
