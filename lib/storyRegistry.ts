@@ -1,9 +1,10 @@
 export type RepoLanguage = "vi" | "en" | "zh";
 
-export type StoryRepoKey = "viet3" | "waldorf3" | "gnomes" | "bees" | "earth" | "genesis" | "saints";
+export type StoryRepoKey = "viet3" | "waldorf3" | "gnomes" | "bees" | "money" | "earth" | "genesis" | "saints";
 
 export const VIET3_STORY_ID = "story-vong-tay-que-nha";
 export const WALDORF3_STORY_ID = "story-ngoi-sao-trong-trai-tao";
+export const MONEY_STORY_ID = "story-dong-chay-dong-tien";
 export const EARTH_STORY_ID = "story-de-dat-de-nuoc";
 export const GENESIS_STORY_ID = "story-from-genesis-to-nativity";
 export const SAINTS_STORY_ID = "story-thanh-tich-va-hiep-si";
@@ -53,9 +54,10 @@ export interface StoryRegistryEntry {
  * 2. Ngôi Sao Trong Trái Táo (3–4 tuổi — Truyện truyền thống mầm non Waldorf)
  * 3. Tinh Linh Rễ Cây (5–8 tuổi)
  * 4. Đời Sống Loài Ong (6–10 tuổi)
- * 5. Đẻ Đất Đẻ Nước (9–10 tuổi — giữ làm mặc định khi vào trang chủ)
- * 6. Từ Sáng Thế Đến Giáng Sinh (9–10 tuổi)
- * 7. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
+ * 5. Dòng Chảy Đồng Tiền (8–10 tuổi — Block Tiền tệ bên sông Thu Bồn)
+ * 6. Đẻ Đất Đẻ Nước (9–10 tuổi — giữ làm mặc định khi vào trang chủ)
+ * 7. Từ Sáng Thế Đến Giáng Sinh (9–10 tuổi)
+ * 8. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
  */
 export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
   {
@@ -231,6 +233,50 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     },
   },
   {
+    id: MONEY_STORY_ID,
+    repoKey: "money",
+    repoOwner: "xuvivn",
+    repoName: "dong-chay-dong-tien",
+    branch: "main",
+    seoSlug: "dong-chay-dong-tien",
+    audioSlug: "dong-chay-dong-tien",
+    localDirRel: "../Stories/dong-chay-dong-tien",
+    localDirFallbackRel: "../dong-chay-dong-tien",
+    envLocalDirVar: "MONEY_LOCAL_REPO_DIR",
+    unitLabel: { vi: "Quyển", en: "Book", zh: "卷" },
+    allowProceduralFallback: false,
+    defaultLanguage: "vi",
+    supportedLanguages: ["vi"],
+    ageRange: { min: 8, max: 10 },
+    ageOrder: 5,
+    enabled: true,
+    fallbackMeta: {
+      title: {
+        vi: "Dòng Chảy Đồng Tiền — Hành Trình Bên Bến Sông Thu",
+        en: "The Flow of Money — A Journey Along the Thu Bon River",
+        zh: "货币之流——秋盆河畔的旅程",
+      },
+      titleEn: "The Flow of Money — A Journey Along the Thu Bon River",
+      targetAge: { vi: "8–10 tuổi", en: "8–10 years", zh: "8–10岁" },
+      styleReference: {
+        vi: "Truyện Bài học chính Block Tiền tệ Waldorf Việt Nam (sông Thu Bồn – Hội An)",
+        en: "Vietnamese Waldorf Money Block main-lesson stories (Thu Bon River – Hoi An)",
+        zh: "越南华德福货币主课故事集（秋盆河——会安）",
+      },
+      goal: {
+        vi: "Kể và lắng nghe trọn vẹn 15 chương (3 Quyển) cho 3 tuần Bài học chính Block Tiền tệ từ đôi bàn tay lao động đến phiên chợ Thu Bồn.",
+        en: "Tell and listen to all 15 chapters across 3 books for the 3-week Money Block main lesson, from handcraft to the Thu Bon community market.",
+        zh: "按四阶练习讲述及聆听全3卷15章货币主课故事，从双手劳动走向秋盆河集市。",
+      },
+      culturalSpirit:
+        "Xưởng mộc Kim Bồng, xóm gốm Thanh Hà, bến cảng Faifo và dòng sông Thu Bồn đưa trẻ đi từ lao động, vật đổi vật, hạt muối đại ngàn, đồng xu, chữ Tín đến chánh niệm và sẻ chia.",
+      storytellingRhythm:
+        "Giọng kể nam trầm ấm, khoan thai như người thợ mộc già trò chuyện cùng học trò; dài 8–10 phút mỗi ngày kèm gợi ý thực hành Bài học chính.",
+      ageMetaphor:
+        "Của cải bắt nguồn từ đôi bàn tay cần cù, đồng tiền vận hành nhờ chữ Tín và chảy thông như nước sông Thu để nuôi sống cộng đồng.",
+    },
+  },
+  {
     id: EARTH_STORY_ID,
     repoKey: "earth",
     repoOwner: "xuvivn",
@@ -246,7 +292,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi", "en", "zh"],
     ageRange: { min: 9, max: 10 },
-    ageOrder: 5,
+    ageOrder: 6,
     enabled: true,
     fallbackMeta: {
       title: {
@@ -288,7 +334,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi", "en", "zh"],
     ageRange: { min: 9, max: 10 },
-    ageOrder: 6,
+    ageOrder: 7,
     enabled: true,
     fallbackMeta: {
       title: {
@@ -327,7 +373,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageRange: { min: 8, max: 13 },
-    ageOrder: 7,
+    ageOrder: 8,
     enabled: true,
     fallbackMeta: {
       title: {

@@ -1,0 +1,548 @@
+{
+  "slug": "dong-chay-dong-tien",
+  "title": "Dòng Chảy Đồng Tiền — Hành Trình Bên Bến Sông Thu",
+  "targetAge": "8–10 tuổi",
+  "styleReference": "Truyện Bài học chính Block Tiền tệ Waldorf Việt Nam (sông Thu Bồn – Hội An)",
+  "level3File": "level-3-summary-outline/chapter-summaries.md",
+  "level4Gallery": "level-4-visual-prompts/illustration-gallery.md",
+  "level4PromptSpec": "level-4-visual-prompts/prompts-15-scenes.md",
+  "ancientBooks": [
+    {
+      "id": "bai-tho-block-tien-te",
+      "title": "Khẩu Hiệu & Bài Thơ 12 Câu Block Tiền Tệ",
+      "category": "tu-lieu",
+      "file": "level-0-context/ancient-texts/bai-tho-block-tien-te.md"
+    },
+    {
+      "id": "goi-y-bai-hoc-chinh-15-ngay",
+      "title": "Gợi Ý Hoạt Động Bài Học Chính 15 Ngày (Lớp 3–4)",
+      "category": "tu-lieu",
+      "file": "level-0-context/ancient-texts/goi-y-bai-hoc-chinh-15-ngay.md"
+    }
+  ],
+  "bookSouls": {
+    "quyen-1": {
+      "culturalSpirit": "Quyển I đặt nền móng cho toàn bộ nhận thức về tiền tệ của trẻ 8–10 tuổi: của cải không tự nhiên rơi xuống từ hư không, mà kết tinh từ mồ hôi và đôi bàn tay lao động. Trong không gian xưởng mộc Kim Bồng thơm mùi gỗ mít, gỗ kiền và những chuyến ghe bầu ngược xuôi sông Thu Bồn, cậu bé An từng bước khám phá hành trình tiến hóa từ chiếc bình gốm đổi bó rau, chiếc rương nặng ở chợ gạo, gùi muối trắng vượt dốc lên buôn làng Tây Nguyên cho tới những chuỗi tiền xu hình tròn lỗ vuông.",
+      "storytellingRhythm": "Giữ giọng kể nam trầm ấm, chậm rãi mà vững chãi như người thợ mộc già vừa bào gỗ vừa trò chuyện cùng học trò. Ở Chương 1–2, tách rõ chuyển giọng nhẹ khi Bác Hai kể chuyện Mai An Tiêm và Chử Đồng Tử – Tiên Dung bên bếp lửa hoặc bến sông. Ở Chương 4 (Hạt Muối Lên Đại Ngàn), kể thật chậm và giàu cảm giác cơ thể đoạn giải thích vì sao thiếu muối thì chân tay rã rời, thịt cá mau hỏng — để trẻ cảm nhận được sức nặng sinh tồn của hạt muối chứ không chỉ nghe như một khái niệm trừu tượng.",
+      "ageMetaphor": "Trẻ 9 tuổi đang bước qua ngưỡng chuyển mình (nine-year crossing), bắt đầu tò mò về quy luật vận hành của thế giới người lớn: Ai làm ra cái bát tôi ăn? Vì sao người ta không tự làm hết mọi thứ? Vì sao hạt muối lại trở thành tiền? Câu chuyện cho trẻ thấy giá trị thật nằm ở sự hòa thuận, trao đổi công bằng và tự lực (\"Bàn tay ta làm nên tất cả\").",
+      "pronunciations": [
+        {
+          "term": "Thu Bồn",
+          "pronunciation": "Thu Bồn",
+          "meaning": "Con sông lớn xứ Quảng nối đại ngàn với phố cảng Hội An"
+        },
+        {
+          "term": "Kim Bồng",
+          "pronunciation": "Kim Bồng",
+          "meaning": "Làng mộc nổi tiếng bên sông Thu Bồn, nơi đặt xưởng Bác Hai"
+        },
+        {
+          "term": "Thanh Hà",
+          "pronunciation": "Thanh Hà",
+          "meaning": "Làng gốm đất nung bên sông Thu Bồn"
+        },
+        {
+          "term": "Mai An Tiêm",
+          "pronunciation": "Mai An Tiêm",
+          "meaning": "Hoàng tử bị đày ra hoang đảo, giảng hòa với cư dân bản địa và tự lực trồng dưa"
+        },
+        {
+          "term": "Chử Đồng Tử – Tiên Dung",
+          "pronunciation": "Chử Đồng Tử – Tiên Dung",
+          "meaning": "Đôi vợ chồng lập bến chợ giao thương sầm uất bên sông"
+        },
+        {
+          "term": "Salarium → Salary",
+          "pronunciation": "Sa-la-ri-um → Se-lơ-ri",
+          "meaning": "Tiếng Latin chỉ khoản tiền muối trả cho binh sĩ La Mã, gốc của từ salary (tiền lương)"
+        }
+      ]
+    },
+    "quyen-2": {
+      "culturalSpirit": "Quyển II đưa An rời bến làng quê để bước vào dòng chảy sôi động của thương cảng Faifo (Hội An thế kỷ XVI–XIX) rồi băng qua nhịp cầu Lai Viễn Kiều để chạm vào những tờ tiền Việt Nam hôm nay và công việc buôn bán thực tế tại quán nước nhỏ. Trung tâm đạo đức của Quyển II là Chữ Tín và sự minh bạch trong từng phép tính: từ nỗi đắng lòng khi gặp kẻ cân điêu rút ruột xâu tiền, bài học Sự tích Cây Khế, sự ra đời của giấy hẹn nhẹ tựa tờ dó mà gánh được cả khoang hàng nhờ chữ Tín, cho tới kỹ năng đếm tiền thối tròn chục và ghi sổ thu chi Vốn – Doanh thu – Lãi – Lỗ.",
+      "storytellingRhythm": "Mở đầu Chương 6–7 với không khí rộn ràng của thuyền buồm, mùi trầm hương, tiếng chuông chùa bến Faifo; chậm lại khi Bác Hai kể Sự tích Cây Khế theo văn phong cô đọng kiểu Việt Huyền Sử Ký. Từ Chương 8, nhịp cầu Lai Viễn Kiều mở sang hiện thực quen thuộc của trẻ em Việt Nam: đọc chậm tên từng địa danh trên 8 tờ tiền (1k đến 500k), đọc rõ ràng từng bước đếm tiến ở Chương 9 (15k + 5k + 10k + 20k = 50k) như thể người nghe đang đứng cạnh quầy nước cùng An.",
+      "ageMetaphor": "Trẻ nhận ra tiền giấy tự thân không ăn được, không mặc được; sức mạnh biến tờ giấy mỏng thành bao gạo nằm ở niềm tin chung giữa người với người. Biết phân biệt giữa tiền cầm trong tay (doanh thu) và lãi thật sau khi trừ vốn là bước trưởng thành lớn về tư duy thực tế mà vẫn giữ được tấm lòng trong sáng.",
+      "pronunciations": [
+        {
+          "term": "Faifo",
+          "pronunciation": "Phai-phô",
+          "meaning": "Tên gọi quốc tế xưa của thương cảng Hội An (TK XVI–XIX)"
+        },
+        {
+          "term": "Lai Viễn Kiều",
+          "pronunciation": "Lai Viễn Kiều",
+          "meaning": "Chùa Cầu Hội An (Lai 來: đến, Viễn 遠: xa, Kiều 橋: cầu), in trên tờ 20.000đ"
+        },
+        {
+          "term": "Giấy hẹn",
+          "pronunciation": "Giấy hẹn",
+          "meaning": "Chứng thư hẹn trả tiền giữa các thương hiệu uy tín — tiền thân của tiền giấy"
+        },
+        {
+          "term": "Chữ Tín",
+          "pronunciation": "Chữ Tín",
+          "meaning": "Lời hứa giữ trọn niềm tin, nền móng của mọi giao dịch"
+        },
+        {
+          "term": "Vốn – Doanh thu – Lãi – Lỗ",
+          "pronunciation": "Vốn – Doanh thu – Lãi – Lỗ",
+          "meaning": "Bốn khái niệm cốt lõi trong sổ thu chi minh bạch (Chương 10)"
+        }
+      ]
+    },
+    "quyen-3": {
+      "culturalSpirit": "Quyển III hoàn thiện vòng tròn học tập của Block Tiền tệ bằng sự chánh niệm trong hành động, công bằng trong định giá, trí tuệ trong sử dụng tiền và niềm vui cộng đồng. Nếu Quyển I hỏi \"Tiền từ đâu ra?\", Quyển II hỏi \"Tiền vận hành bằng gì?\", thì Quyển III trả lời câu hỏi sâu nhất: \"Ta sống với đồng tiền như thế nào cho bình an và tử tế?\" Từ câu chuyện người chăn cừu đi qua sa mạc trong Chương 11, tấm bảng giá một con số không nói thách ở Chương 12, ba chiếc hũ gốm Thanh Hà bên dòng sông Thu ở Chương 13, buổi chạy thử chỉn chu ở Chương 14 cho tới ngày hội Phiên chợ Thu Bồn ở Chương 15, mọi kiến thức toán học và đạo đức đều kết tinh thành nếp sống.",
+      "storytellingRhythm": "Giữ nhịp kể điềm tĩnh, sáng rõ và ấm áp tình người; chậm ở những đoạn đối thoại triết lý đời thường của Bác Hai (\"Khi ta ăn thì ta chỉ ăn...\", \"Tiền cũng giống như nước sông Thu...\"). Ở Chương 15, khi ngân lên bài thơ 12 câu của cả Block, đọc với nhịp thơ đều, trang trọng mà vui tươi, để người nghe cảm nhận toàn bộ hành trình 15 ngày hội tụ lại trong giây phút mở chợ đón mẹ cha.",
+      "ageMetaphor": "Trẻ hiểu rằng tiền không phải thứ để cất giữ ích kỷ như ao tù, cũng không phải thứ để vội vàng chạy theo mà đánh mất sự hiện diện; tiền là dòng nước nuôi sống công việc, giữ lại phần dự phòng và tưới mát cho cộng đồng qua sự sẻ chia. Trong lớp học thực tế, giáo viên có thể thay tên \"Phiên chợ Thu Bồn\" bằng tên phiên chợ của lớp/trường mình khi kể trực tiếp.",
+      "pronunciations": [
+        {
+          "term": "Chánh niệm",
+          "pronunciation": "Chánh niệm",
+          "meaning": "Làm việc gì trọn vẹn với việc đó, không gấp, không ẩu (Chương 11)"
+        },
+        {
+          "term": "Một con số rõ ràng",
+          "pronunciation": "Một con số rõ ràng",
+          "meaning": "Niêm yết giá minh bạch, không nói thách, không phân biệt hai giá (Chương 12)"
+        },
+        {
+          "term": "Ba chiếc hũ gốm",
+          "pronunciation": "Tiêu dùng – Để dành – Sẻ chia",
+          "meaning": "Ba dòng chảy lành mạnh của đồng tiền (Chương 13)"
+        },
+        {
+          "term": "Phiên chợ Thu Bồn",
+          "pronunciation": "Phiên chợ Thu Bồn",
+          "meaning": "Ngày hội phiên chợ cuối block đón cha mẹ và xóm làng (Chương 15)"
+        }
+      ]
+    }
+  },
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "quyen-1-tu-doi-ban-tay-den-dong-xu-tron",
+      "title": "Quyển I: Từ Đôi Bàn Tay Đến Đồng Xu Tròn",
+      "subtitle": "Tuần 1 (Ngày 1–5) — Lao động, Vật đổi vật, Muối đại ngàn và Đồng xu Trời tròn Đất vuông",
+      "isEpilogue": false,
+      "illustrationStyle": "beeswax_crayon_and_wet_on_wet_watercolor",
+      "totalChapters": 5,
+      "level0File": "level-0-context/book-1-tu-doi-ban-tay-den-dong-xu-tron.md",
+      "level1File": "level-1-full-text/book-1-tu-doi-ban-tay-den-dong-xu-tron.md",
+      "level2File": "level-2-detailed-outline/book-1-tu-doi-ban-tay-den-dong-xu-tron.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "quyen-2-chu-tin-ben-faifo-va-hom-tien",
+      "title": "Quyển II: Chữ Tín Bến Faifo Và Bài Học Trong Hòm Tiền",
+      "subtitle": "Tuần 2 (Ngày 6–10) — Thương cảng Hội An, Cây Khế, Giấy hẹn, Lai Viễn Kiều và Sổ thu chi",
+      "isEpilogue": false,
+      "illustrationStyle": "beeswax_crayon_and_wet_on_wet_watercolor",
+      "totalChapters": 5,
+      "level0File": "level-0-context/book-2-chu-tin-ben-faifo-va-hom-tien.md",
+      "level1File": "level-1-full-text/book-2-chu-tin-ben-faifo-va-hom-tien.md",
+      "level2File": "level-2-detailed-outline/book-2-chu-tin-ben-faifo-va-hom-tien.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "quyen-3-buon-ban-chanh-niem-va-phien-cho-song-thu",
+      "title": "Quyển III: Buôn Bán Chánh Niệm Và Phiên Chợ Sông Thu",
+      "subtitle": "Tuần 3 (Ngày 11–15) — Chánh niệm, Bảng giá rõ ràng, Ba hũ gốm và Phiên chợ đón mẹ cha",
+      "isEpilogue": false,
+      "illustrationStyle": "beeswax_crayon_and_wet_on_wet_watercolor",
+      "totalChapters": 5,
+      "level0File": "level-0-context/book-3-buon-ban-chanh-niem-va-phien-cho-song-thu.md",
+      "level1File": "level-1-full-text/book-3-buon-ban-chanh-niem-va-phien-cho-song-thu.md",
+      "level2File": "level-2-detailed-outline/book-3-buon-ban-chanh-niem-va-phien-cho-song-thu.md"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "tranh-01",
+      "number": 1,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 1 (Ngày 1)",
+      "title": "Đảo Hoang Đỏ Nắng Và Dây Dưa Của Mai An Tiêm",
+      "image": "assets/images/tranh-01-dao-hoang-mai-an-tiem.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-02",
+      "number": 2,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 2 (Ngày 2)",
+      "title": "Vòng Trao Đổi Bình Gốm – Tơ Lụa – Rau Xanh Và Thuyền Chử Đồng Tử",
+      "image": "assets/images/tranh-02-vong-trao-doi-gom-lua-rau.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-03",
+      "number": 3,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 3 (Ngày 3)",
+      "title": "Chiếc Rương Gỗ Nặng Giữa Ba Gian Hàng Chợ Sông",
+      "image": "assets/images/tranh-03-chiec-ruong-nang-cho-song.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-04",
+      "number": 4,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 4 (Ngày 4)",
+      "title": "Gùi Muối Trắng Lấp Lánh Dưới Nắng Đại Ngàn Tây Nguyên",
+      "image": "assets/images/tranh-04-gui-muoi-dai-ngan.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-05",
+      "number": 5,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 5 (Ngày 5)",
+      "title": "Đồng Xu Trời Tròn Đất Vuông Và Nén Bạc Thỏi Vàng",
+      "image": "assets/images/tranh-05-dong-xu-troi-tron-dat-vuong.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-06",
+      "number": 6,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 6 (Ngày 6)",
+      "title": "Bến Faifo Đèn Lồng Và Cây Khế Túi Ba Gang",
+      "image": "assets/images/tranh-06-ben-faifo-cay-khe.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-07",
+      "number": 7,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 7 (Ngày 7)",
+      "title": "Chiếc Thuyền Nhẹ Lướt Sóng Nhờ Tờ Giấy Hẹn Đóng Triện Chữ Tín",
+      "image": "assets/images/tranh-07-to-giay-hen-chu-tin.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-08",
+      "number": 8,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 8 (Ngày 8)",
+      "title": "Lai Viễn Kiều Soi Bóng Nước Và Tờ Tiền Xanh Hai Mươi Nghìn",
+      "image": "assets/images/tranh-08-lai-vien-kieu-to-tien-xanh.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-09",
+      "number": 9,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 9 (Ngày 9)",
+      "title": "Quán Nước Nhỏ Đầu Ngõ Và Bàn Tay Đếm Tiền Thối Tròn Chục",
+      "image": "assets/images/tranh-09-quan-nuoc-dem-tien-thoi.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-10",
+      "number": 10,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 10 (Ngày 10)",
+      "title": "Hòm Tiền Gỗ Mở Nắp Bên Cuốn Sổ Thu Chi Minh Bạch",
+      "image": "assets/images/tranh-10-hom-tien-so-thu-chi.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-11",
+      "number": 11,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 11 (Ngày 11)",
+      "title": "Chén Trà Ấm Đêm Hội Và Chàng Lữ Khách Đi Qua Biển Cát",
+      "image": "assets/images/tranh-11-chanh-niem-bien-cat.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-12",
+      "number": 12,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 12 (Ngày 12)",
+      "title": "Tấm Bảng Giá Gỗ Một Con Số Rõ Ràng Giữa Phố Cổ",
+      "image": "assets/images/tranh-12-bang-gia-mot-con-so.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-13",
+      "number": 13,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 13 (Ngày 13)",
+      "title": "Ba Chiếc Hũ Gốm Thanh Hà Bên Dòng Nước Sông Thu",
+      "image": "assets/images/tranh-13-ba-hu-gom-song-thu.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-14",
+      "number": 14,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 14 (Ngày 14)",
+      "title": "Buổi Chạy Thử Rộn Ràng Trước Ngày Hội Bến Sông",
+      "image": "assets/images/tranh-14-chay-thu-truoc-ngay-hoi.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-15",
+      "number": 15,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 15 (Ngày 15)",
+      "title": "Phiên Chợ Thu Bồn Rực Nắng Đón Mẹ Cha",
+      "image": "assets/images/tranh-15-phien-cho-thu-bon.png",
+      "imageGenerated": false
+    }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "globalNumber": 1,
+      "bookId": "quyen-1",
+      "chapterNumber": 1,
+      "section": "Quyển I: Từ Đôi Bàn Tay Đến Đồng Xu Tròn",
+      "title": "Xưởng Nhỏ Bên Sông Và Hòn Đảo Của Mai An Tiêm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/tranh-01-dao-hoang-mai-an-tiem.png",
+      "summaryPoints": [
+        "Ngày đầu học việc tại xưởng mộc Bác Hai bên sông Thu Bồn, An đẩy bào gỗ trầy tay và nản lòng.",
+        "Bác Hai kể chuyện hoàng tử Mai An Tiêm cùng gia đình và gia nhân bị đày ra đảo hoang, hòa giải vài va chạm nhỏ để chung sống hòa thuận cùng cư dân bản địa.",
+        "Cư dân bản địa đổi giống dưa mọc ven bãi cát; An Tiêm vẫn tự lao động tay chân cùng mọi người trồng nên mùa dưa đỏ ngọt.",
+        "Khẩu hiệu khắc ghi: \"Bàn tay ta làm nên tất cả / Có sức người, sỏi đá cũng thành cơm.\""
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "globalNumber": 2,
+      "bookId": "quyen-1",
+      "chapterNumber": 2,
+      "section": "Quyển I: Từ Đôi Bàn Tay Đến Đồng Xu Tròn",
+      "title": "Chiếc Bình Gốm Đổi Bó Rau Và Bến Chợ Chử Đồng Tử",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/tranh-02-vong-trao-doi-gom-lua-rau.png",
+      "summaryPoints": [
+        "An ôm chiếc bình gốm Thanh Hà ra bến chợ sáng đổi lấy rau cải, bí đỏ cho bữa trưa (vật đổi vật).",
+        "Bác Hai đặt câu hỏi về việc người thợ gốm, cô thợ dệt và bác thợ mộc chuyên tâm từng nghề để giúp nhau sống tốt hơn.",
+        "Kể tiếp Mai An Tiêm thả dưa lễ hội mùa màng, đổi giống dưa lấy thuyền buôn của một vị quận chúa đảo quốc kinh thương, mở đường buôn bán và được Vua Hùng tha tội.",
+        "Liên hệ khu chợ bến sông của Chử Đồng Tử – Tiên Dung (\"Người thợ góp công, bến sông thành chợ\")."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "globalNumber": 3,
+      "bookId": "quyen-1",
+      "chapterNumber": 3,
+      "section": "Quyển I: Từ Đôi Bàn Tay Đến Đồng Xu Tròn",
+      "title": "Chiếc Rương Nặng Ở Phiên Chợ Đổi Gạo",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/tranh-03-chiec-ruong-nang-cho-song.png",
+      "summaryPoints": [
+        "An và Bác Hai khiêng chiếc rương gỗ mít to nặng ra chợ đổi gạo nhưng cô bán gạo chỉ cần dao bếp.",
+        "Khiêng sang lò rèn thì chú thợ rèn chỉ cần bình gốm; sang hàng gốm thì phú ông chỉ cần chiếc rương nhỏ có khóa để đựng \"tiền\".",
+        "Hai bác cháu đúc kết ba nỗi khó của vật đổi vật: cồng kềnh, lệch nhu cầu, khó chia nhỏ và khó bảo quản.",
+        "Kết chương với câu hỏi treo: thứ \"tiền\" phú ông đựng trong rương nhỏ để đi buôn trên đại ngàn là gì?"
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-04",
+      "globalNumber": 4,
+      "bookId": "quyen-1",
+      "chapterNumber": 4,
+      "section": "Quyển I: Từ Đôi Bàn Tay Đến Đồng Xu Tròn",
+      "title": "Hạt Muối Lên Đại Ngàn",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/tranh-04-gui-muoi-dai-ngan.png",
+      "summaryPoints": [
+        "Giao rương nhỏ xong (phú ông nhờ người làm đổi sẵn gạo mang về xưởng Bác Hai), An và Bác Hai theo đoàn buôn gùi hàng vượt dốc suốt ba ngày lên buôn làng Tây Nguyên đổi thổ cẩm, mật ong, quế, thảo dược.",
+        "Rương và gùi mở ra toàn muối trắng — bà con trong buôn đón nhận quý như báu vật.",
+        "Già làng và Bác Hai giải thích tầm quan trọng sinh tồn của muối: giữ khỏe thần kinh – tiêu hóa, bảo quản thịt cá suốt mùa mưa rừng, công phu phơi muối biển, gọn nhẹ và dễ chia nhỏ.",
+        "Nhắc chuyện tiền lương bằng muối thời La Mã cổ đại (salarium → salary)."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-05",
+      "globalNumber": 5,
+      "bookId": "quyen-1",
+      "chapterNumber": 5,
+      "section": "Quyển I: Từ Đôi Bàn Tay Đến Đồng Xu Tròn",
+      "title": "Đồng Xu Trời Tròn Đất Vuông",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/tranh-05-dong-xu-troi-tron-dat-vuong.png",
+      "summaryPoints": [
+        "Đường về gặp mưa rừng khiến An nhận ra muối sẽ tan nếu ướt, vỏ ốc dễ vỡ, dao nặng nguy hiểm, thóc gạo dễ mối mọt.",
+        "Ông phú ông mở túi lấy những đồng xu tròn lỗ vuông nhà vua mới đúc ban hành cùng nén bạc nhỏ; Bác Hai giải thích biểu tượng Trời tròn, Đất vuông và cách xâu chuỗi mang đi xa.",
+        "Đúc kết bốn phẩm chất của đồng tiền tốt: bền bỉ, gọn nhẹ, dễ chia nhỏ và được mọi người tin cậy."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-06",
+      "globalNumber": 6,
+      "bookId": "quyen-2",
+      "chapterNumber": 6,
+      "section": "Quyển II: Chữ Tín Bến Faifo Và Bài Học Trong Hòm Tiền",
+      "title": "Bến Faifo, Kẻ Gian Thương Và Cây Khế Túi Ba Gang",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/tranh-06-ben-faifo-cay-khe.png",
+      "summaryPoints": [
+        "Hai bác cháu xuôi ghe giao gỗ tại thương cảng Hội An (bến Faifo thế kỷ XVI–XIX) sầm uất thuyền buồm.",
+        "An chứng kiến kẻ gian thương dùng cân đòn đục đáy đổ thêm chì nặng và giấu khoanh gỗ trong xâu tiền lừa bác nông dân bán tiêu, bị cụ già coi bến phát hiện.",
+        "Đêm về xưởng, Bác Hai kể Sự tích Cây Khế với bài học \"Biết đủ thì nhẹ cánh / Tham lam thì đắm thuyền.\""
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-07",
+      "globalNumber": 7,
+      "bookId": "quyen-2",
+      "chapterNumber": 7,
+      "section": "Quyển II: Chữ Tín Bến Faifo Và Bài Học Trong Hòm Tiền",
+      "title": "Tờ Giấy Hẹn Và Sức Nặng Của Chữ Tín",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/tranh-07-to-giay-hen-chu-tin.png",
+      "summaryPoints": [
+        "Một chủ thuyền buôn chở mười rương tiền đồng đi kinh đô khiến thuyền khẳm sát mép nước, dễ chìm và sợ cướp biển.",
+        "Vị thương nhân uy tín nhất bến Faifo nhận giữ kho tiền và viết tờ giấy hẹn bằng giấy dó đóng dấu triện son, hẹn trả đủ tại cửa hiệu ngoài kinh đô.",
+        "Con thuyền nhẹ tênh vượt sóng an toàn và mua đầy hàng hóa trở về; Bác Hai giải thích sức mạnh biến tờ giấy mỏng đổi được gạo nằm ở chữ \"Tín\"."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-08",
+      "globalNumber": 8,
+      "bookId": "quyen-2",
+      "chapterNumber": 8,
+      "section": "Quyển II: Chữ Tín Bến Faifo Và Bài Học Trong Hòm Tiền",
+      "title": "Lai Viễn Kiều Và Những Miền Đất Trên Tờ Tiền Việt",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/tranh-08-lai-vien-kieu-to-tien-xanh.png",
+      "summaryPoints": [
+        "Bác Hai đưa An đi qua Lai Viễn Kiều (Chùa Cầu Hội An), chiết tự ba chữ Lai (đến) – Viễn (xa) – Kiều (cầu) trên tờ 20.000đ màu xanh, nối nhịp cầu xưa và nay.",
+        "Hai bác cháu ngồi trên bậc thềm đá mở lần lượt đủ bộ 9 tờ tiền Việt: 1k (voi Tây Nguyên), 2k (xưởng dệt), 5k (thủy điện Trị An), 10k (giàn khoan Bạch Hổ), 20k (Chùa Cầu), 50k (Phu Văn Lâu & Nghênh Lương Đình Huế), 100k (Quốc Tử Giám), 200k (Vịnh Hạ Long), 500k (Làng Sen).",
+        "An háo hức xin Bác Hai ngày mai mở quán nước nhỏ để tự thực hành buôn bán."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-09",
+      "globalNumber": 9,
+      "bookId": "quyen-2",
+      "chapterNumber": 9,
+      "section": "Quyển II: Chữ Tín Bến Faifo Và Bài Học Trong Hòm Tiền",
+      "title": "Quán Nước Nhỏ Và Cách Đếm Tiền Thối",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/tranh-09-quan-nuoc-dem-tien-thoi.png",
+      "summaryPoints": [
+        "Bác Hai và An mở quán nước mát đầu ngõ xưởng mộc bán ly nước giá 15.000đ; lúc đầu đông khách An tính nhẩm sai và lúng túng.",
+        "Bác Hai nhắc quy tắc đặt phép cộng hàng dọc thẳng cột từ hàng nhỏ đến hàng lớn.",
+        "Bác Hai dạy kỹ thuật thối tiền bằng cách đếm tiến từ giá món hàng lên cho tròn chục và đếm to cho khách cùng nghe (15k + 5k = 20k, + 10k = 30k, + 20k = 50k).",
+        "Khách hàng khen ngợi, An tự tin đứng quầy suốt buổi trưa."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-10",
+      "globalNumber": 10,
+      "bookId": "quyen-2",
+      "chapterNumber": 10,
+      "section": "Quyển II: Chữ Tín Bến Faifo Và Bài Học Trong Hòm Tiền",
+      "title": "Hòm Tiền Nặng Tay Nhưng Sao Lại Lỗ?",
+      "isEpilogue": false,
+      "illustrationId": "tranh-10",
+      "image": "assets/images/tranh-10-hom-tien-so-thu-chi.png",
+      "summaryPoints": [
+        "Chiều về, An vui mừng khoe hòm tiền đầy 280.000đ doanh thu từ buổi bán hàng.",
+        "Bác Hai cùng An cộng lại toàn bộ tiền vốn mua chanh, đường phèn, mật ong, trà, kẹo, đá lạnh, củi đun và ly sứt mẻ hết 300.000đ, hóa ra bị lỗ 20.000đ.",
+        "An buồn thiu rồi được Bác Hai an ủi, hướng dẫn kẻ cuốn sổ thu chi minh bạch hai cột Thu – Chi.",
+        "An hiểu rõ bốn khái niệm nền tảng: Vốn – Doanh thu – Lãi – Lỗ."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-11",
+      "globalNumber": 11,
+      "bookId": "quyen-3",
+      "chapterNumber": 11,
+      "section": "Quyển III: Buôn Bán Chánh Niệm Và Phiên Chợ Sông Thu",
+      "title": "Hội Cuối Năm Và Bàn Tay Chánh Niệm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-11",
+      "image": "assets/images/tranh-11-chanh-niem-bien-cat.png",
+      "summaryPoints": [
+        "Đêm hội hoa đăng dịp cuối năm ở bến phố đông khách, An ham bán nhanh nên làm gấp, làm ẩu, đổ nước và suýt thối nhầm tiền.",
+        "Bác Hai treo bảng xin chờ một nhịp, rót chén trà ấm cho An và kể chuyện chàng trai trẻ băng qua sa mạc giữ lòng bình tĩnh.",
+        "Thấm câu \"Khi ta ăn thì ta chỉ ăn; khi ta đi trên sa mạc thì chỉ đi trên sa mạc; khi ta làm việc thì chỉ làm việc\", An trở lại quầy với đôi tay chánh niệm, làm đâu chắc đó."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-12",
+      "globalNumber": 12,
+      "bookId": "quyen-3",
+      "chapterNumber": 12,
+      "section": "Quyển III: Buôn Bán Chánh Niệm Và Phiên Chợ Sông Thu",
+      "title": "Tấm Bảng Giá Một Con Số Rõ Ràng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-12",
+      "image": "assets/images/tranh-12-bang-gia-mot-con-so.png",
+      "summaryPoints": [
+        "An và Bác Hai làm bảng giá gỗ nâu chữ trắng cho phiên chợ dựa trên ba yếu tố: chi phí nguyên liệu, thời gian công sức và sức mua của bà con.",
+        "Cả hai thống nhất ghi một con số rõ ràng, không nói thách (10.000đ, 15.000đ, 20.000đ, 30.000đ).",
+        "An hỏi về chuyện nhiều hàng quán ở Hội An bán \"hai giá\" cho dân địa phương và du khách; Bác Hai liên hệ cầu Lai Viễn Kiều để phân tích tác hại làm mẻ chữ Tín."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-13",
+      "globalNumber": 13,
+      "bookId": "quyen-3",
+      "chapterNumber": 13,
+      "section": "Quyển III: Buôn Bán Chánh Niệm Và Phiên Chợ Sông Thu",
+      "title": "Ba Chiếc Hũ Gốm Và Dòng Nước Sông Thu",
+      "isEpilogue": false,
+      "illustrationId": "tranh-13",
+      "image": "assets/images/tranh-13-ba-hu-gom-song-thu.png",
+      "summaryPoints": [
+        "Bác Hai mang về ba chiếc hũ gốm Thanh Hà đặt trên kệ xưởng, dán nhãn Tiêu dùng – Để dành – Sẻ chia.",
+        "Ngồi bên bến sông nhìn dòng nước chảy hiền hòa đối lập với vũng ao tù đục ngầu, Bác Hai giảng: \"Tiền cũng giống như nước sông Thu, chỉ chảy thông và giữ lại phù sa thì đất mới tốt; giữ khư khư như ao tù thì nước sẽ đục.\"",
+        "Hai bác cháu thực hành chia 120.000đ tiền lãi vào ba hũ (60.000đ Tiêu dùng, 40.000đ Để dành, 20.000đ Sẻ chia) cân bằng cả ba dòng chảy."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-14",
+      "globalNumber": 14,
+      "bookId": "quyen-3",
+      "chapterNumber": 14,
+      "section": "Quyển III: Buôn Bán Chánh Niệm Và Phiên Chợ Sông Thu",
+      "title": "Buổi Chạy Thử Trước Ngày Hội",
+      "isEpilogue": false,
+      "illustrationId": "tranh-14",
+      "image": "assets/images/tranh-14-chay-thu-truoc-ngay-hoi.png",
+      "summaryPoints": [
+        "Chiều trước ngày hội, Bác Hai cùng An và các bạn nhỏ hàng xóm (Minh, Hoa, Tí) tổ chức buổi chạy thử trước khi mở phiên chợ.",
+        "Cả nhóm kiểm tra kỹ bốn phần: tiền lẻ thối lại, hàng hóa, sổ thu chi và bảng giá; đồng thời chia nhóm vận hành đón khách, trao hàng và thu tiền – ghi sổ.",
+        "Qua ba lượt đóng vai thử nghiệm với Bác Hai, nhóm nhỏ sửa dứt điểm các sơ sót nhỏ và tự tin sẵn sàng cho ngày hội."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-15",
+      "globalNumber": 15,
+      "bookId": "quyen-3",
+      "chapterNumber": 15,
+      "section": "Quyển III: Buôn Bán Chánh Niệm Và Phiên Chợ Sông Thu",
+      "title": "Phiên Chợ Thu Bồn — Tiền Đi Nuôi Sống, Đượm Tình Chúng Ta",
+      "isEpilogue": false,
+      "illustrationId": "tranh-15",
+      "image": "assets/images/tranh-15-phien-cho-thu-bon.png",
+      "summaryPoints": [
+        "Sáng ngày thứ mười lăm, Phiên chợ Thu Bồn rực nắng khai hội đón cha mẹ và bà con khắp xóm làng.",
+        "An cùng các bạn vận hành quầy hàng chánh niệm, một giá rõ ràng, đếm tiền thối rành rọt được cha mẹ và khách phương xa khen ngợi.",
+        "Cuối buổi, nhóm nhỏ cộng sổ thu chi khớp từng đồng, hoàn vốn và chia tiền lãi vào ba chiếc hũ gốm Tiêu dùng – Để dành – Sẻ chia.",
+        "Cả vòng tròn cha mẹ, thầy trò và bạn nhỏ cùng ngân vang bài thơ 12 câu khép lại trọn vẹn hành trình 15 ngày bên bến sông Thu."
+      ]
+    }
+  ]
+}

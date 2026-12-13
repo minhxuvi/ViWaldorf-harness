@@ -59,6 +59,7 @@ import {
   GENESIS_REPO_URL,
   GENESIS_STORY_ID,
   LOCAL_REPO_API_BASE_URL,
+  MONEY_STORY_ID,
   REPO_SYNC_TTL_MS,
   VIET3_STORY_ID,
   WALDORF3_STORY_ID,
@@ -181,9 +182,9 @@ test("Minimal UI shell exposes compact practice controls and expandable utility 
   }
 });
 
-test("Default seed includes all 7 Waldorf stories in ascending age order with Đẻ Đất Đẻ Nước preserved", () => {
+test("Default seed includes all 8 Waldorf stories in ascending age order with Đẻ Đất Đẻ Nước preserved", () => {
   const seed = getSeedData();
-  assert.equal(seed.stories.length, 7, "Library must contain all 7 enabled stories");
+  assert.equal(seed.stories.length, 8, "Library must contain all 8 enabled stories");
   assert.deepEqual(
     seed.stories.map((s) => s.id),
     [
@@ -191,6 +192,7 @@ test("Default seed includes all 7 Waldorf stories in ascending age order with Đ
       WALDORF3_STORY_ID,
       "story-tinh-linh-re-cay",
       "story-doi-song-loai-ong",
+      MONEY_STORY_ID,
       EARTH_STORY_ID,
       GENESIS_STORY_ID,
       "story-thanh-tich-va-hiep-si",
@@ -225,6 +227,15 @@ test("Default seed includes all 7 Waldorf stories in ascending age order with Đ
   assert.equal(bees.books?.length, 2);
   assert.equal(bees.scenes.length, 52);
   assert.equal(bees.illustrations.filter((il) => il.imageGenerated).length, 0);
+
+  const money = seed.stories.find((story) => story.id === MONEY_STORY_ID);
+  assert.ok(money);
+  assert.equal(money.targetAge, "8–10 tuổi");
+  assert.equal(money.books?.length, 3);
+  assert.equal(money.scenes.length, 15);
+  assert.equal(money.illustrations.length, 15);
+  assert.equal(money.illustrations.filter((il) => il.imageGenerated).length, 0);
+  assert.equal(money.soul.ancientBooks?.length, 2);
 
   const saints = seed.stories.find((story) => story.id === "story-thanh-tich-va-hiep-si");
   assert.ok(saints);
@@ -1768,4 +1779,57 @@ test("Mobile header and navigation controls prevent horizontal overflow on narro
       audioSource.includes("flex-1 min-w-0"),
     "StoryAudioPlayer main bar and center progress capsule must constrain width with min-w-0"
   );
+});
+
+test("Money Block story repository parses cleanly across Levels 0-3 when present locally", () => {
+  const repoDir = getLocalStoryRepoDir("money");
+  const indexPath = path.join(repoDir, "locales", "vi", "story-index.json");
+  if (!fs.existsSync(indexPath)) {
+    return;
+  }
+
+  const indexData = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  assert.equal(indexData.books.length, 3);
+  assert.equal(indexData.chapters.length, 15);
+  assert.equal(indexData.illustrations.length, 15);
+  assert.equal(indexData.levels[0].ancient_books.length, 2);
+
+  const level3Path = path.join(repoDir, "locales", "vi", indexData.levels[3].file);
+  const level3Map = parseLevel3Markdown(fs.readFileSync(level3Path, "utf8"));
+
+  for (const bk of indexData.books) {
+    const level0Md = fs.readFileSync(path.join(repoDir, "locales", "vi", bk.level_0_file), "utf8");
+    const soul = parseLevel0BookMarkdown(level0Md, "vi");
+    assert.ok(soul.culturalSpirit.length > 20, `money ${bk.id} missing culturalSpirit`);
+    assert.ok(soul.storytellingRhythm.length > 20, `money ${bk.id} missing storytellingRhythm`);
+    assert.ok(soul.ageMetaphor.length > 20, `money ${bk.id} missing ageMetaphor`);
+    assert.ok(soul.pronunciations.length >= 4, `money ${bk.id} missing pronunciation table`);
+
+    const parsedL1 = parseLevel1Markdown(
+      fs.readFileSync(path.join(repoDir, "locales", "vi", bk.level_1_file), "utf8"),
+      "vi"
+    );
+    const parsedL2 = parseLevel2Markdown(
+      fs.readFileSync(path.join(repoDir, "locales", "vi", bk.level_2_file), "utf8"),
+      "vi"
+    );
+
+    const bookChapters = indexData.chapters.filter((ch: { book_id: string }) => ch.book_id === bk.id);
+    assert.equal(bookChapters.length, bk.total_chapters);
+
+    for (const ch of bookChapters) {
+      const l1 = parsedL1[ch.chapter_number];
+      assert.ok(l1, `money ${ch.id} missing Level 1`);
+      assert.ok(l1.passage.length > 3000, `money ${ch.id} passage too short`);
+      assert.ok(l1.voiceNote.length > 30, `money ${ch.id} missing vocal note`);
+
+      const l2 = parsedL2[ch.chapter_number];
+      assert.ok(l2, `money ${ch.id} missing Level 2`);
+      assert.ok(l2.characters.length > 0, `money ${ch.id} missing characters`);
+      assert.ok(l2.beats.length >= 3, `money ${ch.id} missing beats`);
+
+      const l3Points = level3Map[ch.id];
+      assert.ok(Array.isArray(l3Points) && l3Points.length >= 3, `money ${ch.id} missing Level 3`);
+    }
+  }
 });

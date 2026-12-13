@@ -8,6 +8,7 @@ import {
   EARTH_STORY_ID,
   GENESIS_STORY_ID,
   GNOMES_STORY_ID,
+  MONEY_STORY_ID,
   SAINTS_STORY_ID,
   VIET3_STORY_ID,
   WALDORF3_STORY_ID,
@@ -45,13 +46,14 @@ test("isValidAgeFilterId validates exact child-age filter options", () => {
   assert.equal(isValidAgeFilterId(7), false);
 });
 
-test("filterStoriesByAge filters all 7 stories accurately and preserves ascending age order across vi/en/zh", () => {
+test("filterStoriesByAge filters all 8 stories accurately and preserves ascending age order across vi/en/zh", () => {
   const expectedByAge: Record<string, string[]> = {
     all: [
       VIET3_STORY_ID,
       WALDORF3_STORY_ID,
       GNOMES_STORY_ID,
       BEES_STORY_ID,
+      MONEY_STORY_ID,
       EARTH_STORY_ID,
       GENESIS_STORY_ID,
       SAINTS_STORY_ID,
@@ -61,9 +63,9 @@ test("filterStoriesByAge filters all 7 stories accurately and preserves ascendin
     "5": [GNOMES_STORY_ID],
     "6": [GNOMES_STORY_ID, BEES_STORY_ID],
     "7": [GNOMES_STORY_ID, BEES_STORY_ID],
-    "8": [GNOMES_STORY_ID, BEES_STORY_ID, SAINTS_STORY_ID],
-    "9": [BEES_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, SAINTS_STORY_ID],
-    "10": [BEES_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, SAINTS_STORY_ID],
+    "8": [GNOMES_STORY_ID, BEES_STORY_ID, MONEY_STORY_ID, SAINTS_STORY_ID],
+    "9": [BEES_STORY_ID, MONEY_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, SAINTS_STORY_ID],
+    "10": [BEES_STORY_ID, MONEY_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, SAINTS_STORY_ID],
     "11-13": [SAINTS_STORY_ID],
   };
 

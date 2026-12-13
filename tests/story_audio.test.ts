@@ -104,6 +104,7 @@ test("storyAudio resolves manifest candidates and tracks safely for both epics",
   assert.equal(getStoryAudioSlug("story-tinh-linh-re-cay"), "tinh-linh-re-cay");
   assert.equal(getStoryAudioSlug("story-vong-tay-que-nha"), "vong-tay-que-nha");
   assert.equal(getStoryAudioSlug("story-ngoi-sao-trong-trai-tao"), "ngoi-sao-trong-trai-tao");
+  assert.equal(getStoryAudioSlug("story-dong-chay-dong-tien"), "dong-chay-dong-tien");
 
   const saintsLocal = getAudioManifestCandidates("story-thanh-tich-va-hiep-si", "vi", {
     isLocalhost: true,
