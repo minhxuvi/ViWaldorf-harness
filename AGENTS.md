@@ -2,9 +2,9 @@
 
 - **NEVER SELF-EDIT `DAO.md`.**
 - **Difficult choices do not require asking the user; decide autonomously based on the ethos in `DAO.md`.**
-- **Default Commit, Push & Deploy Policy**: Unless the user explicitly asks to keep changes local or draft-only, every completed change must by default:
+- **Default Commit, Push & Deploy Policy**: Only auto-commit, push to `origin/main` (triggering automatic Vercel production deployment to `https://waldorf.xuvi.vn`), and verify live when the user directly assigns a release/feature task scoped solely to `viwaldorf-harness` — **NOT** during multi-repo architecture coordination from `/Users/nucnic/Projects` or when asked to keep changes local/draft-only:
   1. Pass local verification (`npx tsc --noEmit`, `npm test`, `npm run build`).
-  2. Commit only whitelisted files and push to `origin/main` (triggering automatic Vercel production deployment to `https://waldorf.xuvi.vn`).
+  2. When production release is authorized, commit only whitelisted files and push to `origin/main`.
   3. Verify the Vercel deployment completes (`gh api repos/minhxuvi/viwaldorf-harness/commits/<sha>/status` until `Vercel` is `success`) and verify the live site at `https://waldorf.xuvi.vn` (HTTP 200 and affected route/UI) before reporting done. Report any deployment failure or unverified step explicitly.
 
 ---
@@ -13,7 +13,7 @@
 
 - **Position in XuVi Ecosystem** (see `../AGENTS.md` and `../README.md`): ViWaldorf (`waldorf.xuvi.vn`) is the story-based pedagogy space orbiting the stories at `https://xuvi.vn`. Classic Waldorf storytelling cycles (such as *From Genesis to Nativity*) remain supported, while **Vietnamese indigenous stories** (*Đẻ Đất Đẻ Nước*, and upcoming *Lĩnh Nam chích quái* / *Việt Huyền Sử Ký* from `../Stories/`) are the primary priority.
 - **Philosophical Alignment (`minhxuvi/Đạo.md`)**: `DAO.md` is the immutable operational charter for ViWaldorf, aligned in spirit with `../minhxuvi/Đạo.md`. When working inside `viwaldorf-harness`, **`../minhxuvi/` is strictly read-only** — never write to it or expose private/student data or the acronym meaning of "XuVi" in this public repository.
-- **Local Story Repositories**: `../Stories/de-dat-de-nuoc` and `../Stories/from-genesis-to-nativity` (with automatic fallback to `../<slug>` if configured).
+- **Local Story Repositories**: 8 enabled 5-level story collections registered in `lib/storyRegistry.ts` (`../Stories/vong-tay-que-nha`, `../Stories/ngoi-sao-trong-trai-tao`, `../Stories/tinh-linh-re-cay`, `../Stories/doi-song-loai-ong`, `../Stories/dong-chay-dong-tien`, `../Stories/de-dat-de-nuoc`, `../Stories/from-genesis-to-nativity`, `../Stories/thanh-tich-va-hiep-si`, with automatic fallback to `../<slug>` if configured).
 
 ---
 

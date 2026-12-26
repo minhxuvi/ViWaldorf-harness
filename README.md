@@ -1,6 +1,10 @@
 # ViWaldorf — Ứng dụng Luyện Kể Chuyện Sư Phạm (Zero-AI)
 
-> **Mục tiêu cốt lõi:** Ứng dụng web gọn nhẹ, không AI, phục vụ phương pháp giáo dục dựa trên chuỗi câu chuyện trong hệ sinh thái [`xuvi.vn`](https://xuvi.vn). Các bộ truyện bản địa Việt luôn giữ vai trò trọng tâm nhất (mở đầu bằng **Đẻ Đất Đẻ Nước**: 6 Hồi · 28 Chương, nguồn `xuvivn/de-dat-de-nuoc`, lộ trình mở rộng sang *Lĩnh Nam chích quái* và *Việt Huyền Sử Ký*), đồng thời vẫn trân trọng giữ các bộ truyện kinh điển gốc của giáo dục Waldorf cổ điển (**Từ Sáng Thế Đến Giáng Sinh**: 5 Quyển · 180 Chương · 28 Tranh, nguồn `xuvivn/from-genesis-to-nativity`). Ứng dụng hỗ trợ **4 cấp độ luyện kể (Level 1–4)**, mục đọc bối cảnh & cổ thư, xuất bản PDF toàn văn, ghi nhớ tiến độ, thu âm/nghe lại cục bộ và góp ý cộng đồng. Được dẫn đường bởi [DAO.md](DAO.md) và tinh thần chung tại [`../minhxuvi/Đạo.md`](../minhxuvi/%C4%90%E1%BA%A1o.md).
+> **Mục tiêu cốt lõi:** Ứng dụng web gọn nhẹ, không AI, phục vụ phương pháp giáo dục dựa trên chuỗi câu chuyện trong hệ sinh thái [`xuvi.vn`](https://xuvi.vn). Hiện đã nạp **8 bộ truyện 5 cấp độ** theo độ tuổi 3–13 (xem `lib/storyRegistry.ts`):
+> - **Truyện bản địa Việt (trục ưu tiên):** *Vòng Tay Quê Nhà* (3–4 tuổi, 20 chương), *Dòng Chảy Đồng Tiền* (8–10 tuổi, 15 chương), và *Đẻ Đất Đẻ Nước* (9–10 tuổi, 6 Hồi · 28 Chương, `vi`/`en`/`zh`). Lộ trình mở rộng sang *Lĩnh Nam chích quái* và *Việt Huyền Sử Ký*.
+> - **Truyện thiên nhiên & truyền thống Waldorf:** *Ngôi Sao Trong Trái Táo* (3–4 tuổi, 16 chương), *Tinh Linh Rễ Cây* (5–8 tuổi, 56 chương), *Đời Sống Loài Ong* (6–10 tuổi, 52 chương), *Từ Sáng Thế Đến Giáng Sinh* (9–10 tuổi, 180 chương · 28 tranh, `vi`/`en`/`zh`), và *Thánh Tích Và Hiệp Sĩ* (8–13 tuổi, 107 chương).
+>
+> Ứng dụng hỗ trợ **4 cấp độ luyện kể (Level 1–4)**, mục đọc bối cảnh & cổ thư, xuất bản PDF toàn văn, ghi nhớ tiến độ, thu âm/nghe lại cục bộ và góp ý cộng đồng. Được dẫn đường bởi [DAO.md](DAO.md) và tinh thần chung tại [`../minhxuvi/Đạo.md`](../minhxuvi/%C4%90%E1%BA%A1o.md).
 
 ---
 
@@ -56,7 +60,7 @@ Các URL này mở cùng không gian đọc, đặt canonical metadata và đư�
 | **Đặc tả Hệ thống** | Kiến trúc & plugin Waldorf | [harness/specs/](harness/specs/README.md), [plugins/waldorf/specs/](plugins/waldorf/specs/00_master_prompt.md) |
 | **Giao diện chính** | Không gian Luyện kể chuyện 4 cấp độ, Góp ý cộng đồng & Đăng nhập | [app/page.tsx](app/page.tsx), [components/Shell.tsx](components/Shell.tsx), [components/AuthModal.tsx](components/AuthModal.tsx), [components/FeedbackSection.tsx](components/FeedbackSection.tsx) |
 | **Tiến độ, Auth & API** | Lưu tiến độ đọc, xác thực Email/Google SSO, góp ý trên MariaDB (`mysql2`) | [lib/readingProgress.ts](lib/readingProgress.ts), [lib/server/db.ts](lib/server/db.ts), [lib/server/auth.ts](lib/server/auth.ts), [app/api/](app/api/) |
-| **Dữ liệu, Tranh & PDF** | Bộ tải `xuvivn/de-dat-de-nuoc` & `xuvivn/from-genesis-to-nativity`, tranh SVG dự phòng & xuất PDF | [lib/types.ts](lib/types.ts), [lib/repoStoryLoader.ts](lib/repoStoryLoader.ts), [lib/seedData.ts](lib/seedData.ts), [lib/art/proceduralIllustrator.ts](lib/art/proceduralIllustrator.ts), [lib/pdfExporter.ts](lib/pdfExporter.ts) |
+| **Dữ liệu, Tranh & PDF** | Danh mục 8 bộ truyện (`lib/storyRegistry.ts`), bộ tải repo, tranh SVG dự phòng & xuất PDF | [lib/types.ts](lib/types.ts), [lib/storyRegistry.ts](lib/storyRegistry.ts), [lib/repoStoryLoader.ts](lib/repoStoryLoader.ts), [lib/seedData.ts](lib/seedData.ts), [lib/art/proceduralIllustrator.ts](lib/art/proceduralIllustrator.ts), [lib/pdfExporter.ts](lib/pdfExporter.ts) |
 | **Kiểm thử & Đánh giá** | Bộ kiểm thử tự động & báo cáo chất lượng | [tests/](tests/), [benchmarker/](benchmarker/specs/01-overall-benchmark.md) |
 
 ---
@@ -68,7 +72,7 @@ Các URL này mở cùng không gian đọc, đặt canonical metadata và đư�
 pnpm install
 cp .env.example .env
 
-# Chạy máy chủ phát triển (trên localhost, /api/local-repo?repo=earth|genesis tự đọc trực tiếp từ ../Stories/de-dat-de-nuoc và ../Stories/from-genesis-to-nativity)
+# Chạy máy chủ phát triển (trên localhost, /api/local-repo tự đọc trực tiếp từ ../Stories/<slug> cho cả 8 bộ truyện trong lib/storyRegistry.ts)
 pnpm dev
 # Mở http://localhost:3000
 
