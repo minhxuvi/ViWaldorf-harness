@@ -1,0 +1,355 @@
+{
+  "slug": "viet-huyen-su-ky",
+  "title": "Việt Huyền Sử Ký — Bốn Dòng Cây Thần Và Hạt Mầm Phương Nam",
+  "targetAge": "10–13 tuổi",
+  "styleReference": "Huyền sử Việt Nam chọn lọc cho thiếu niên (4 dòng cội nguồn)",
+  "level3File": "level-3-summary-outline/chapter-summaries.md",
+  "level4Gallery": "level-4-visual-prompts/illustration-gallery.md",
+  "level4PromptSpec": "level-4-visual-prompts/prompts-9-scenes.md",
+  "ancientBooks": [
+    {
+      "id": "bon-dong-coi-nguon",
+      "title": "Bản Đồ Bốn Dòng Cội Nguồn Đất Việt",
+      "category": "tu-lieu",
+      "file": "level-0-context/ancient-texts/bon-dong-coi-nguon.md"
+    }
+  ],
+  "bookSouls": {
+    "quyen-1": {
+      "culturalSpirit": "Mở đầu bằng buổi bình minh khi đất trời vừa tách ra, cây chu đồng tỏa bóng mát và bếp lửa nhà sàn tụ họp dân bản quanh tiếng cồng ấm áp, dẫn tới hình ảnh trăm con chia ngả núi biển mà vẫn chung một gốc.",
+      "storytellingRhythm": "Trầm ổn, ngân dài từng hình ảnh như người mo già gõ nhịp bên bếp lửa mùa đông.",
+      "ageMetaphor": "Sống giữa thiên nhiên rộng lớn là học cách lắng nghe trước khi hành động và nhớ mình luôn thuộc về một cội rễ chung.",
+      "pronunciations": [
+        {
+          "term": "Cây chu đồng",
+          "pronunciation": "Cây chu đồng",
+          "meaning": "Cây lớn huyền thoại nối trời và đất trong sử thi Mường"
+        },
+        {
+          "term": "Chim Ây – Cái Ứa",
+          "pronunciation": "Chim Ây – Cái Ứa",
+          "meaning": "Đôi chim mang hạt giống và hơi thở đầu tiên đến với con người"
+        },
+        {
+          "term": "Mường Bi",
+          "pronunciation": "Mường Bi",
+          "meaning": "Vùng thung lũng cổ xứ Mường, cái nôi của nhiều lời mo"
+        }
+      ]
+    },
+    "quyen-2": {
+      "culturalSpirit": "Mở tầm mắt từ thung lũng phía Bắc xuống dải duyên hải miền Trung đầy gió nồm và lên thảo nguyên Tây Nguyên rực nắng: nơi tháp gạch đỏ bên sông Thu Bồn đón những cánh buồm xa, rừng trầm hương ấp ủ hương thơm sau thương tích, và tiếng chiêng Đăm Săn vang vọng.",
+      "storytellingRhythm": "Thoáng rộng, giàu âm thanh gió biển, mùi hương gỗ trầm và nhịp chiêng ngân xa qua sườn đồi.",
+      "ageMetaphor": "Vẻ đẹp bền bỉ thường lớn lên từ sự kiên nhẫn: cây gió bầu gom nhựa thơm qua năm tháng, con người trưởng thành nhờ biết mở lòng nghe những nền văn hóa khác nhau.",
+      "pronunciations": [
+        {
+          "term": "Thu Bồn",
+          "pronunciation": "Thu Bồn",
+          "meaning": "Dòng sông lớn xứ Quảng nối đại ngàn với cửa biển Hội An"
+        },
+        {
+          "term": "Po Inư Nưgar",
+          "pronunciation": "Pô I-nư Nư-ga",
+          "meaning": "Mẹ xứ sở trong truyền thuyết Champa, dạy dân trồng lúa dệt vải"
+        },
+        {
+          "term": "Đăm Săn",
+          "pronunciation": "Đăm Săn",
+          "meaning": "Người anh hùng thảo nguyên Êđê gắn liền với nhịp chiêng gọi mặt trời"
+        }
+      ]
+    },
+    "quyen-3": {
+      "culturalSpirit": "Hợp lưu bốn dòng truyền thống về lòng tỉnh thức và tinh thần tự chủ: móng Rùa Vàng Cổ Loa, tiếng trống Mê Linh bên bờ sông Hồng và hình ảnh bốn nhánh sông hòa vào biển lớn.",
+      "storytellingRhythm": "Đĩnh đạc, sáng rõ và lắng đọng ở chương kết để trẻ giữ lại một ngọn đèn ấm trong lòng sau khi khép truyện.",
+      "ageMetaphor": "Mỗi thế hệ đều nhận lại một hạt mầm từ cha ông; điều quan trọng là biết giữ trọn sự tỉnh táo, lòng dũng cảm và trái tim biết lắng nghe.",
+      "pronunciations": [
+        {
+          "term": "Cổ Loa",
+          "pronunciation": "Cổ Loa",
+          "meaning": "Kinh thành xoáy ốc bên sông Hoàng"
+        },
+        {
+          "term": "Mê Linh",
+          "pronunciation": "Mê Linh",
+          "meaning": "Đất dấy nghĩa của Hai Bà Trưng bên sông Hồng"
+        },
+        {
+          "term": "Hợp lưu",
+          "pronunciation": "Hợp lưu",
+          "meaning": "Nơi nhiều nhánh sông gặp nhau cùng đổ ra biển lớn"
+        }
+      ]
+    }
+  },
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "book-1-cay-chu-dong-va-loi-mo-xu-muong",
+      "title": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "subtitle": "Mầm sáng khởi nguyên, bếp lửa nhà sàn và bọc trăm trứng",
+      "isEpilogue": false,
+      "illustrationStyle": "charcoal_and_golden_ochre_chalk_pastel",
+      "totalChapters": 3,
+      "level0File": "level-0-context/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+      "level1File": "level-1-full-text/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+      "level2File": "level-2-detailed-outline/book-1-cay-chu-dong-va-loi-mo-xu-muong.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "book-2-tram-huong-cua-bien-va-chieng-dai-ngan",
+      "title": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "subtitle": "Tháp đỏ bên dòng Thu Bồn, rừng trầm và tiếng chiêng Đăm Săn",
+      "isEpilogue": false,
+      "illustrationStyle": "beeswax_crayon_and_wet_on_wet_watercolor",
+      "totalChapters": 3,
+      "level0File": "level-0-context/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+      "level1File": "level-1-full-text/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+      "level2File": "level-2-detailed-outline/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "book-3-bon-dong-chung-bien-lon",
+      "title": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "subtitle": "Rùa Vàng tỉnh thức, trống Mê Linh và hạt mầm trao lại",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_earth_tones",
+      "totalChapters": 3,
+      "level0File": "level-0-context/book-3-bon-dong-chung-bien-lon.md",
+      "level1File": "level-1-full-text/book-3-bon-dong-chung-bien-lon.md",
+      "level2File": "level-2-detailed-outline/book-3-bon-dong-chung-bien-lon.md"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "tranh-01",
+      "number": 1,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 1",
+      "title": "Cây Chu Đồng Và Chim Ây Cái Ứa",
+      "image": "assets/images/tranh-01-cay-chu-dong.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-02",
+      "number": 2,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 2",
+      "title": "Lửa Hồng Bếp Nhà Sàn Và Nhịp Cồng Mường Bi",
+      "image": "assets/images/tranh-02-bep-nha-san-muong-bi.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-03",
+      "number": 3,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 3",
+      "title": "Trăm Con Chia Ngả Núi Biển",
+      "image": "assets/images/tranh-03-tram-con-chia-nga.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-04",
+      "number": 4,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 4",
+      "title": "Tháp Gạch Đỏ Bên Dòng Thu Bồn",
+      "image": "assets/images/tranh-04-thap-do-thu-bon.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-05",
+      "number": 5,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 5",
+      "title": "Rừng Trầm Hương Và Giọt Nước Đầu Nguồn",
+      "image": "assets/images/tranh-05-rung-tram-huong.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-06",
+      "number": 6,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 6",
+      "title": "Tiếng Chiêng Đăm Săn Gọi Mặt Trời",
+      "image": "assets/images/tranh-06-chieng-dam-san.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-07",
+      "number": 7,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 7",
+      "title": "Móng Rùa Vàng Và Bài Học Tỉnh Thức",
+      "image": "assets/images/tranh-07-mong-rua-vang.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-08",
+      "number": 8,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 8",
+      "title": "Tiếng Trống Mê Linh Vang Dậy Sông Hồng",
+      "image": "assets/images/tranh-08-trong-me-linh.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-09",
+      "number": 9,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 9",
+      "title": "Bốn Nhánh Sông Đổ Về Biển Lớn",
+      "image": "assets/images/tranh-09-bon-nhanh-song.png",
+      "imageGenerated": false
+    }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "globalNumber": 1,
+      "bookId": "quyen-1",
+      "chapterNumber": 1,
+      "section": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "title": "Mầm Sáng Từ Cây Chu Đồng Và Chim Ây Cái Ứa",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/tranh-01-cay-chu-dong.png",
+      "summaryPoints": [
+        "Giọt ánh sáng đầu tiên mở bầu trời khỏi mặt đất.",
+        "Cây chu đồng vươn cao làm trụ trời đất; đôi chim Ây – Cái Ứa gọi mưa gió và thả hạt mầm.",
+        "Mở đầu sự sống tươi lành trên mảnh đất phương Nam."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "globalNumber": 2,
+      "bookId": "quyen-1",
+      "chapterNumber": 2,
+      "section": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "title": "Lửa Hồng Bếp Nhà Sàn Và Nhịp Cồng Giữ Bản",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/tranh-02-bep-nha-san-muong-bi.png",
+      "summaryPoints": [
+        "Bếp lửa hồng sưởi ấm mái nhà sàn Mường Bi và quy tụ mọi người kể chuyện.",
+        "Tiếng chiêng cồng đồng ngân xa nối liền các gia đình trên sườn núi, dưới thung lũng.",
+        "Hình thành nếp sống cộng đồng biết sẻ chia."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "globalNumber": 3,
+      "bookId": "quyen-1",
+      "chapterNumber": 3,
+      "section": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "title": "Trăm Con Chia Ngả Núi Biển — Lời Dặn Cùng Một Gốc Cây",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/tranh-03-tram-con-chia-nga.png",
+      "summaryPoints": [
+        "Con cháu họ Hồng Bàng lớn lên với những hướng đi khác nhau: núi rừng và biển cả.",
+        "Hình ảnh gốc cây chung có nhiều nhánh vươn về bốn phía.",
+        "Lời dặn đồng bào luôn tương trợ lẫn nhau khi hoạn nạn."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-04",
+      "globalNumber": 4,
+      "bookId": "quyen-2",
+      "chapterNumber": 4,
+      "section": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "title": "Cánh Buồm Gió Mùa Và Tháp Gạch Đỏ Bên Dòng Thu Bồn",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/tranh-04-thap-do-thu-bon.png",
+      "summaryPoints": [
+        "Sông Thu Bồn nối đại ngàn với cửa biển đón những cánh buồm xa.",
+        "Tháp gạch đỏ Champa rực nắng chiều bên dòng sông hiền hòa.",
+        "Mẹ Xứ Sở Po Inư Nưgar dạy dân trồng lúa, dệt vải và sống hiếu khách."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-05",
+      "globalNumber": 5,
+      "bookId": "quyen-2",
+      "chapterNumber": 5,
+      "section": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "title": "Giọt Nước Đầu Nguồn Và Rừng Trầm Hương Giữ Đất",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/tranh-05-rung-tram-huong.png",
+      "summaryPoints": [
+        "Cây gió bầu vùng thượng nguồn lặng lẽ tiết nhựa chữa lành vết thương giông bão.",
+        "Nhựa lắng đọng qua năm tháng thành trầm hương dịu ấm.",
+        "Lời thề kính trọng rừng nguồn của người thợ xưa."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-06",
+      "globalNumber": 6,
+      "bookId": "quyen-2",
+      "chapterNumber": 6,
+      "section": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "title": "Tiếng Chiêng Đăm Săn Gọi Mặt Trời Trên Thảo Nguyên",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/tranh-06-chieng-dam-san.png",
+      "summaryPoints": [
+        "Không gian thảo nguyên bazan và nhà dài Êđê hào sảng.",
+        "Tiếng chiêng Đăm Săn gọi khắp buôn làng và hành trình đi tìm Nữ Thần Mặt Trời.",
+        "Giữ ngọn lửa tự do và khát vọng vươn xa đi cùng sự trưởng thành."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-07",
+      "globalNumber": 7,
+      "bookId": "quyen-3",
+      "chapterNumber": 7,
+      "section": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "title": "Rùa Vàng Trao Móng Và Bài Học Tỉnh Thức Giữ Thành",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/tranh-07-mong-rua-vang.png",
+      "summaryPoints": [
+        "Kinh thành Cổ Loa thanh bình sau khi có móng Rùa Vàng giữ thành.",
+        "Sự chủ quan làm mở cửa cho rủi ro dù tấm lòng ban đầu rất chân thành.",
+        "Bài học giữ gìn “vòng thành tỉnh thức” trong đời sống mỗi ngày."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-08",
+      "globalNumber": 8,
+      "bookId": "quyen-3",
+      "chapterNumber": 8,
+      "section": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "title": "Tiếng Trống Mê Linh Vang Dậy Sông Hồng",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/tranh-08-trong-me-linh.png",
+      "summaryPoints": [
+        "Tiếng trống đồng Mê Linh do Hai Bà Trưng dựng cờ đánh thức non sông.",
+        "Nhân dân khắp vùng đồng lòng góp sức vì quyền sống tự chủ.",
+        "Khí phách ngay thẳng sống mãi qua bao mùa xuân bên sông Hồng."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-09",
+      "globalNumber": 9,
+      "bookId": "quyen-3",
+      "chapterNumber": 9,
+      "section": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "title": "Bốn Nhánh Sông Cùng Đổ Về Một Biển — Hạt Mầm Trao Lại Cho Em",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/tranh-09-bon-nhanh-song.png",
+      "summaryPoints": [
+        "Toàn cảnh bốn dòng Mường, Phong Châu, Thu Bồn – Champa và Tây Nguyên gặp nhau ở biển Đông.",
+        "Mỗi nhánh giữ nguyên bản sắc khi cùng làm nên đại dương bao dung.",
+        "Trao lại hạt mầm hiếu nghĩa, tự lực, tỉnh thức và lắng nghe cho thế hệ trẻ."
+      ]
+    }
+  ]
+}

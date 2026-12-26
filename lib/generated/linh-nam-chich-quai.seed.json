@@ -1,0 +1,370 @@
+{
+  "slug": "linh-nam-chich-quai",
+  "title": "Lĩnh Nam Chích Quái — Truyền Thuyết Cội Nguồn Đất Việt",
+  "targetAge": "9–11 tuổi",
+  "styleReference": "Truyền thuyết cổ Việt Nam chọn lọc cho lớp học Waldorf",
+  "level3File": "level-3-summary-outline/chapter-summaries.md",
+  "level4Gallery": "level-4-visual-prompts/illustration-gallery.md",
+  "level4PromptSpec": "level-4-visual-prompts/prompts-9-scenes.md",
+  "ancientBooks": [
+    {
+      "id": "loi-dan-ke-chuyen-linh-nam",
+      "title": "Lời Dẫn Kể Chuyện Lĩnh Nam Chích Quái Trong Lớp Học",
+      "category": "tu-lieu",
+      "file": "level-0-context/ancient-texts/loi-dan-ke-chuyen-linh-nam.md"
+    }
+  ],
+  "bookSouls": {
+    "quyen-1": {
+      "culturalSpirit": "Quyển I đặt nền tảng tình nghĩa gia đình và cội nguồn cộng đồng: từ một bọc trăm trứng chung nguồn đến nghĩa anh em thủy chung và lòng biết ơn trời đất qua hạt gạo nếp dẻo thơm.",
+      "storytellingRhythm": "Kể mềm mại, trang trọng, dành khoảng lặng ngắn khi năm mươi con lên núi, năm mươi con xuống biển và khi Lang Liêu đặt hai thứ bánh trước mâm lễ ngày Xuân.",
+      "ageMetaphor": "Mỗi con người tuy có nơi chốn và tính cách khác nhau nhưng vẫn mang chung một dòng máu thương yêu và một lòng hiếu nghĩa giản dị.",
+      "pronunciations": [
+        {
+          "term": "Lạc Long Quân",
+          "pronunciation": "Lạc Long Quân",
+          "meaning": "Vị thần rồng phương Nam, dạy dân cày cấy và giữ biển"
+        },
+        {
+          "term": "Âu Cơ",
+          "pronunciation": "Âu Cơ",
+          "meaning": "Vị tiên núi cao, sinh bọc trăm trứng mở đầu họ Hồng Bàng"
+        },
+        {
+          "term": "Phong Châu",
+          "pronunciation": "Phong Châu",
+          "meaning": "Đất tổ vùng ngã ba sông Hồng, nơi đóng đô nước Văn Lang"
+        },
+        {
+          "term": "Lang Liêu",
+          "pronunciation": "Lang Liêu",
+          "meaning": "Hoàng tử thứ mười tám, làm bánh chưng bánh dày dâng cha"
+        }
+      ]
+    },
+    "quyen-2": {
+      "culturalSpirit": "Quyển II mở rộng từ mái nhà gia đình ra đời sống lao động, giao thương và ứng xử bền bỉ trước thiên nhiên dữ dội: đảo hoang thành vườn dưa đỏ, bến lau thành phố chợ hiền hòa, và núi Tản vững vàng trước cơn nước lũ.",
+      "storytellingRhythm": "Nhịp kể tươi sáng, rắn rỏi ở cảnh vỡ đất và buôn bán; dồn dập mà vẫn vững chãi khi nước dâng quanh sườn núi Tản Viên.",
+      "ageMetaphor": "Lòng tự lực không ỷ lại, sự rộng lượng chia sẻ và tinh thần kiên trì bồi đắp từng tấc đất giúp con người đứng vững trước đổi thay.",
+      "pronunciations": [
+        {
+          "term": "Mai An Tiêm",
+          "pronunciation": "Mai An Tiêm",
+          "meaning": "Tự tay trồng nên giống dưa hấu đỏ giữa đảo hoang"
+        },
+        {
+          "term": "Chử Đồng Tử",
+          "pronunciation": "Chử Đồng Tử",
+          "meaning": "Chàng trai hiếu thảo lập bến chợ bên sông Hồng"
+        },
+        {
+          "term": "Tiên Dung",
+          "pronunciation": "Tiên Dung",
+          "meaning": "Công chúa yêu tự do, đồng lòng dựng nghiệp cùng Chử Đồng Tử"
+        },
+        {
+          "term": "Tản Viên",
+          "pronunciation": "Tản Viên",
+          "meaning": "Ngọn núi thiêng gắn với Sơn Tinh che chở vùng đồng bằng"
+        }
+      ]
+    },
+    "quyen-3": {
+      "culturalSpirit": "Quyển III chạm tới trách nhiệm với cộng đồng rộng lớn: sức mạnh lớn lao đến khi cả làng góp gạo nuôi cậu bé Phù Đổng, và bài học tỉnh thức sâu sắc từ vòng thành ốc Cổ Loa bên bờ sông Hoàng.",
+      "storytellingRhythm": "Hào sảng, chắc nhịp trong tiếng trống đồng và vó ngựa sắt Sóc Sơn; lắng sâu, trong trẻo như mặt giếng ngọc ở chương khép lại bộ truyện.",
+      "ageMetaphor": "Can đảm không phải là hung dữ mà là dám đứng lên bảo vệ điều lành rồi nhẹ nhàng buông xuống khi việc xong; giữ lòng tỉnh thức để tình thương không bị lợi dụng.",
+      "pronunciations": [
+        {
+          "term": "Phù Đổng",
+          "pronunciation": "Phù Đổng",
+          "meaning": "Làng quê ven sông Đuống, nơi cậu bé làng Gióng cất tiếng gọi giữ nước"
+        },
+        {
+          "term": "Sóc Sơn",
+          "pronunciation": "Sóc Sơn",
+          "meaning": "Ngọn núi xanh nơi người tráng sĩ cưỡi ngựa sắt bay về trời"
+        },
+        {
+          "term": "Cổ Loa",
+          "pronunciation": "Cổ Loa",
+          "meaning": "Vòng thành đất hình xoáy ốc kinh đô Âu Lạc"
+        },
+        {
+          "term": "Thanh Giang",
+          "pronunciation": "Thanh Giang",
+          "meaning": "Sứ giả Rùa Vàng hiện lên giúp vua xây thành"
+        }
+      ]
+    }
+  },
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "book-1-con-rong-chau-tien-va-nep-lang",
+      "title": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "subtitle": "Họ Hồng Bàng, Trầu Cau và Bánh Chưng Bánh Dày",
+      "isEpilogue": false,
+      "illustrationStyle": "wet_on_wet_watercolor_earth_tones",
+      "totalChapters": 3,
+      "level0File": "level-0-context/book-1-con-rong-chau-tien-va-nep-lang.md",
+      "level1File": "level-1-full-text/book-1-con-rong-chau-tien-va-nep-lang.md",
+      "level2File": "level-2-detailed-outline/book-1-con-rong-chau-tien-va-nep-lang.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "book-2-doi-ban-tay-mo-dat-va-ben-song",
+      "title": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "subtitle": "Mai An Tiêm, Chử Đồng Tử – Tiên Dung và Sơn Tinh – Thủy Tinh",
+      "isEpilogue": false,
+      "illustrationStyle": "beeswax_crayon_and_wet_on_wet_watercolor",
+      "totalChapters": 3,
+      "level0File": "level-0-context/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+      "level1File": "level-1-full-text/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+      "level2File": "level-2-detailed-outline/book-2-doi-ban-tay-mo-dat-va-ben-song.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "book-3-loi-the-giu-nuoc-va-trong-dong",
+      "title": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "subtitle": "Đổng Thiên Vương, Rùa Vàng Cổ Loa và Giếng Ngọc Mỵ Châu",
+      "isEpilogue": false,
+      "illustrationStyle": "charcoal_and_golden_ochre_chalk_pastel",
+      "totalChapters": 3,
+      "level0File": "level-0-context/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+      "level1File": "level-1-full-text/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+      "level2File": "level-2-detailed-outline/book-3-loi-the-giu-nuoc-va-trong-dong.md"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "tranh-01",
+      "number": 1,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 1",
+      "title": "Bọc Trăm Trứng Trên Bến Sông Hồng",
+      "image": "assets/images/tranh-01-hong-bang-tram-trung.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-02",
+      "number": 2,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 2",
+      "title": "Tảng Đá Vôi, Cây Cau Và Dây Trầu Quấn Quýt",
+      "image": "assets/images/tranh-02-su-tich-trau-cau.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-03",
+      "number": 3,
+      "bookId": "quyen-1",
+      "chaptersRef": "Chương 3",
+      "title": "Bánh Chưng Vuông Bánh Dày Tròn Dưới Khói Bếp",
+      "image": "assets/images/tranh-03-banh-chung-banh-day.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-04",
+      "number": 4,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 4",
+      "title": "Dưa Hấu Đỏ Giữa Bãi Cát Đảo Hoang",
+      "image": "assets/images/tranh-04-mai-an-tiem.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-05",
+      "number": 5,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 5",
+      "title": "Bến Chợ Sông Hồng Của Chử Đồng Tử Và Tiên Dung",
+      "image": "assets/images/tranh-05-chu-dong-tu-tien-dung.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-06",
+      "number": 6,
+      "bookId": "quyen-2",
+      "chaptersRef": "Chương 6",
+      "title": "Núi Tản Viên Vươn Cao Trên Làn Nước Dâng",
+      "image": "assets/images/tranh-06-son-tinh-thuy-tinh.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-07",
+      "number": 7,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 7",
+      "title": "Ngựa Sắt Và Rặng Tre Ngà Bên Đỉnh Sóc Sơn",
+      "image": "assets/images/tranh-07-dong-thien-vuong.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-08",
+      "number": 8,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 8",
+      "title": "Rùa Vàng Thanh Giang Và Vòng Thành Ốc Cổ Loa",
+      "image": "assets/images/tranh-08-rua-vang-co-loa.png",
+      "imageGenerated": false
+    },
+    {
+      "id": "tranh-09",
+      "number": 9,
+      "bookId": "quyen-3",
+      "chaptersRef": "Chương 9",
+      "title": "Lông Ngỗng Trắng Và Giếng Ngọc Trong Lành",
+      "image": "assets/images/tranh-09-gieng-ngoc-my-chau.png",
+      "imageGenerated": false
+    }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "globalNumber": 1,
+      "bookId": "quyen-1",
+      "chapterNumber": 1,
+      "section": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "title": "Họ Hồng Bàng Và Bọc Trăm Trứng Âu Cơ",
+      "isEpilogue": false,
+      "illustrationId": "tranh-01",
+      "image": "assets/images/tranh-01-hong-bang-tram-trung.png",
+      "summaryPoints": [
+        "Lạc Long Quân (dòng Rồng) và Âu Cơ (dòng Tiên) gặp nhau ở vùng trung du sông Hồng.",
+        "Bọc trăm trứng nở trăm người con; năm mươi theo cha xuống biển, năm mươi theo mẹ lên núi lập nước Văn Lang.",
+        "Lời dặn chung một bọc trứng đồng bào, luôn giúp đỡ nhau khi hoạn nạn."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "globalNumber": 2,
+      "bookId": "quyen-1",
+      "chapterNumber": 2,
+      "section": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "title": "Sự Tích Trầu Cau Và Nghĩa Anh Em",
+      "isEpilogue": false,
+      "illustrationId": "tranh-02",
+      "image": "assets/images/tranh-02-su-tich-trau-cau.png",
+      "summaryPoints": [
+        "Hai anh em họ Cao (Tân và Lang) giống hệt nhau, thương yêu gắn bó.",
+        "Hiểu lầm sau khi Tân lập gia đình khiến Lang bỏ đi hóa thành cây cau, Tân tìm em hóa đá vôi, vợ tìm chồng hóa dây trầu.",
+        "Vua Hùng nhai thử thấy sắc đỏ tươi, khởi nguồn tục trầu cau trong lễ nghĩa Việt Nam."
+      ]
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "globalNumber": 3,
+      "bookId": "quyen-1",
+      "chapterNumber": 3,
+      "section": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "title": "Bánh Chưng Bánh Dày Của Lang Liêu",
+      "isEpilogue": false,
+      "illustrationId": "tranh-03",
+      "image": "assets/images/tranh-03-banh-chung-banh-day.png",
+      "summaryPoints": [
+        "Vua Hùng thứ sáu kén người nối ngôi bằng lễ vật cuối năm.",
+        "Lang Liêu nghe thần báo mộng dùng gạo nếp làm bánh dày tròn (Trời) và bánh chưng vuông (Đất).",
+        "Nhà vua cảm động vì lòng hiếu thảo và biết ơn hạt gạo, trao ngôi cho Lang Liêu."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-04",
+      "globalNumber": 4,
+      "bookId": "quyen-2",
+      "chapterNumber": 4,
+      "section": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "title": "Quả Dưa Đỏ Của Mai An Tiêm",
+      "isEpilogue": false,
+      "illustrationId": "tranh-04",
+      "image": "assets/images/tranh-04-mai-an-tiem.png",
+      "summaryPoints": [
+        "Mai An Tiêm bị đưa ra đảo hoang giữa biển Đông vì bị hiểu lầm lời nói về tự lực.",
+        "Vợ chồng gieo hạt chim thả thành vườn dưa hấu đỏ, khắc tên thả trôi biển đổi lấy gạo vải.",
+        "Vua Hùng nếm dưa nhớ người con cũ, đón cả gia đình trở về đất liền."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-05",
+      "globalNumber": 5,
+      "bookId": "quyen-2",
+      "chapterNumber": 5,
+      "section": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "title": "Chử Đồng Tử – Tiên Dung Và Bến Chợ Bên Sông",
+      "isEpilogue": false,
+      "illustrationId": "tranh-05",
+      "image": "assets/images/tranh-05-chu-dong-tu-tien-dung.png",
+      "summaryPoints": [
+        "Chử Đồng Tử nghèo khổ nhưng giữ trọn đạo hiếu với cha.",
+        "Gặp công chúa Tiên Dung bên bãi lau sông Hồng, kết duyên và cùng ở lại lập nghiệp.",
+        "Hai vợ chồng mở bến chợ sầm uất, buôn bán trung thực, giúp dân vùng bãi ấm no."
+      ]
+    },
+    {
+      "id": "quyen-2-chuong-06",
+      "globalNumber": 6,
+      "bookId": "quyen-2",
+      "chapterNumber": 6,
+      "section": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "title": "Sơn Tinh – Thủy Tinh Và Ngọn Núi Tản Viên",
+      "isEpilogue": false,
+      "illustrationId": "tranh-06",
+      "image": "assets/images/tranh-06-son-tinh-thuy-tinh.png",
+      "summaryPoints": [
+        "Sơn Tinh và Thủy Tinh cùng cầu hôn công chúa Mỵ Nương tại Phong Châu.",
+        "Sơn Tinh đến trước rước dâu; Thủy Tinh dâng nước, Sơn Tinh điềm tĩnh nâng núi đắp đê bảo vệ dân làng.",
+        "Gợi tinh thần bền bỉ chung tay phòng chống thiên tai mỗi mùa mưa bão."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-07",
+      "globalNumber": 7,
+      "bookId": "quyen-3",
+      "chapterNumber": 7,
+      "section": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "title": "Đổng Thiên Vương Phù Đổng Và Rặng Tre Ngà",
+      "isEpilogue": false,
+      "illustrationId": "tranh-07",
+      "image": "assets/images/tranh-07-dong-thien-vuong.png",
+      "summaryPoints": [
+        "Cậu bé ba tuổi làng Phù Đổng cất tiếng gọi sứ giả xin ngựa sắt, giáp sắt, roi sắt cứu nước.",
+        "Cả làng góp gạo nuôi tráng sĩ lớn nhanh; roi gãy liền nhổ tre ngà đánh tan giặc.",
+        "Việc xong chàng đặt giáp lại đỉnh Sóc Sơn rồi cưỡi ngựa bay về trời."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-08",
+      "globalNumber": 8,
+      "bookId": "quyen-3",
+      "chapterNumber": 8,
+      "section": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "title": "Rùa Vàng Thanh Giang Và Thành Ốc Cổ Loa",
+      "isEpilogue": false,
+      "illustrationId": "tranh-08",
+      "image": "assets/images/tranh-08-rua-vang-co-loa.png",
+      "summaryPoints": [
+        "Vua An Dương Vương đắp thành Cổ Loa cứ xây ban ngày đêm lại sụt đổ.",
+        "Sứ giả Rùa Vàng Thanh Giang giúp giữ nền thành chín vòng xoáy ốc và trao móng rùa làm lẫy nỏ thần.",
+        "Lời dặn phải luôn tỉnh táo, sáng suốt ngay cả trong ngày bình yên."
+      ]
+    },
+    {
+      "id": "quyen-3-chuong-09",
+      "globalNumber": 9,
+      "bookId": "quyen-3",
+      "chapterNumber": 9,
+      "section": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "title": "Giếng Ngọc Trọng Thủy – Mỵ Châu",
+      "isEpilogue": false,
+      "illustrationId": "tranh-09",
+      "image": "assets/images/tranh-09-gieng-ngoc-my-chau.png",
+      "summaryPoints": [
+        "Trọng Thủy sang ở rể, lén đánh tráo móng rùa thần; Mỵ Châu thật thà rải lông ngỗng đánh dấu.",
+        "Thành Cổ Loa thất thủ, nhà vua nhận ra bài học cảnh giác bên bờ biển Đông.",
+        "Ngọc trai rửa nước giếng ngọc sáng trong — lời nhắc tình thương luôn cần đi cùng sự tỉnh thức."
+      ]
+    }
+  ]
+}

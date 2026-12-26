@@ -8,9 +8,11 @@ import {
   EARTH_STORY_ID,
   GENESIS_STORY_ID,
   GNOMES_STORY_ID,
+  LINHNAM_STORY_ID,
   MONEY_STORY_ID,
   SAINTS_STORY_ID,
   VIET3_STORY_ID,
+  VIETHUYENSU_STORY_ID,
   WALDORF3_STORY_ID,
 } from "../lib/storyRegistry";
 import {
@@ -46,7 +48,7 @@ test("isValidAgeFilterId validates exact child-age filter options", () => {
   assert.equal(isValidAgeFilterId(7), false);
 });
 
-test("filterStoriesByAge filters all 8 stories accurately and preserves ascending age order across vi/en/zh", () => {
+test("filterStoriesByAge filters all 10 stories accurately and preserves ascending age order across vi/en/zh", () => {
   const expectedByAge: Record<string, string[]> = {
     all: [
       VIET3_STORY_ID,
@@ -56,7 +58,9 @@ test("filterStoriesByAge filters all 8 stories accurately and preserves ascendin
       MONEY_STORY_ID,
       EARTH_STORY_ID,
       GENESIS_STORY_ID,
+      LINHNAM_STORY_ID,
       SAINTS_STORY_ID,
+      VIETHUYENSU_STORY_ID,
     ],
     "3": [VIET3_STORY_ID, WALDORF3_STORY_ID],
     "4": [VIET3_STORY_ID, WALDORF3_STORY_ID],
@@ -64,9 +68,9 @@ test("filterStoriesByAge filters all 8 stories accurately and preserves ascendin
     "6": [GNOMES_STORY_ID, BEES_STORY_ID],
     "7": [GNOMES_STORY_ID, BEES_STORY_ID],
     "8": [GNOMES_STORY_ID, BEES_STORY_ID, MONEY_STORY_ID, SAINTS_STORY_ID],
-    "9": [BEES_STORY_ID, MONEY_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, SAINTS_STORY_ID],
-    "10": [BEES_STORY_ID, MONEY_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, SAINTS_STORY_ID],
-    "11-13": [SAINTS_STORY_ID],
+    "9": [BEES_STORY_ID, MONEY_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, LINHNAM_STORY_ID, SAINTS_STORY_ID],
+    "10": [BEES_STORY_ID, MONEY_STORY_ID, EARTH_STORY_ID, GENESIS_STORY_ID, LINHNAM_STORY_ID, SAINTS_STORY_ID, VIETHUYENSU_STORY_ID],
+    "11-13": [LINHNAM_STORY_ID, SAINTS_STORY_ID, VIETHUYENSU_STORY_ID],
   };
 
   for (const langCode of ["vi", "en", "zh"] as const) {
@@ -178,5 +182,24 @@ test("StoryPickerPopover UI integration, Safari 15 safety, and localized picker 
         !/9[–-]10/.test(t.story.contextSection.metaphorTitle),
       `${langCode} shared copy must not hardcode 9–10`
     );
+  }
+});
+
+test("bundled static corpora for Linh Nam and Viet Huyen Su Ky contain complete 9-chapter 5-level packs", () => {
+  for (const slug of ["linh-nam-chich-quai", "viet-huyen-su-ky"]) {
+    const corpusRoot = path.join(process.cwd(), "public", "corpora", slug);
+    const index = JSON.parse(fs.readFileSync(path.join(corpusRoot, "locales", "vi", "story-index.json"), "utf8"));
+    assert.equal(index.total_books, 3, `${slug} expected 3 books`);
+    assert.equal(index.total_chapters, 9, `${slug} expected 9 chapters`);
+    assert.equal(index.chapters.length, 9, `${slug} expected 9 chapter entries`);
+    assert.equal(fs.existsSync(path.join(corpusRoot, "locales", "vi", "level-3-summary-outline", "chapter-summaries.md")), true);
+    assert.equal(fs.existsSync(path.join(corpusRoot, "research")), false, `${slug} must not bundle research/`);
+    assert.equal(fs.existsSync(path.join(corpusRoot, "ban-dai-thanh")), false, `${slug} must not bundle ban-dai-thanh/`);
+    assert.equal(fs.existsSync(path.join(corpusRoot, "sources")), false, `${slug} must not bundle sources/`);
+    for (const book of index.books) {
+      assert.equal(fs.existsSync(path.join(corpusRoot, "locales", "vi", book.level_0_file)), true);
+      assert.equal(fs.existsSync(path.join(corpusRoot, "locales", "vi", book.level_1_file)), true);
+      assert.equal(fs.existsSync(path.join(corpusRoot, "locales", "vi", book.level_2_file)), true);
+    }
   }
 });

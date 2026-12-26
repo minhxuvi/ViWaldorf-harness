@@ -4,10 +4,12 @@ import {
   EARTH_STORY_ID,
   GENESIS_STORY_ID,
   GNOMES_STORY_ID,
+  LINHNAM_STORY_ID,
   MONEY_STORY_ID,
   SAINTS_STORY_ID,
   STORY_REGISTRY,
   VIET3_STORY_ID,
+  VIETHUYENSU_STORY_ID,
   WALDORF3_STORY_ID,
   getRepoKeyByStoryId as getRegistryRepoKeyByStoryId,
   getStoryRegistryById,
@@ -56,7 +58,9 @@ export {
   MONEY_STORY_ID,
   EARTH_STORY_ID,
   GENESIS_STORY_ID,
+  LINHNAM_STORY_ID,
   SAINTS_STORY_ID,
+  VIETHUYENSU_STORY_ID,
   BEES_STORY_ID,
   GNOMES_STORY_ID,
   DEFAULT_ACTIVE_STORY_ID,
@@ -147,6 +151,9 @@ export function getCandidateRepoBaseUrls(
   const candidates: string[] = [];
   if (shouldUseLocalApi) {
     candidates.push(urls.localApiBaseUrl);
+  }
+  if (entry.staticCorpusBaseUrl) {
+    candidates.push(entry.staticCorpusBaseUrl);
   }
   if (
     preferredBaseUrl &&

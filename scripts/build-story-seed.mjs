@@ -3,8 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const slug = process.argv[2];
+const bundlePublic = process.argv.includes("--bundle-public");
 if (!slug) {
-  console.error("Usage: node scripts/build-story-seed.mjs <story-repo-slug>");
+  console.error("Usage: node scripts/build-story-seed.mjs <story-repo-slug> [--bundle-public]");
   process.exit(1);
 }
 
@@ -177,3 +178,18 @@ fs.mkdirSync(outDir, { recursive: true });
 const outPath = path.join(outDir, `${slug}.seed.json`);
 fs.writeFileSync(outPath, JSON.stringify(seedPayload, null, 2) + "\n", "utf8");
 console.log(`Generated ${outPath}: ${seedPayload.books.length} books, ${seedPayload.chapters.length} chapters, ${seedPayload.illustrations.length} illustrations.`);
+
+if (bundlePublic) {
+  const publicCorpusDir = path.resolve(process.cwd(), "public", "corpora", slug);
+  fs.rmSync(publicCorpusDir, { recursive: true, force: true });
+  fs.mkdirSync(publicCorpusDir, { recursive: true });
+  const languagesSrc = path.join(repoDir, "languages.json");
+  if (fs.existsSync(languagesSrc)) {
+    fs.copyFileSync(languagesSrc, path.join(publicCorpusDir, "languages.json"));
+  }
+  const localesSrc = path.join(repoDir, "locales");
+  if (fs.existsSync(localesSrc)) {
+    fs.cpSync(localesSrc, path.join(publicCorpusDir, "locales"), { recursive: true });
+  }
+  console.log(`Bundled public corpus (languages.json + locales/) to ${publicCorpusDir}`);
+}

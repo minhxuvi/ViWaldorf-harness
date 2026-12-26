@@ -1,13 +1,15 @@
 export type RepoLanguage = "vi" | "en" | "zh";
 
-export type StoryRepoKey = "viet3" | "waldorf3" | "gnomes" | "bees" | "money" | "earth" | "genesis" | "saints";
+export type StoryRepoKey = "viet3" | "waldorf3" | "gnomes" | "bees" | "money" | "earth" | "genesis" | "linhnam" | "saints" | "viethuyensu";
 
 export const VIET3_STORY_ID = "story-vong-tay-que-nha";
 export const WALDORF3_STORY_ID = "story-ngoi-sao-trong-trai-tao";
 export const MONEY_STORY_ID = "story-dong-chay-dong-tien";
 export const EARTH_STORY_ID = "story-de-dat-de-nuoc";
 export const GENESIS_STORY_ID = "story-from-genesis-to-nativity";
+export const LINHNAM_STORY_ID = "story-linh-nam-chich-quai";
 export const SAINTS_STORY_ID = "story-thanh-tich-va-hiep-si";
+export const VIETHUYENSU_STORY_ID = "story-viet-huyen-su-ky";
 export const BEES_STORY_ID = "story-doi-song-loai-ong";
 export const GNOMES_STORY_ID = "story-tinh-linh-re-cay";
 
@@ -26,6 +28,7 @@ export interface StoryRegistryEntry {
   branch: string;
   seoSlug: string;
   audioSlug: string;
+  staticCorpusBaseUrl?: string;
   localDirRel: string;
   localDirFallbackRel: string;
   envLocalDirVar: string;
@@ -57,7 +60,9 @@ export interface StoryRegistryEntry {
  * 5. Dòng Chảy Đồng Tiền (8–10 tuổi — Block Tiền tệ bên sông Thu Bồn)
  * 6. Đẻ Đất Đẻ Nước (9–10 tuổi — giữ làm mặc định khi vào trang chủ)
  * 7. Từ Sáng Thế Đến Giáng Sinh (9–10 tuổi)
- * 8. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
+ * 8. Lĩnh Nam Chích Quái (9–11 tuổi — Tuyển chọn truyền thuyết đất Việt)
+ * 9. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
+ * 10. Việt Huyền Sử Ký (10–13 tuổi — Ấn bản kể cho thiếu niên 4 dòng cội nguồn)
  */
 export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
   {
@@ -358,6 +363,51 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     },
   },
   {
+    id: LINHNAM_STORY_ID,
+    repoKey: "linhnam",
+    repoOwner: "xuvivn",
+    repoName: "linh-nam-chich-quai",
+    branch: "main",
+    seoSlug: "linh-nam-chich-quai",
+    audioSlug: "linh-nam-chich-quai",
+    staticCorpusBaseUrl: "/corpora/linh-nam-chich-quai",
+    localDirRel: "../Stories/linh-nam-chich-quai",
+    localDirFallbackRel: "../linh-nam-chich-quai",
+    envLocalDirVar: "LINHNAM_LOCAL_REPO_DIR",
+    unitLabel: { vi: "Quyển", en: "Book", zh: "卷" },
+    allowProceduralFallback: false,
+    defaultLanguage: "vi",
+    supportedLanguages: ["vi"],
+    ageRange: { min: 9, max: 11 },
+    ageOrder: 8,
+    enabled: true,
+    fallbackMeta: {
+      title: {
+        vi: "Lĩnh Nam Chích Quái — Truyền Thuyết Cội Nguồn Đất Việt",
+        en: "Wonders of Linh Nam — Foundational Vietnamese Legends",
+        zh: "岭南摭怪——越南源头传说精选集",
+      },
+      titleEn: "Wonders of Linh Nam — Foundational Vietnamese Legends",
+      targetAge: { vi: "9–11 tuổi", en: "9–11 years", zh: "9–11岁" },
+      styleReference: {
+        vi: "Truyền thuyết cổ Việt Nam chọn lọc cho lớp học Waldorf",
+        en: "Classic Vietnamese legends curated for Waldorf storytelling",
+        zh: "为华德福课堂精选的越南古老传说",
+      },
+      goal: {
+        vi: "Đọc hiểu bối cảnh truyền thuyết dựng nước & luyện kể trọn vẹn 9 Chương qua 3 Quyển theo 5 cấp độ.",
+        en: "Explore early Vietnamese legend context and practice all 9 chapters across 3 books and 5 levels.",
+        zh: "理解越南建国传说背景，按五阶练习讲述全3卷9章故事。",
+      },
+      culturalSpirit:
+        "Bọc trăm trứng Âu Cơ, miếng trầu cau, bánh chưng bánh dày, Mai An Tiêm, Chử Đồng Tử, Sơn Tinh, Phù Đổng và Rùa Vàng Cổ Loa chắt lọc trong sáng cho trẻ 9–11 tuổi.",
+      storytellingRhythm:
+        "Giọng kể trầm ấm, mộc mạc mà hào sảng đúng nhịp truyền thuyết sông Hồng và núi Tản Viên.",
+      ageMetaphor:
+        "Tình nghĩa đồng bào, lòng biết ơn hạt gạo, sức tự lực và sự tỉnh thức khi gìn giữ điều lành.",
+    },
+  },
+  {
     id: SAINTS_STORY_ID,
     repoKey: "saints",
     repoOwner: "xuvivn",
@@ -373,7 +423,7 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     defaultLanguage: "vi",
     supportedLanguages: ["vi"],
     ageRange: { min: 8, max: 13 },
-    ageOrder: 8,
+    ageOrder: 9,
     enabled: true,
     fallbackMeta: {
       title: {
@@ -397,6 +447,51 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
         "Hành trình ánh sáng nội tâm của các vị thánh, người hành hương và hiệp sĩ trung cổ từ Assisi, Ái Nhĩ Lan đến vùng núi Alsace và sông Rhine.",
       storytellingRhythm: "Giọng kể trầm ấm, trang nghiêm, giàu khí chất sử thi trung cổ và lòng trắc ẩn.",
       ageMetaphor: "Lòng can đảm không bạo lực, đức khiêm nhường và ý chí giữ lời hứa giữa giông bão.",
+    },
+  },
+  {
+    id: VIETHUYENSU_STORY_ID,
+    repoKey: "viethuyensu",
+    repoOwner: "xuvivn",
+    repoName: "viet-huyen-su-ky",
+    branch: "main",
+    seoSlug: "viet-huyen-su-ky",
+    audioSlug: "viet-huyen-su-ky",
+    staticCorpusBaseUrl: "/corpora/viet-huyen-su-ky",
+    localDirRel: "../Stories/viet-huyen-su-ky",
+    localDirFallbackRel: "../viet-huyen-su-ky",
+    envLocalDirVar: "VIETHUYENSU_LOCAL_REPO_DIR",
+    unitLabel: { vi: "Quyển", en: "Book", zh: "卷" },
+    allowProceduralFallback: false,
+    defaultLanguage: "vi",
+    supportedLanguages: ["vi"],
+    ageRange: { min: 10, max: 13 },
+    ageOrder: 10,
+    enabled: true,
+    fallbackMeta: {
+      title: {
+        vi: "Việt Huyền Sử Ký — Bốn Dòng Cây Thần Và Hạt Mầm Phương Nam",
+        en: "Viet Mythic Chronicle — Four Rivers and the Southern Seed",
+        zh: "越玄史记——四脉神树与南方之种",
+      },
+      titleEn: "Viet Mythic Chronicle — Four Rivers and the Southern Seed",
+      targetAge: { vi: "10–13 tuổi", en: "10–13 years", zh: "10–13岁" },
+      styleReference: {
+        vi: "Huyền sử Việt Nam chọn lọc cho thiếu niên (4 dòng cội nguồn)",
+        en: "Curated Vietnamese mythic chronicle across four traditions for youth",
+        zh: "面向少年的越南四大源头神话精选",
+      },
+      goal: {
+        vi: "Nối liền 4 dòng truyền thống Mường, Lạc Việt, Champa và Tây Nguyên qua 3 Quyển · 9 Chương · 5 cấp độ.",
+        en: "Connect Muong, Lac Viet, Champa, and Central Highlands traditions across 3 books and 9 chapters.",
+        zh: "串联芒族、骆越、占婆与西原四大传统，共3卷9章五阶练习。",
+      },
+      culturalSpirit:
+        "Bốn nhánh sông văn hóa — xứ Mường, Phong Châu – Cổ Loa – Mê Linh, Thu Bồn – Champa và đại ngàn Tây Nguyên — cùng chảy về một biển lớn bao dung.",
+      storytellingRhythm:
+        "Khí chất sử thi trầm ấm, thoáng đạt và mở rộng tầm nhìn địa lý văn hóa cho lứa tuổi 10–13.",
+      ageMetaphor:
+        "Hiểu sâu nguồn cội đa sắc của quê hương để giữ gìn hạt mầm hiếu nghĩa, tự lực và tỉnh thức.",
     },
   },
 ] as const;

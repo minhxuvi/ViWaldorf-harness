@@ -182,9 +182,9 @@ test("Minimal UI shell exposes compact practice controls and expandable utility 
   }
 });
 
-test("Default seed includes all 8 Waldorf stories in ascending age order with Đẻ Đất Đẻ Nước preserved", () => {
+test("Default seed includes all 10 Waldorf stories in ascending age order with Đẻ Đất Đẻ Nước preserved", () => {
   const seed = getSeedData();
-  assert.equal(seed.stories.length, 8, "Library must contain all 8 enabled stories");
+  assert.equal(seed.stories.length, 10, "Library must contain all 10 enabled stories");
   assert.deepEqual(
     seed.stories.map((s) => s.id),
     [
@@ -195,7 +195,9 @@ test("Default seed includes all 8 Waldorf stories in ascending age order with Đ
       MONEY_STORY_ID,
       EARTH_STORY_ID,
       GENESIS_STORY_ID,
+      "story-linh-nam-chich-quai",
       "story-thanh-tich-va-hiep-si",
+      "story-viet-huyen-su-ky",
     ],
     "Stories must be ordered by ascending Waldorf age"
   );

@@ -1,0 +1,276 @@
+{
+  "title": "Việt Huyền Sử Ký — Bốn Dòng Cây Thần Và Hạt Mầm Phương Nam",
+  "language": "vi",
+  "target_age": "10–13 tuổi",
+  "style_reference": "Huyền sử Việt Nam chọn lọc cho thiếu niên (4 dòng cội nguồn)",
+  "total_books": 3,
+  "total_chapters": 9,
+  "total_illustrations": 9,
+  "levels": [
+    {
+      "level": 0,
+      "name": "Bối cảnh văn hóa & linh hồn bộ truyện",
+      "dir": "level-0-context",
+      "overview_file": "level-0-context/00-epic-soul-overview.md",
+      "ancient_books_dir": "level-0-context/ancient-texts",
+      "ancient_books": [
+        {
+          "id": "bon-dong-coi-nguon",
+          "title": "Bản Đồ Bốn Dòng Cội Nguồn Đất Việt",
+          "category": "tu-lieu",
+          "file": "level-0-context/ancient-texts/bon-dong-coi-nguon.md"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "name": "Toàn văn kể miệng (10–13 tuổi · 9 Chương)",
+      "dir": "level-1-full-text",
+      "files": [
+        "level-1-full-text/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level-1-full-text/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level-1-full-text/book-3-bon-dong-chung-bien-lon.md"
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Dàn ý chi tiết (9 Chương)",
+      "dir": "level-2-detailed-outline",
+      "files": [
+        "level-2-detailed-outline/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level-2-detailed-outline/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level-2-detailed-outline/book-3-bon-dong-chung-bien-lon.md"
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Dàn ý tóm tắt chuẩn mực (9 Chương)",
+      "dir": "level-3-summary-outline",
+      "file": "level-3-summary-outline/chapter-summaries.md"
+    },
+    {
+      "level": 4,
+      "name": "Tranh gợi nhớ thuần hình ảnh (9 Tranh)",
+      "dir": "level-4-visual-prompts",
+      "gallery_file": "level-4-visual-prompts/illustration-gallery.md",
+      "images_dir": "assets/images",
+      "prompt_spec_file": "level-4-visual-prompts/prompts-9-scenes.md"
+    }
+  ],
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "book-1-cay-chu-dong-va-loi-mo-xu-muong",
+      "title": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "subtitle": "Mầm sáng khởi nguyên, bếp lửa nhà sàn và bọc trăm trứng",
+      "is_epilogue": false,
+      "illustration_style": "charcoal_and_golden_ochre_chalk_pastel",
+      "total_chapters": 3,
+      "level_0_file": "level-0-context/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+      "level_1_file": "level-1-full-text/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+      "level_2_file": "level-2-detailed-outline/book-1-cay-chu-dong-va-loi-mo-xu-muong.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "book-2-tram-huong-cua-bien-va-chieng-dai-ngan",
+      "title": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "subtitle": "Tháp đỏ bên dòng Thu Bồn, rừng trầm và tiếng chiêng Đăm Săn",
+      "is_epilogue": false,
+      "illustration_style": "beeswax_crayon_and_wet_on_wet_watercolor",
+      "total_chapters": 3,
+      "level_0_file": "level-0-context/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+      "level_1_file": "level-1-full-text/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+      "level_2_file": "level-2-detailed-outline/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "book-3-bon-dong-chung-bien-lon",
+      "title": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "subtitle": "Rùa Vàng tỉnh thức, trống Mê Linh và hạt mầm trao lại",
+      "is_epilogue": false,
+      "illustration_style": "wet_on_wet_watercolor_earth_tones",
+      "total_chapters": 3,
+      "level_0_file": "level-0-context/book-3-bon-dong-chung-bien-lon.md",
+      "level_1_file": "level-1-full-text/book-3-bon-dong-chung-bien-lon.md",
+      "level_2_file": "level-2-detailed-outline/book-3-bon-dong-chung-bien-lon.md"
+    }
+  ],
+  "illustrations": [
+    { "id": "tranh-01", "number": 1, "global_number": 1, "book_id": "quyen-1", "chapter_number": 1, "chapters_ref": "Chương 1", "title": "Cây Chu Đồng Và Chim Ây Cái Ứa", "image": "assets/images/tranh-01-cay-chu-dong.png", "image_generated": false },
+    { "id": "tranh-02", "number": 2, "global_number": 2, "book_id": "quyen-1", "chapter_number": 2, "chapters_ref": "Chương 2", "title": "Lửa Hồng Bếp Nhà Sàn Và Nhịp Cồng Mường Bi", "image": "assets/images/tranh-02-bep-nha-san-muong-bi.png", "image_generated": false },
+    { "id": "tranh-03", "number": 3, "global_number": 3, "book_id": "quyen-1", "chapter_number": 3, "chapters_ref": "Chương 3", "title": "Trăm Con Chia Ngả Núi Biển", "image": "assets/images/tranh-03-tram-con-chia-nga.png", "image_generated": false },
+    { "id": "tranh-04", "number": 4, "global_number": 4, "book_id": "quyen-2", "chapter_number": 4, "chapters_ref": "Chương 4", "title": "Tháp Gạch Đỏ Bên Dòng Thu Bồn", "image": "assets/images/tranh-04-thap-do-thu-bon.png", "image_generated": false },
+    { "id": "tranh-05", "number": 5, "global_number": 5, "book_id": "quyen-2", "chapter_number": 5, "chapters_ref": "Chương 5", "title": "Rừng Trầm Hương Và Giọt Nước Đầu Nguồn", "image": "assets/images/tranh-05-rung-tram-huong.png", "image_generated": false },
+    { "id": "tranh-06", "number": 6, "global_number": 6, "book_id": "quyen-2", "chapter_number": 6, "chapters_ref": "Chương 6", "title": "Tiếng Chiêng Đăm Săn Gọi Mặt Trời", "image": "assets/images/tranh-06-chieng-dam-san.png", "image_generated": false },
+    { "id": "tranh-07", "number": 7, "global_number": 7, "book_id": "quyen-3", "chapter_number": 7, "chapters_ref": "Chương 7", "title": "Móng Rùa Vàng Và Bài Học Tỉnh Thức", "image": "assets/images/tranh-07-mong-rua-vang.png", "image_generated": false },
+    { "id": "tranh-08", "number": 8, "global_number": 8, "book_id": "quyen-3", "chapter_number": 8, "chapters_ref": "Chương 8", "title": "Tiếng Trống Mê Linh Vang Dậy Sông Hồng", "image": "assets/images/tranh-08-trong-me-linh.png", "image_generated": false },
+    { "id": "tranh-09", "number": 9, "global_number": 9, "book_id": "quyen-3", "chapter_number": 9, "chapters_ref": "Chương 9", "title": "Bốn Nhánh Sông Đổ Về Biển Lớn", "image": "assets/images/tranh-09-bon-nhanh-song.png", "image_generated": false }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "global_number": 1,
+      "book_id": "quyen-1",
+      "chapter_number": 1,
+      "section": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "title": "Mầm Sáng Từ Cây Chu Đồng Và Chim Ây Cái Ứa",
+      "is_epilogue": false,
+      "illustration_id": "tranh-01",
+      "image": "assets/images/tranh-01-cay-chu-dong.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-1-cay-chu-dong-va-loi-mo-xu-muong.md" },
+        "level_1": "level-1-full-text/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level_2": "level-2-detailed-outline/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-01-cay-chu-dong.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "global_number": 2,
+      "book_id": "quyen-1",
+      "chapter_number": 2,
+      "section": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "title": "Lửa Hồng Bếp Nhà Sàn Và Nhịp Cồng Giữ Bản",
+      "is_epilogue": false,
+      "illustration_id": "tranh-02",
+      "image": "assets/images/tranh-02-bep-nha-san-muong-bi.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-1-cay-chu-dong-va-loi-mo-xu-muong.md" },
+        "level_1": "level-1-full-text/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level_2": "level-2-detailed-outline/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-02-bep-nha-san-muong-bi.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "global_number": 3,
+      "book_id": "quyen-1",
+      "chapter_number": 3,
+      "section": "Quyển I: Cây Chu Đồng Đất Tổ Và Lời Mo Xứ Mường",
+      "title": "Trăm Con Chia Ngả Núi Biển — Lời Dặn Cùng Một Gốc Cây",
+      "is_epilogue": false,
+      "illustration_id": "tranh-03",
+      "image": "assets/images/tranh-03-tram-con-chia-nga.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-1-cay-chu-dong-va-loi-mo-xu-muong.md" },
+        "level_1": "level-1-full-text/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level_2": "level-2-detailed-outline/book-1-cay-chu-dong-va-loi-mo-xu-muong.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-03-tram-con-chia-nga.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-2-chuong-04",
+      "global_number": 4,
+      "book_id": "quyen-2",
+      "chapter_number": 4,
+      "section": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "title": "Cánh Buồm Gió Mùa Và Tháp Gạch Đỏ Bên Dòng Thu Bồn",
+      "is_epilogue": false,
+      "illustration_id": "tranh-04",
+      "image": "assets/images/tranh-04-thap-do-thu-bon.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md" },
+        "level_1": "level-1-full-text/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level_2": "level-2-detailed-outline/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-04-thap-do-thu-bon.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-2-chuong-05",
+      "global_number": 5,
+      "book_id": "quyen-2",
+      "chapter_number": 5,
+      "section": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "title": "Giọt Nước Đầu Nguồn Và Rừng Trầm Hương Giữ Đất",
+      "is_epilogue": false,
+      "illustration_id": "tranh-05",
+      "image": "assets/images/tranh-05-rung-tram-huong.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md" },
+        "level_1": "level-1-full-text/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level_2": "level-2-detailed-outline/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-05-rung-tram-huong.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-2-chuong-06",
+      "global_number": 6,
+      "book_id": "quyen-2",
+      "chapter_number": 6,
+      "section": "Quyển II: Trầm Hương Cửa Biển Và Nhịp Chiêng Đại Ngàn",
+      "title": "Tiếng Chiêng Đăm Săn Gọi Mặt Trời Trên Thảo Nguyên",
+      "is_epilogue": false,
+      "illustration_id": "tranh-06",
+      "image": "assets/images/tranh-06-chieng-dam-san.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md" },
+        "level_1": "level-1-full-text/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level_2": "level-2-detailed-outline/book-2-tram-huong-cua-bien-va-chieng-dai-ngan.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-06-chieng-dam-san.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-3-chuong-07",
+      "global_number": 7,
+      "book_id": "quyen-3",
+      "chapter_number": 7,
+      "section": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "title": "Rùa Vàng Trao Móng Và Bài Học Tỉnh Thức Giữ Thành",
+      "is_epilogue": false,
+      "illustration_id": "tranh-07",
+      "image": "assets/images/tranh-07-mong-rua-vang.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-3-bon-dong-chung-bien-lon.md" },
+        "level_1": "level-1-full-text/book-3-bon-dong-chung-bien-lon.md",
+        "level_2": "level-2-detailed-outline/book-3-bon-dong-chung-bien-lon.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-07-mong-rua-vang.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-3-chuong-08",
+      "global_number": 8,
+      "book_id": "quyen-3",
+      "chapter_number": 8,
+      "section": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "title": "Tiếng Trống Mê Linh Vang Dậy Sông Hồng",
+      "is_epilogue": false,
+      "illustration_id": "tranh-08",
+      "image": "assets/images/tranh-08-trong-me-linh.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-3-bon-dong-chung-bien-lon.md" },
+        "level_1": "level-1-full-text/book-3-bon-dong-chung-bien-lon.md",
+        "level_2": "level-2-detailed-outline/book-3-bon-dong-chung-bien-lon.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-08-trong-me-linh.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-3-chuong-09",
+      "global_number": 9,
+      "book_id": "quyen-3",
+      "chapter_number": 9,
+      "section": "Quyển III: Bốn Dòng Chung Biển Lớn",
+      "title": "Bốn Nhánh Sông Cùng Đổ Về Một Biển — Hạt Mầm Trao Lại Cho Em",
+      "is_epilogue": false,
+      "illustration_id": "tranh-09",
+      "image": "assets/images/tranh-09-bon-nhanh-song.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-3-bon-dong-chung-bien-lon.md" },
+        "level_1": "level-1-full-text/book-3-bon-dong-chung-bien-lon.md",
+        "level_2": "level-2-detailed-outline/book-3-bon-dong-chung-bien-lon.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-09-bon-nhanh-song.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    }
+  ]
+}

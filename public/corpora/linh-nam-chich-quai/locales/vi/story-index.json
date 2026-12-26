@@ -1,0 +1,276 @@
+{
+  "title": "Lĩnh Nam Chích Quái — Truyền Thuyết Cội Nguồn Đất Việt",
+  "language": "vi",
+  "target_age": "9–11 tuổi",
+  "style_reference": "Truyền thuyết cổ Việt Nam chọn lọc cho lớp học Waldorf",
+  "total_books": 3,
+  "total_chapters": 9,
+  "total_illustrations": 9,
+  "levels": [
+    {
+      "level": 0,
+      "name": "Bối cảnh văn hóa & linh hồn bộ truyện",
+      "dir": "level-0-context",
+      "overview_file": "level-0-context/00-epic-soul-overview.md",
+      "ancient_books_dir": "level-0-context/ancient-texts",
+      "ancient_books": [
+        {
+          "id": "loi-dan-ke-chuyen-linh-nam",
+          "title": "Lời Dẫn Kể Chuyện Lĩnh Nam Chích Quái Trong Lớp Học",
+          "category": "tu-lieu",
+          "file": "level-0-context/ancient-texts/loi-dan-ke-chuyen-linh-nam.md"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "name": "Toàn văn kể miệng (9–11 tuổi · 9 Chương)",
+      "dir": "level-1-full-text",
+      "files": [
+        "level-1-full-text/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level-1-full-text/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level-1-full-text/book-3-loi-the-giu-nuoc-va-trong-dong.md"
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Dàn ý chi tiết (9 Chương)",
+      "dir": "level-2-detailed-outline",
+      "files": [
+        "level-2-detailed-outline/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level-2-detailed-outline/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level-2-detailed-outline/book-3-loi-the-giu-nuoc-va-trong-dong.md"
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Dàn ý tóm tắt chuẩn mực (9 Chương)",
+      "dir": "level-3-summary-outline",
+      "file": "level-3-summary-outline/chapter-summaries.md"
+    },
+    {
+      "level": 4,
+      "name": "Tranh gợi nhớ thuần hình ảnh (9 Tranh)",
+      "dir": "level-4-visual-prompts",
+      "gallery_file": "level-4-visual-prompts/illustration-gallery.md",
+      "images_dir": "assets/images",
+      "prompt_spec_file": "level-4-visual-prompts/prompts-9-scenes.md"
+    }
+  ],
+  "books": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "slug": "book-1-con-rong-chau-tien-va-nep-lang",
+      "title": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "subtitle": "Họ Hồng Bàng, Trầu Cau và Bánh Chưng Bánh Dày",
+      "is_epilogue": false,
+      "illustration_style": "wet_on_wet_watercolor_earth_tones",
+      "total_chapters": 3,
+      "level_0_file": "level-0-context/book-1-con-rong-chau-tien-va-nep-lang.md",
+      "level_1_file": "level-1-full-text/book-1-con-rong-chau-tien-va-nep-lang.md",
+      "level_2_file": "level-2-detailed-outline/book-1-con-rong-chau-tien-va-nep-lang.md"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "slug": "book-2-doi-ban-tay-mo-dat-va-ben-song",
+      "title": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "subtitle": "Mai An Tiêm, Chử Đồng Tử – Tiên Dung và Sơn Tinh – Thủy Tinh",
+      "is_epilogue": false,
+      "illustration_style": "beeswax_crayon_and_wet_on_wet_watercolor",
+      "total_chapters": 3,
+      "level_0_file": "level-0-context/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+      "level_1_file": "level-1-full-text/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+      "level_2_file": "level-2-detailed-outline/book-2-doi-ban-tay-mo-dat-va-ben-song.md"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "slug": "book-3-loi-the-giu-nuoc-va-trong-dong",
+      "title": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "subtitle": "Đổng Thiên Vương, Rùa Vàng Cổ Loa và Giếng Ngọc Mỵ Châu",
+      "is_epilogue": false,
+      "illustration_style": "charcoal_and_golden_ochre_chalk_pastel",
+      "total_chapters": 3,
+      "level_0_file": "level-0-context/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+      "level_1_file": "level-1-full-text/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+      "level_2_file": "level-2-detailed-outline/book-3-loi-the-giu-nuoc-va-trong-dong.md"
+    }
+  ],
+  "illustrations": [
+    { "id": "tranh-01", "number": 1, "global_number": 1, "book_id": "quyen-1", "chapter_number": 1, "chapters_ref": "Chương 1", "title": "Bọc Trăm Trứng Trên Bến Sông Hồng", "image": "assets/images/tranh-01-hong-bang-tram-trung.png", "image_generated": false },
+    { "id": "tranh-02", "number": 2, "global_number": 2, "book_id": "quyen-1", "chapter_number": 2, "chapters_ref": "Chương 2", "title": "Tảng Đá Vôi, Cây Cau Và Dây Trầu Quấn Quýt", "image": "assets/images/tranh-02-su-tich-trau-cau.png", "image_generated": false },
+    { "id": "tranh-03", "number": 3, "global_number": 3, "book_id": "quyen-1", "chapter_number": 3, "chapters_ref": "Chương 3", "title": "Bánh Chưng Vuông Bánh Dày Tròn Dưới Khói Bếp", "image": "assets/images/tranh-03-banh-chung-banh-day.png", "image_generated": false },
+    { "id": "tranh-04", "number": 4, "global_number": 4, "book_id": "quyen-2", "chapter_number": 4, "chapters_ref": "Chương 4", "title": "Dưa Hấu Đỏ Giữa Bãi Cát Đảo Hoang", "image": "assets/images/tranh-04-mai-an-tiem.png", "image_generated": false },
+    { "id": "tranh-05", "number": 5, "global_number": 5, "book_id": "quyen-2", "chapter_number": 5, "chapters_ref": "Chương 5", "title": "Bến Chợ Sông Hồng Của Chử Đồng Tử Và Tiên Dung", "image": "assets/images/tranh-05-chu-dong-tu-tien-dung.png", "image_generated": false },
+    { "id": "tranh-06", "number": 6, "global_number": 6, "book_id": "quyen-2", "chapter_number": 6, "chapters_ref": "Chương 6", "title": "Núi Tản Viên Vươn Cao Trên Làn Nước Dâng", "image": "assets/images/tranh-06-son-tinh-thuy-tinh.png", "image_generated": false },
+    { "id": "tranh-07", "number": 7, "global_number": 7, "book_id": "quyen-3", "chapter_number": 7, "chapters_ref": "Chương 7", "title": "Ngựa Sắt Và Rặng Tre Ngà Bên Đỉnh Sóc Sơn", "image": "assets/images/tranh-07-dong-thien-vuong.png", "image_generated": false },
+    { "id": "tranh-08", "number": 8, "global_number": 8, "book_id": "quyen-3", "chapter_number": 8, "chapters_ref": "Chương 8", "title": "Rùa Vàng Thanh Giang Và Vòng Thành Ốc Cổ Loa", "image": "assets/images/tranh-08-rua-vang-co-loa.png", "image_generated": false },
+    { "id": "tranh-09", "number": 9, "global_number": 9, "book_id": "quyen-3", "chapter_number": 9, "chapters_ref": "Chương 9", "title": "Lông Ngỗng Trắng Và Giếng Ngọc Trong Lành", "image": "assets/images/tranh-09-gieng-ngoc-my-chau.png", "image_generated": false }
+  ],
+  "chapters": [
+    {
+      "id": "quyen-1-chuong-01",
+      "global_number": 1,
+      "book_id": "quyen-1",
+      "chapter_number": 1,
+      "section": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "title": "Họ Hồng Bàng Và Bọc Trăm Trứng Âu Cơ",
+      "is_epilogue": false,
+      "illustration_id": "tranh-01",
+      "image": "assets/images/tranh-01-hong-bang-tram-trung.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-1-con-rong-chau-tien-va-nep-lang.md" },
+        "level_1": "level-1-full-text/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level_2": "level-2-detailed-outline/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-01-hong-bang-tram-trung.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-1-chuong-02",
+      "global_number": 2,
+      "book_id": "quyen-1",
+      "chapter_number": 2,
+      "section": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "title": "Sự Tích Trầu Cau Và Nghĩa Anh Em",
+      "is_epilogue": false,
+      "illustration_id": "tranh-02",
+      "image": "assets/images/tranh-02-su-tich-trau-cau.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-1-con-rong-chau-tien-va-nep-lang.md" },
+        "level_1": "level-1-full-text/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level_2": "level-2-detailed-outline/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-02-su-tich-trau-cau.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-1-chuong-03",
+      "global_number": 3,
+      "book_id": "quyen-1",
+      "chapter_number": 3,
+      "section": "Quyển I: Con Rồng Cháu Tiên Và Nếp Làng Văn Lang",
+      "title": "Bánh Chưng Bánh Dày Của Lang Liêu",
+      "is_epilogue": false,
+      "illustration_id": "tranh-03",
+      "image": "assets/images/tranh-03-banh-chung-banh-day.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-1-con-rong-chau-tien-va-nep-lang.md" },
+        "level_1": "level-1-full-text/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level_2": "level-2-detailed-outline/book-1-con-rong-chau-tien-va-nep-lang.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-03-banh-chung-banh-day.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-2-chuong-04",
+      "global_number": 4,
+      "book_id": "quyen-2",
+      "chapter_number": 4,
+      "section": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "title": "Quả Dưa Đỏ Của Mai An Tiêm",
+      "is_epilogue": false,
+      "illustration_id": "tranh-04",
+      "image": "assets/images/tranh-04-mai-an-tiem.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-2-doi-ban-tay-mo-dat-va-ben-song.md" },
+        "level_1": "level-1-full-text/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level_2": "level-2-detailed-outline/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-04-mai-an-tiem.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-2-chuong-05",
+      "global_number": 5,
+      "book_id": "quyen-2",
+      "chapter_number": 5,
+      "section": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "title": "Chử Đồng Tử – Tiên Dung Và Bến Chợ Bên Sông",
+      "is_epilogue": false,
+      "illustration_id": "tranh-05",
+      "image": "assets/images/tranh-05-chu-dong-tu-tien-dung.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-2-doi-ban-tay-mo-dat-va-ben-song.md" },
+        "level_1": "level-1-full-text/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level_2": "level-2-detailed-outline/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-05-chu-dong-tu-tien-dung.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-2-chuong-06",
+      "global_number": 6,
+      "book_id": "quyen-2",
+      "chapter_number": 6,
+      "section": "Quyển II: Đôi Bàn Tay Mở Đất Và Bến Sông Hiền Hòa",
+      "title": "Sơn Tinh – Thủy Tinh Và Ngọn Núi Tản Viên",
+      "is_epilogue": false,
+      "illustration_id": "tranh-06",
+      "image": "assets/images/tranh-06-son-tinh-thuy-tinh.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-2-doi-ban-tay-mo-dat-va-ben-song.md" },
+        "level_1": "level-1-full-text/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level_2": "level-2-detailed-outline/book-2-doi-ban-tay-mo-dat-va-ben-song.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-06-son-tinh-thuy-tinh.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-3-chuong-07",
+      "global_number": 7,
+      "book_id": "quyen-3",
+      "chapter_number": 7,
+      "section": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "title": "Đổng Thiên Vương Phù Đổng Và Rặng Tre Ngà",
+      "is_epilogue": false,
+      "illustration_id": "tranh-07",
+      "image": "assets/images/tranh-07-dong-thien-vuong.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-3-loi-the-giu-nuoc-va-trong-dong.md" },
+        "level_1": "level-1-full-text/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+        "level_2": "level-2-detailed-outline/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-07-dong-thien-vuong.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-3-chuong-08",
+      "global_number": 8,
+      "book_id": "quyen-3",
+      "chapter_number": 8,
+      "section": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "title": "Rùa Vàng Thanh Giang Và Thành Ốc Cổ Loa",
+      "is_epilogue": false,
+      "illustration_id": "tranh-08",
+      "image": "assets/images/tranh-08-rua-vang-co-loa.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-3-loi-the-giu-nuoc-va-trong-dong.md" },
+        "level_1": "level-1-full-text/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+        "level_2": "level-2-detailed-outline/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-08-rua-vang-co-loa.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    },
+    {
+      "id": "quyen-3-chuong-09",
+      "global_number": 9,
+      "book_id": "quyen-3",
+      "chapter_number": 9,
+      "section": "Quyển III: Lời Thề Giữ Nước Và Tiếng Trống Đồng",
+      "title": "Giếng Ngọc Trọng Thủy – Mỵ Châu",
+      "is_epilogue": false,
+      "illustration_id": "tranh-09",
+      "image": "assets/images/tranh-09-gieng-ngoc-my-chau.png",
+      "levels": {
+        "level_0": { "overview": "level-0-context/00-epic-soul-overview.md", "book": "level-0-context/book-3-loi-the-giu-nuoc-va-trong-dong.md" },
+        "level_1": "level-1-full-text/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+        "level_2": "level-2-detailed-outline/book-3-loi-the-giu-nuoc-va-trong-dong.md",
+        "level_3": "level-3-summary-outline/chapter-summaries.md",
+        "level_4": { "gallery": "level-4-visual-prompts/illustration-gallery.md", "image": "assets/images/tranh-09-gieng-ngoc-my-chau.png", "prompt_spec": "level-4-visual-prompts/prompts-9-scenes.md" }
+      }
+    }
+  ]
+}
