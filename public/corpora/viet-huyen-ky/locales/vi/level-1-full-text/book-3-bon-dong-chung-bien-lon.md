@@ -37,7 +37,7 @@ Từ đỉnh núi phía Bắc, dòng suối **xứ Mường** mang theo bóng c�
 
 Bốn nhánh sông ấy tưởng chừng ở thật xa nhau, mang bốn màu nước và bốn nhịp âm thanh khác nhau. Thế nhưng khi ra tới **biển Đông mênh mông**, không có dòng nào lấn át dòng nào, không có giọt nào đánh mất nguồn gốc của mình — tất cả đều hòa vào nhau tạo nên một đại dương rộng lớn, sâu thẳm và bao dung.
 
-Khép lại hành trình của *Việt Huyền Sử Ký*, câu chuyện không dừng ở trang cuối cùng. Trong lòng bàn tay mỗi em hôm nay cũng đang nằm yên một **hạt mầm nhỏ**: hạt mầm của lòng hiếu nghĩa, của sự tự lực, của đôi mắt tỉnh thức và của trái tim rộng mở biết lắng nghe mọi tiếng nói quê hương. Mai này lớn lên, dù em bước đi trên ngọn núi nào hay băng qua vùng biển nào, hãy nhớ giữ ấm hạt mầm ấy bằng chính cuộc đời mình.
+Khép lại hành trình của *Việt Huyền Ký*, câu chuyện không dừng ở trang cuối cùng. Trong lòng bàn tay mỗi em hôm nay cũng đang nằm yên một **hạt mầm nhỏ**: hạt mầm của lòng hiếu nghĩa, của sự tự lực, của đôi mắt tỉnh thức và của trái tim rộng mở biết lắng nghe mọi tiếng nói quê hương. Mai này lớn lên, dù em bước đi trên ngọn núi nào hay băng qua vùng biển nào, hãy nhớ giữ ấm hạt mầm ấy bằng chính cuộc đời mình.
 
 #### Lưu ý giọng kể
 - **Nhịp kể:** Khoáng đạt, dịu lành và lắng đọng; dừng hai nhịp sau hình ảnh bốn nhánh sông hòa vào biển Đông, và khép câu cuối thật khẽ, thật ấm.

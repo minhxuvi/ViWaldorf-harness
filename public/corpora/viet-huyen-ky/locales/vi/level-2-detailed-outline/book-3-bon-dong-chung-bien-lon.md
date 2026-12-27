@@ -27,4 +27,4 @@
   - Nhìn toàn cảnh bốn dòng truyền thống từ núi cao đến biển rộng.
   - Bốn dòng sông hòa vào biển Đông tạo nên sức sống dồi dào.
   - Trao lại “hạt mầm” của hiếu nghĩa, tự lực, tỉnh thức và lắng nghe cho thế hệ trẻ.
-- **Ý nghĩa / Điểm nhấn kể chuyện:** Kết nối trọn vẹn mạch *Việt Huyền Sử Ký* với hiện tại của người nghe.
+- **Ý nghĩa / Điểm nhấn kể chuyện:** Kết nối trọn vẹn mạch *Việt Huyền Ký* với hiện tại của người nghe.

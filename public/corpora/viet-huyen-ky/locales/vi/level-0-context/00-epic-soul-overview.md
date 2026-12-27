@@ -1,8 +1,8 @@
-# Tổng Quan Linh Hồn Bộ Truyện — Việt Huyền Sử Ký (Ấn Bản Kể Cho Trẻ)
+# Tổng Quan Linh Hồn Bộ Truyện — Việt Huyền Ký (Ấn Bản Kể Cho Trẻ)
 
 ## 1. Bối Cảnh Văn Hóa & Tinh Thần Cốt Lõi
 
-Ấn bản *Việt Huyền Sử Ký — Bốn Dòng Cây Thần Và Hạt Mầm Phương Nam* chắt lọc sợi chỉ đỏ nối bốn dòng truyền thống lớn của dải đất hình chữ S — **xứ Mường**, **Lạc Việt Phong Châu**, **duyên hải Champa** và **đại ngàn Tây Nguyên** — thành một hành trình kể miệng trong sáng, giàu sức tưởng tượng dành cho thiếu niên 10–13 tuổi.
+Ấn bản *Việt Huyền Ký — Bốn Dòng Cây Thần Và Hạt Mầm Phương Nam* chắt lọc sợi chỉ đỏ nối bốn dòng truyền thống lớn của dải đất hình chữ S — **xứ Mường**, **Lạc Việt Phong Châu**, **duyên hải Champa** và **đại ngàn Tây Nguyên** — thành một hành trình kể miệng trong sáng, giàu sức tưởng tượng dành cho thiếu niên 10–13 tuổi.
 
 ## 2. Nhịp Điệu Kể Chuyện Đặc Trưng
 

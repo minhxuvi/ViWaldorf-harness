@@ -1,6 +1,6 @@
 export type RepoLanguage = "vi" | "en" | "zh";
 
-export type StoryRepoKey = "viet3" | "waldorf3" | "gnomes" | "bees" | "money" | "earth" | "genesis" | "linhnam" | "saints" | "viethuyensu";
+export type StoryRepoKey = "viet3" | "waldorf3" | "gnomes" | "bees" | "money" | "earth" | "genesis" | "linhnam" | "saints" | "viethuyenky";
 
 export const VIET3_STORY_ID = "story-vong-tay-que-nha";
 export const WALDORF3_STORY_ID = "story-ngoi-sao-trong-trai-tao";
@@ -9,7 +9,7 @@ export const EARTH_STORY_ID = "story-de-dat-de-nuoc";
 export const GENESIS_STORY_ID = "story-from-genesis-to-nativity";
 export const LINHNAM_STORY_ID = "story-linh-nam-chich-quai";
 export const SAINTS_STORY_ID = "story-thanh-tich-va-hiep-si";
-export const VIETHUYENSU_STORY_ID = "story-viet-huyen-su-ky";
+export const VIETHUYENKY_STORY_ID = "story-viet-huyen-ky";
 export const BEES_STORY_ID = "story-doi-song-loai-ong";
 export const GNOMES_STORY_ID = "story-tinh-linh-re-cay";
 
@@ -62,7 +62,7 @@ export interface StoryRegistryEntry {
  * 7. Từ Sáng Thế Đến Giáng Sinh (9–10 tuổi)
  * 8. Lĩnh Nam Chích Quái (9–11 tuổi — Tuyển chọn truyền thuyết đất Việt)
  * 9. Thánh Tích & Hiệp Sĩ (8–13 tuổi)
- * 10. Việt Huyền Sử Ký (10–13 tuổi — Ấn bản kể cho thiếu niên 4 dòng cội nguồn)
+ * 10. Việt Huyền Ký (10–13 tuổi — Ấn bản kể cho thiếu niên 4 dòng cội nguồn)
  */
 export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
   {
@@ -450,17 +450,17 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     },
   },
   {
-    id: VIETHUYENSU_STORY_ID,
-    repoKey: "viethuyensu",
+    id: VIETHUYENKY_STORY_ID,
+    repoKey: "viethuyenky",
     repoOwner: "xuvivn",
-    repoName: "viet-huyen-su-ky",
+    repoName: "viet-huyen-ky",
     branch: "main",
-    seoSlug: "viet-huyen-su-ky",
-    audioSlug: "viet-huyen-su-ky",
-    staticCorpusBaseUrl: "/corpora/viet-huyen-su-ky",
-    localDirRel: "../Stories/viet-huyen-su-ky",
-    localDirFallbackRel: "../viet-huyen-su-ky",
-    envLocalDirVar: "VIETHUYENSU_LOCAL_REPO_DIR",
+    seoSlug: "viet-huyen-ky",
+    audioSlug: "viet-huyen-ky",
+    staticCorpusBaseUrl: "/corpora/viet-huyen-ky",
+    localDirRel: "../Stories/viet-huyen-ky",
+    localDirFallbackRel: "../viet-huyen-ky",
+    envLocalDirVar: "VIETHUYENKY_LOCAL_REPO_DIR",
     unitLabel: { vi: "Quyển", en: "Book", zh: "卷" },
     allowProceduralFallback: false,
     defaultLanguage: "vi",
@@ -470,14 +470,14 @@ export const STORY_REGISTRY: readonly StoryRegistryEntry[] = [
     enabled: true,
     fallbackMeta: {
       title: {
-        vi: "Việt Huyền Sử Ký — Bốn Dòng Cây Thần Và Hạt Mầm Phương Nam",
+        vi: "Việt Huyền Ký — Bốn Dòng Cây Thần Và Hạt Mầm Phương Nam",
         en: "Viet Mythic Chronicle — Four Rivers and the Southern Seed",
-        zh: "越玄史记——四脉神树与南方之种",
+        zh: "越玄记——四脉神树与南方之种",
       },
       titleEn: "Viet Mythic Chronicle — Four Rivers and the Southern Seed",
       targetAge: { vi: "10–13 tuổi", en: "10–13 years", zh: "10–13岁" },
       styleReference: {
-        vi: "Huyền sử Việt Nam chọn lọc cho thiếu niên (4 dòng cội nguồn)",
+        vi: "Huyền tích & truyện kể đất Việt chọn lọc cho thiếu niên (4 dòng cội nguồn)",
         en: "Curated Vietnamese mythic chronicle across four traditions for youth",
         zh: "面向少年的越南四大源头神话精选",
       },

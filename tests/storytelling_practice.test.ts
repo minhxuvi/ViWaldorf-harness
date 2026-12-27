@@ -197,7 +197,7 @@ test("Default seed includes all 10 Waldorf stories in ascending age order with Ä
       GENESIS_STORY_ID,
       "story-linh-nam-chich-quai",
       "story-thanh-tich-va-hiep-si",
-      "story-viet-huyen-su-ky",
+      "story-viet-huyen-ky",
     ],
     "Stories must be ordered by ascending Waldorf age"
   );

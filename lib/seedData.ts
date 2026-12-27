@@ -25,7 +25,7 @@ import beesSeedJson from "./generated/doi-song-loai-ong.seed.json";
 import moneySeedJson from "./generated/dong-chay-dong-tien.seed.json";
 import linhnamSeedJson from "./generated/linh-nam-chich-quai.seed.json";
 import saintsSeedJson from "./generated/thanh-tich-va-hiep-si.seed.json";
-import viethuyensuSeedJson from "./generated/viet-huyen-su-ky.seed.json";
+import viethuyenkySeedJson from "./generated/viet-huyen-ky.seed.json";
 
 const earthUrls = getStoryRepoUrls(getStoryRegistryByRepoKey("earth")!);
 const genesisUrls = getStoryRepoUrls(getStoryRegistryByRepoKey("genesis")!);
@@ -689,10 +689,10 @@ export function getSeedData(lang: Language = "vi"): WaldorfData {
         saintsSeedJson as CompactGeneratedSeedJson,
         lang
       ),
-    viethuyensu: () =>
+    viethuyenky: () =>
       buildStorySeedFromGeneratedJson(
-        getStoryRegistryByRepoKey("viethuyensu")!,
-        viethuyensuSeedJson as CompactGeneratedSeedJson,
+        getStoryRegistryByRepoKey("viethuyenky")!,
+        viethuyenkySeedJson as CompactGeneratedSeedJson,
         lang
       ),
   };

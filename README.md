@@ -1,7 +1,7 @@
 # ViWaldorf — Ứng dụng Luyện Kể Chuyện Sư Phạm (Zero-AI)
 
 > **Mục tiêu cốt lõi:** Ứng dụng web gọn nhẹ, không AI, phục vụ phương pháp giáo dục dựa trên chuỗi câu chuyện trong hệ sinh thái [`xuvi.vn`](https://xuvi.vn). Hiện đã nạp **10 bộ truyện 5 cấp độ** theo độ tuổi 3–13 (xem `lib/storyRegistry.ts`):
-> - **Truyện bản địa Việt (trục ưu tiên):** *Vòng Tay Quê Nhà* (3–4 tuổi, 20 chương), *Dòng Chảy Đồng Tiền* (8–10 tuổi, 15 chương), *Đẻ Đất Đẻ Nước* (9–10 tuổi, 6 Hồi · 28 Chương, `vi`/`en`/`zh`), *Lĩnh Nam Chích Quái* (9–11 tuổi, 3 Quyển · 9 Chương), và *Việt Huyền Sử Ký — Bốn Dòng Cây Thần* (10–13 tuổi, 3 Quyển · 9 Chương).
+> - **Truyện bản địa Việt (trục ưu tiên):** *Vòng Tay Quê Nhà* (3–4 tuổi, 20 chương), *Dòng Chảy Đồng Tiền* (8–10 tuổi, 15 chương), *Đẻ Đất Đẻ Nước* (9–10 tuổi, 6 Hồi · 28 Chương, `vi`/`en`/`zh`), *Lĩnh Nam Chích Quái* (9–11 tuổi, 3 Quyển · 9 Chương), và *Việt Huyền Ký — Bốn Dòng Cây Thần* (10–13 tuổi, 3 Quyển · 9 Chương).
 > - **Truyện thiên nhiên & truyền thống Waldorf:** *Ngôi Sao Trong Trái Táo* (3–4 tuổi, 16 chương), *Tinh Linh Rễ Cây* (5–8 tuổi, 56 chương), *Đời Sống Loài Ong* (6–10 tuổi, 52 chương), *Từ Sáng Thế Đến Giáng Sinh* (9–10 tuổi, 180 chương · 28 tranh, `vi`/`en`/`zh`), và *Thánh Tích Và Hiệp Sĩ* (8–13 tuổi, 107 chương).
 >
 > Ứng dụng hỗ trợ **4 cấp độ luyện kể (Level 1–4)**, mục đọc bối cảnh & cổ thư, xuất bản PDF toàn văn, ghi nhớ tiến độ, thu âm/nghe lại cục bộ và góp ý cộng đồng. Được dẫn đường bởi [DAO.md](DAO.md) và tinh thần chung tại [`../minhxuvi/Đạo.md`](../minhxuvi/%C4%90%E1%BA%A1o.md).

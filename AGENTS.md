@@ -11,9 +11,9 @@
 
 ## Ecosystem Context & Read-only Boundary
 
-- **Position in XuVi Ecosystem** (see `../AGENTS.md` and `../README.md`): ViWaldorf (`waldorf.xuvi.vn`) is the story-based pedagogy space orbiting the stories at `https://xuvi.vn`. Classic Waldorf storytelling cycles (such as *From Genesis to Nativity*) remain supported, while **Vietnamese indigenous stories** (*Đẻ Đất Đẻ Nước*, and upcoming *Lĩnh Nam chích quái* / *Việt Huyền Sử Ký* from `../Stories/`) are the primary priority.
+- **Position in XuVi Ecosystem** (see `../AGENTS.md` and `../README.md`): ViWaldorf (`waldorf.xuvi.vn`) is the story-based pedagogy space orbiting the stories at `https://xuvi.vn`. Classic Waldorf storytelling cycles (such as *From Genesis to Nativity*) remain supported, while **Vietnamese indigenous stories** (*Đẻ Đất Đẻ Nước*, and upcoming *Lĩnh Nam chích quái* / *Việt Huyền Ký* from `../Stories/`) are the primary priority.
 - **Philosophical Alignment (`minhxuvi/Đạo.md`)**: `DAO.md` is the immutable operational charter for ViWaldorf, aligned in spirit with `../minhxuvi/Đạo.md`. When working inside `viwaldorf-harness`, **`../minhxuvi/` is strictly read-only** — never write to it or expose private/student data or the acronym meaning of "XuVi" in this public repository.
-- **Local Story Repositories**: 10 enabled 5-level story collections registered in `lib/storyRegistry.ts` (`../Stories/vong-tay-que-nha`, `../Stories/ngoi-sao-trong-trai-tao`, `../Stories/tinh-linh-re-cay`, `../Stories/doi-song-loai-ong`, `../Stories/dong-chay-dong-tien`, `../Stories/de-dat-de-nuoc`, `../Stories/from-genesis-to-nativity`, `../Stories/linh-nam-chich-quai`, `../Stories/thanh-tich-va-hiep-si`, `../Stories/viet-huyen-su-ky`, with static bundled public corpora in `public/corpora/` for private GitHub story repos).
+- **Local Story Repositories**: 10 enabled 5-level story collections registered in `lib/storyRegistry.ts` (`../Stories/vong-tay-que-nha`, `../Stories/ngoi-sao-trong-trai-tao`, `../Stories/tinh-linh-re-cay`, `../Stories/doi-song-loai-ong`, `../Stories/dong-chay-dong-tien`, `../Stories/de-dat-de-nuoc`, `../Stories/from-genesis-to-nativity`, `../Stories/linh-nam-chich-quai`, `../Stories/thanh-tich-va-hiep-si`, `../Stories/viet-huyen-ky`, with static bundled public corpora in `public/corpora/` for private GitHub story repos).
 
 ---
 
